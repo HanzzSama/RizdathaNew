@@ -13,8 +13,8 @@
 
   --max-w: 1440px;
   --gutter: clamp(1rem, 3vw, 2.5rem);
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
   --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
   --transition-med: 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1922,13 +1922,11 @@ button {
     position: relative;
     width: 1px;
     height: 100%;
-    background: repeating-linear-gradient(
-      to bottom,
-      var(--line) 0,
-      var(--line) 4px,
-      transparent 4px,
-      transparent 10px
-    );
+    background: repeating-linear-gradient(to bottom,
+        var(--line) 0,
+        var(--line) 4px,
+        transparent 4px,
+        transparent 10px);
     transition: width var(--transition-fast);
   }
 
@@ -2162,7 +2160,7 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.5rem;
-  align-items: center;
+  align-items: stretch;
 }
 
 @media (min-width: 1024px) {
@@ -2197,22 +2195,111 @@ button {
 
 .map-stage {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background-color: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-md);
   overflow: hidden;
+  box-shadow: 0 18px 40px -24px rgba(17, 19, 21, 0.25);
+}
+
+.map-hud-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--surface);
+}
+
+.map-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}
+
+.map-filter-group {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.map-filter-btn {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.map-filter-btn.is-active {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
 }
 
 .map-canvas,
 .map-iframe {
   width: 100%;
-  height: 380px;
+  flex: 1 1 auto;
+  min-height: 360px;
   border: 0;
   display: block;
+  transition: filter 320ms ease;
+}
+
+.map-stage.is-arch .map-iframe {
+  filter: grayscale(100%) contrast(115%);
 }
 
 [data-theme="obsidian"] .map-iframe {
   filter: invert(90%) hue-rotate(180deg) contrast(95%);
+}
+
+[data-theme="obsidian"] .map-stage.is-arch .map-iframe {
+  filter: invert(90%) hue-rotate(180deg) grayscale(100%) contrast(115%);
+}
+
+.map-reticle {
+  position: absolute;
+  inset: 2.6rem 0 0;
+  pointer-events: none;
+}
+
+.reticle-corner {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--signal);
+  opacity: 0.85;
+}
+
+.reticle-corner.tl {
+  top: 0.5rem;
+  left: 0.65rem;
+}
+
+.reticle-corner.tr {
+  top: 0.5rem;
+  right: 0.65rem;
+}
+
+.reticle-corner.bl {
+  bottom: 0.5rem;
+  left: 0.65rem;
+}
+
+.reticle-corner.br {
+  bottom: 0.5rem;
+  right: 0.65rem;
 }
 
 .map-controls {

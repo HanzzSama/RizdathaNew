@@ -368,15 +368,29 @@
             </div>
           </div>
 
-          <div class="map-stage">
+          <div class="map-stage" id="map-stage">
+            <div class="map-hud-bar">
+              <span class="map-live-badge"><span class="lang-dot" aria-hidden="true"></span>LIVE LOC // SEMARANG</span>
+              <div class="map-filter-group" role="group" aria-label="Mode tampilan peta">
+                <button type="button" class="map-filter-btn is-active" data-map-filter="normal">REAL</button>
+                <button type="button" class="map-filter-btn" data-map-filter="mono">ARCH</button>
+              </div>
+            </div>
             <iframe
               class="map-iframe"
+              id="map-iframe"
               title="Lokasi Kedai Rizdatha di Google Maps"
               src="https://maps.google.com/maps?q=-6.993000,110.326306&amp;z=17&amp;output=embed"
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               allowfullscreen
             ></iframe>
+            <div class="map-reticle" aria-hidden="true">
+              <span class="reticle-corner tl">+</span>
+              <span class="reticle-corner tr">+</span>
+              <span class="reticle-corner bl">+</span>
+              <span class="reticle-corner br">+</span>
+            </div>
           </div>
         </div>
       </div>

@@ -864,164 +864,37 @@
   }
 
   function initInteractiveMap() {
-    var canvas = document.getElementById('map-canvas');
+    var stage = document.getElementById('map-stage');
     var landmarksEl = document.getElementById('map-landmarks');
     var etaEl = document.getElementById('map-eta');
-    var zoomIn = document.getElementById('map-zoom-in');
-    var zoomOut = document.getElementById('map-zoom-out');
-    var resetBtn = document.getElementById('map-reset');
-    if (!canvas) return;
+    if (!stage) return;
 
-    var nodes = {
-      mrt: { x: -130, y: -85, label: 'MRT', eta: '5 Menit Jalan Kaki • 400m' },
-      halte: { x: 145, y: -60, label: 'HALTE', eta: '3 Menit Jalan Kaki • 250m' },
-      parkir: { x: -75, y: 105, label: 'PARKIR', eta: '2 Menit Jalan Kaki • 120m' }
+    var routes = {
+      mrt: 'Bundaran Beringin • 1 Menit Jalan Kaki (80m)',
+      halte: 'Jl. Beringin Raya • 2 Menit Jalan Kaki (150m)',
+      parkir: 'Area Parkir • < 1 Menit (50m)'
     };
-
-    var activeNode = 'mrt';
-    var zoom = 1;
-    var panX = 0;
-    var panY = 0;
-    var dragging = false;
-    var lastX = 0;
-    var lastY = 0;
-    var dashOffset = 0;
-
-    function drawMap() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var rect = canvas.getBoundingClientRect();
-      var w = Math.max(1, Math.floor(rect.width * dpr));
-      var h = Math.max(1, Math.floor(rect.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) {
-        canvas.width = w;
-        canvas.height = h;
-      }
-
-      var ctx = canvas.getContext('2d');
-      var styles = getComputedStyle(document.documentElement);
-      var paper = styles.getPropertyValue('--paper').trim() || '#F4F3EF';
-      var ink = styles.getPropertyValue('--ink').trim() || '#111315';
-      var line = styles.getPropertyValue('--line').trim() || '#DADBD6';
-      var signal = styles.getPropertyValue('--signal').trim() || '#FF5A1F';
-
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = paper;
-      ctx.fillRect(0, 0, rect.width, rect.height);
-
-      ctx.save();
-      ctx.translate(rect.width / 2 + panX, rect.height / 2 + panY);
-      ctx.scale(zoom, zoom);
-
-      // Abstract street grid
-      ctx.strokeStyle = line;
-      ctx.lineWidth = 1;
-      for (var gx = -320; gx <= 320; gx += 64) {
-        ctx.beginPath();
-        ctx.moveTo(gx, -240);
-        ctx.lineTo(gx, 240);
-        ctx.stroke();
-      }
-      for (var gy = -240; gy <= 240; gy += 64) {
-        ctx.beginPath();
-        ctx.moveTo(-320, gy);
-        ctx.lineTo(320, gy);
-        ctx.stroke();
-      }
-
-      // Main diagonal avenue
-      ctx.strokeStyle = ink;
-      ctx.globalAlpha = 0.18;
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(-260, 140);
-      ctx.lineTo(260, -140);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-
-      // Animated route line from active node to Kedai (0,0)
-      var src = nodes[activeNode];
-      ctx.save();
-      ctx.strokeStyle = signal;
-      ctx.lineWidth = 2;
-      ctx.setLineDash([6, 5]);
-      ctx.lineDashOffset = -dashOffset;
-      ctx.beginPath();
-      ctx.moveTo(src.x, src.y);
-      ctx.quadraticCurveTo(src.x * 0.4, 0, 0, 0);
-      ctx.stroke();
-      ctx.restore();
-
-      // Landmark nodes
-      Object.keys(nodes).forEach(function (k) {
-        var n = nodes[k];
-        var isAct = k === activeNode;
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, isAct ? 7 : 5, 0, Math.PI * 2);
-        ctx.fillStyle = isAct ? signal : ink;
-        ctx.fill();
-        ctx.font = '10px "JetBrains Mono", monospace';
-        ctx.fillStyle = ink;
-        ctx.fillText(n.label, n.x + 10, n.y + 4);
-      });
-
-      // Kedai Rizdatha beacon at (0,0)
-      ctx.beginPath();
-      ctx.arc(0, 0, 16 + Math.sin(dashOffset * 0.1) * 3, 0, Math.PI * 2);
-      ctx.strokeStyle = signal;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(0, 0, 7, 0, Math.PI * 2);
-      ctx.fillStyle = signal;
-      ctx.fill();
-
-      ctx.font = '600 11px "Space Grotesk", sans-serif';
-      ctx.fillStyle = ink;
-      ctx.fillText('KEDAI RIZDATHA', 12, -10);
-
-      ctx.restore();
-
-      dashOffset += 0.4;
-      if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-        requestAnimationFrame(drawMap);
-      }
-    }
 
     if (landmarksEl) {
       landmarksEl.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-node]');
         if (!btn) return;
-        activeNode = btn.getAttribute('data-node');
+        var key = btn.getAttribute('data-node');
         Array.prototype.slice.call(landmarksEl.querySelectorAll('[data-node]')).forEach(function (b) {
           b.classList.toggle('is-active', b === btn);
         });
-        if (etaEl && nodes[activeNode]) etaEl.textContent = nodes[activeNode].eta;
+        if (etaEl && routes[key]) etaEl.textContent = routes[key];
       });
     }
 
-    if (zoomIn) zoomIn.addEventListener('click', function () { zoom = Math.min(2, zoom + 0.25); });
-    if (zoomOut) zoomOut.addEventListener('click', function () { zoom = Math.max(0.6, zoom - 0.25); });
-    if (resetBtn) resetBtn.addEventListener('click', function () { zoom = 1; panX = 0; panY = 0; });
-
-    canvas.addEventListener('pointerdown', function (e) {
-      dragging = true;
-      lastX = e.clientX;
-      lastY = e.clientY;
-      canvas.setPointerCapture(e.pointerId);
+    stage.addEventListener('click', function (e) {
+      var fbtn = e.target.closest('[data-map-filter]');
+      if (!fbtn) return;
+      var mode = fbtn.getAttribute('data-map-filter');
+      Array.prototype.slice.call(stage.querySelectorAll('[data-map-filter]')).forEach(function (b) {
+        b.classList.toggle('is-active', b === fbtn);
+      });
+      stage.classList.toggle('is-arch', mode === 'mono');
     });
-    canvas.addEventListener('pointermove', function (e) {
-      if (!dragging) return;
-      panX += e.clientX - lastX;
-      panY += e.clientY - lastY;
-      lastX = e.clientX;
-      lastY = e.clientY;
-    });
-    canvas.addEventListener('pointerup', function (e) {
-      dragging = false;
-      if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
-    });
-
-    requestAnimationFrame(drawMap);
   }
 })();
