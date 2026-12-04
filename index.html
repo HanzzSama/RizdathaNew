@@ -86,7 +86,7 @@
       <canvas class="hero-canvas hero-particle-canvas" id="hero-particle-canvas" aria-hidden="true" data-parallax="1.2"></canvas>
 
       <div class="vertical-rail vertical-rail-left" aria-hidden="true">
-        <span>KEDAI PINGGIR JALAN // BUKA 17.00–00.00</span>
+        <span>KEDAI PINGGIR JALAN // BUKA 05.20–09.00</span>
       </div>
       <div class="vertical-rail vertical-rail-right" aria-hidden="true">
         <span>LAT -6.2088 / LON 106.8456</span>
@@ -117,7 +117,7 @@
             </p>
             <div class="hero-cta-row">
               <a href="#systems" class="btn btn-primary" data-i18n="hero_cta">Lihat Menu</a>
-              <span class="mono-label hero-coord">BUKA 17.00–00.00 WIB</span>
+              <span class="mono-label hero-coord">BUKA 05.20–09.00 WIB</span>
             </div>
           </div>
 
@@ -334,9 +334,8 @@
             <div class="testimonial-card" id="testimonial-card" aria-live="polite">
               <!-- Populated by main.js -->
             </div>
-            <div class="oscilloscope-wrap">
-              <span class="mono-label">SIGNAL WAVEFORM</span>
-              <canvas class="oscilloscope-canvas" id="oscilloscope-canvas" aria-hidden="true"></canvas>
+            <div class="testimonial-progress" aria-hidden="true">
+              <div class="testimonial-progress-fill" id="testimonial-progress-fill"></div>
             </div>
           </div>
 
@@ -386,10 +385,19 @@
           </div>
 
           <div class="calendar-slots-panel">
-            <span class="mono-label">SLOT TERSEDIA</span>
+            <span class="mono-label">INFO OPERASIONAL</span>
             <h3 class="slots-date-title" id="slots-date-title">Pilih tanggal</h3>
-            <div class="slots-list" id="slots-list"></div>
-            <p class="mono-label slots-note" id="slots-note">Mode statis lokal — pilih slot untuk simulasi reservasi.</p>
+            <div class="cal-status-badge" id="cal-status-badge">BUKA • 17.00–00.00 WIB</div>
+            <div class="cal-event-box" id="cal-event-box">
+              <span class="mono-label" id="cal-event-tag">REGULER</span>
+              <strong class="cal-event-title" id="cal-event-title">Menu Harian Kedai</strong>
+              <p class="cal-event-desc" id="cal-event-desc">Seluruh menu utama tersedia dimasak dadakan.</p>
+            </div>
+            <div class="cal-legend">
+              <span class="mono-label"><span class="legend-dot is-open"></span> BUKA</span>
+              <span class="mono-label"><span class="legend-dot is-event"></span> EVENT SPESIAL</span>
+              <span class="mono-label"><span class="legend-dot is-closed"></span> TUTUP</span>
+            </div>
           </div>
         </div>
       </div>
@@ -483,6 +491,50 @@
         </div>
       </div>
     </section>
+
+    <!-- 12 INSTAGRAM -->
+    <section class="section-instagram" id="instagram" data-section="12 INSTAGRAM" aria-labelledby="ig-title">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="mono-label">12 // INSTAGRAM</span>
+            <h2 class="section-h2" id="ig-title">@kedairizdatha</h2>
+          </div>
+          <a href="#end-of-signal" class="btn btn-primary btn-sm">Ikuti Kami ↗</a>
+        </div>
+
+        <div class="ig-grid" id="ig-grid">
+          <article class="ig-card ig-card-1">
+            <img src="assets/images/download (72).jpg" alt="Nasi Goreng pagi Kedai Rizdatha" loading="lazy">
+            <div class="ig-overlay">
+              <p class="ig-caption">Api pertama pukul 05.20 WIB.</p>
+              <button type="button" class="ig-like-btn" aria-pressed="false" aria-label="Suka postingan ini">♥ <span>128</span></button>
+            </div>
+          </article>
+          <article class="ig-card ig-card-2">
+            <img src="assets/images/potrat.jpg" alt="Suasana pagi di Kedai Rizdatha" loading="lazy">
+            <div class="ig-overlay">
+              <p class="ig-caption">Hangatnya sarapan di tepi jalan Tambakaji.</p>
+              <button type="button" class="ig-like-btn" aria-pressed="false" aria-label="Suka postingan ini">♥ <span>94</span></button>
+            </div>
+          </article>
+          <article class="ig-card ig-card-3">
+            <img src="assets/images/download (73).jpg" alt="Mie Tek-Tek Kedai Rizdatha" loading="lazy">
+            <div class="ig-overlay">
+              <p class="ig-caption">Bumbu ulek segar langsung dari wajan.</p>
+              <button type="button" class="ig-like-btn" aria-pressed="false" aria-label="Suka postingan ini">♥ <span>156</span></button>
+            </div>
+          </article>
+          <article class="ig-card ig-card-4">
+            <img src="assets/images/Donut Pastry Bakery YouTube Thumbnail Design Canva Editable Template Digital Download.jpg" alt="Kopi Tubruk Tepi" loading="lazy">
+            <div class="ig-overlay">
+              <p class="ig-caption">Kopi tubruk giling kasar teman pagi.</p>
+              <button type="button" class="ig-like-btn" aria-pressed="false" aria-label="Suka postingan ini">♥ <span>112</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- 06 END OF SIGNAL -->
@@ -491,7 +543,7 @@
       <div class="footer-brand-col">
         <span class="mono-label mono-label-light">06 // LOKASI &amp; KONTAK</span>
         <div class="footer-logo">Kedai Rizdatha</div>
-        <p class="footer-desc">Tempat makan pinggir jalan. Buka setiap hari pukul 17.00–00.00 WIB di Jakarta Selatan.</p>
+        <p class="footer-desc">Tempat makan pinggir jalan. Buka setiap pagi pukul 05.20–09.00 WIB di Tambakaji, Semarang.</p>
       </div>
 
       <div class="footer-form-col">
@@ -559,7 +611,10 @@
         </div>
         <button type="button" class="modal-close story-close" id="story-close" aria-label="Tutup story">✕</button>
       </div>
-      <canvas class="story-canvas" id="story-canvas" aria-hidden="true"></canvas>
+      <div class="story-media-wrap">
+        <img class="story-img" id="story-img" alt="" hidden>
+        <canvas class="story-canvas" id="story-canvas" aria-hidden="true"></canvas>
+      </div>
       <p class="story-text" id="story-text"></p>
       <div class="story-tap-zones" aria-hidden="true">
         <button type="button" class="story-tap-btn" id="story-prev" aria-label="Slide sebelumnya"></button>
@@ -611,6 +666,41 @@
         <a href="#location-map" class="btn btn-primary btn-sm">Peta Lokasi</a>
       </div>
     </div>
+  </div>
+
+  <!-- FLOATING REVIEW POPUP (BOTTOM LEFT) -->
+  <div class="review-widget" id="review-widget">
+    <div class="review-popup" id="review-popup" hidden role="dialog" aria-label="Beri Ulasan Kedai Rizdatha">
+      <div class="review-popup-head">
+        <span class="mono-label">ULASAN // KEDAI RIZDATHA</span>
+        <button type="button" class="modal-close" id="review-close" aria-label="Tutup ulasan">✕</button>
+      </div>
+      <h3 class="review-popup-title">Bagikan Kesan Anda</h3>
+      <div class="review-stars-row">
+        <div class="review-stars" id="review-stars" role="radiogroup" aria-label="Rating bintang">
+          <button type="button" class="star-btn is-active" data-star="1" aria-label="1 bintang">★</button>
+          <button type="button" class="star-btn is-active" data-star="2" aria-label="2 bintang">★</button>
+          <button type="button" class="star-btn is-active" data-star="3" aria-label="3 bintang">★</button>
+          <button type="button" class="star-btn is-active" data-star="4" aria-label="4 bintang">★</button>
+          <button type="button" class="star-btn is-active" data-star="5" aria-label="5 bintang">★</button>
+        </div>
+        <span class="mono-label review-mood" id="review-mood">LUAR BIASA</span>
+      </div>
+      <form class="review-form" id="review-form">
+        <input type="text" id="review-name" placeholder="Nama Anda" required maxlength="40">
+        <textarea id="review-text" rows="3" placeholder="Ceritakan rasa atau suasana kedai..." required maxlength="180"></textarea>
+        <label class="review-upload-label" for="review-photo">
+          <span id="review-upload-text">+ Tambah Foto (Opsional)</span>
+          <input type="file" id="review-photo" accept="image/*" hidden>
+        </label>
+        <img class="review-photo-preview" id="review-photo-preview" alt="Pratinjau foto ulasan" hidden>
+        <button type="submit" class="btn btn-signal btn-sm">Kirim Ulasan</button>
+      </form>
+    </div>
+    <button type="button" class="review-fab" id="review-fab" aria-expanded="false" aria-controls="review-popup">
+      <span class="review-fab-star" aria-hidden="true">★</span>
+      <span>Beri Ulasan</span>
+    </button>
   </div>
 
   <!-- HUD TELEMETRY -->

@@ -201,23 +201,40 @@
     var counter = document.getElementById('transmission-counter');
     var prevBtn = document.getElementById('prev-transmission');
     var nextBtn = document.getElementById('next-transmission');
+    var fill = document.getElementById('testimonial-progress-fill');
+    var stage = document.querySelector('.transmissions-stage');
     if (!card || !DATA) return;
 
     var idx = 0;
+    var duration = 10000; // 10 detik
+    var startTime = performance.now();
+    var paused = false;
+
+    var txImgs = [
+      'assets/images/download (72).jpg',
+      'assets/images/download (73).jpg',
+      'assets/images/Donut Pastry Bakery YouTube Thumbnail Design Canva Editable Template Digital Download.jpg'
+    ];
+
     function renderSlide() {
       var item = DATA.transmissions[idx];
-      card.innerHTML = '<blockquote class="testimonial-quote">“' + item.quote + '”</blockquote>' +
+      card.innerHTML = '<div class="testimonial-copy">' +
+        '<blockquote class="testimonial-quote">“' + item.quote + '”</blockquote>' +
         '<div class="testimonial-author">' +
         buildAvatarSvg(item.seed) +
         '<div>' +
         '<p class="author-name">' + item.author + '</p>' +
         '<p class="author-role">' + item.role + '</p>' +
         '</div>' +
-        '</div>';
+        '</div>' +
+        '</div>' +
+        '<div class="testimonial-visual"><img src="' + txImgs[idx % txImgs.length] + '" alt="' + item.author + '" loading="lazy"></div>';
       if (counter) counter.textContent = '0' + (idx + 1) + ' / 0' + DATA.transmissions.length;
       if (window.RIZDATHA_VISUALS) {
         window.RIZDATHA_VISUALS.setOscilloscope(item.waveFreq, item.waveAmp);
       }
+      startTime = performance.now();
+      if (fill) fill.style.width = '0%';
     }
 
     if (prevBtn) {
@@ -232,7 +249,28 @@
         renderSlide();
       });
     }
+    if (stage) {
+      stage.addEventListener('pointerenter', function () { paused = true; });
+      stage.addEventListener('pointerleave', function () { paused = false; startTime = performance.now(); });
+    }
+
+    function tickProgress(now) {
+      if (!paused) {
+        var elapsed = now - startTime;
+        var pct = Math.min(100, (elapsed / duration) * 100);
+        if (fill) fill.style.width = pct.toFixed(1) + '%';
+        if (elapsed >= duration) {
+          idx = (idx + 1) % DATA.transmissions.length;
+          renderSlide();
+        }
+      }
+      requestAnimationFrame(tickProgress);
+    }
+
     renderSlide();
+    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      requestAnimationFrame(tickProgress);
+    }
   }
 
   function initNavbarAndForm() {
@@ -383,6 +421,8 @@
     initDynamicIsland();
     initTodayMenuScale();
     initMemoriesDeck();
+    initReviewPopup();
+    initInstagram();
     initNavbarAndForm();
     initHud();
     if (window.RIZDATHA_VISUALS) window.RIZDATHA_VISUALS.init();
@@ -396,12 +436,17 @@
     var tagEl = document.getElementById('story-viewer-tag');
     var titleEl = document.getElementById('story-viewer-title');
     var textEl = document.getElementById('story-text');
+    var imgEl = document.getElementById('story-img');
+    var canvasEl = document.getElementById('story-canvas');
     var closeBtn = document.getElementById('story-close');
     var prevBtn = document.getElementById('story-prev');
     var nextBtn = document.getElementById('story-next');
     if (!strip || !viewer || !DATA || !DATA.stories) return;
 
     strip.innerHTML = DATA.stories.map(function (st, idx) {
+      var bars = st.slides.map(function () {
+        return '<span class="story-tile-bar"></span>';
+      }).join('');
       return '<button type="button" class="story-tile" data-story-idx="' + idx + '" role="listitem" aria-label="Buka story ' + st.title + '">' +
         '<span class="story-tile-top">' +
         '<span class="story-ring"><span class="story-core">' + st.label.slice(0, 2) + '</span></span>' +
@@ -412,12 +457,27 @@
         '<span class="mono-label">' + st.label + '</span>' +
         '<span class="story-tile-title">' + st.title + '</span>' +
         '</span>' +
+        '<span class="story-tile-bars" aria-hidden="true">' + bars + '</span>' +
         '</button>';
     }).join('');
 
     var activeStory = 0;
     var activeSlide = 0;
     var timer = null;
+    var seenMap = {};
+
+    function markSlideSeen(sIdx, slIdx) {
+      if (!seenMap[sIdx]) seenMap[sIdx] = {};
+      seenMap[sIdx][slIdx] = true;
+      var tile = strip.querySelector('[data-story-idx="' + sIdx + '"]');
+      if (!tile) return;
+      var barEls = tile.querySelectorAll('.story-tile-bar');
+      if (barEls[slIdx]) barEls[slIdx].classList.add('is-seen');
+      var total = DATA.stories[sIdx].slides.length;
+      if (Object.keys(seenMap[sIdx]).length >= total) {
+        tile.classList.add('is-seen');
+      }
+    }
 
     function renderSlide() {
       var st = DATA.stories[activeStory];
@@ -425,31 +485,52 @@
       tagEl.textContent = sl.tag;
       titleEl.textContent = st.title;
       textEl.textContent = sl.text;
+      if (imgEl && canvasEl && sl.img) {
+        var storyCardEl = viewer.querySelector('.story-card');
+        imgEl.onload = function () {
+          if (!storyCardEl) return;
+          var isLand = imgEl.naturalWidth >= imgEl.naturalHeight;
+          storyCardEl.classList.toggle('is-landscape', isLand);
+          storyCardEl.classList.toggle('is-portrait', !isLand);
+        };
+        imgEl.src = sl.img;
+        imgEl.alt = st.title;
+        imgEl.hidden = false;
+        canvasEl.hidden = true;
+      } else if (imgEl && canvasEl) {
+        imgEl.hidden = true;
+        canvasEl.hidden = false;
+      }
       if (window.RIZDATHA_VISUALS) window.RIZDATHA_VISUALS.setStoryVisual(sl.visual);
 
       progressRow.innerHTML = st.slides.map(function (_, i) {
-        var w = i < activeSlide ? '100%' : (i === activeSlide ? '100%' : '0%');
-        var op = i <= activeSlide ? '1' : '0.2';
-        return '<div class="story-seg"><div class="story-seg-fill" style="width:' + w + ';opacity:' + op + '"></div></div>';
+        if (i < activeSlide) {
+          return '<div class="story-seg"><div class="story-seg-fill" style="width:100%"></div></div>';
+        }
+        if (i === activeSlide) {
+          return '<div class="story-seg"><div class="story-seg-fill is-active"></div></div>';
+        }
+        return '<div class="story-seg"><div class="story-seg-fill" style="width:0%"></div></div>';
       }).join('');
 
       clearTimeout(timer);
+      markSlideSeen(activeStory, activeSlide);
       timer = setTimeout(nextSlide, 4000);
     }
+
+    viewer.hidden = false;
 
     function openStory(idx) {
       activeStory = idx;
       activeSlide = 0;
-      var btn = strip.querySelector('[data-story-idx="' + idx + '"]');
-      if (btn) btn.classList.add('is-seen');
-      viewer.hidden = false;
+      viewer.classList.add('is-open');
       renderSlide();
-      closeBtn.focus();
+      setTimeout(function () { closeBtn.focus(); }, 100);
     }
 
     function closeStory() {
       clearTimeout(timer);
-      viewer.hidden = true;
+      viewer.classList.remove('is-open');
     }
 
     function nextSlide() {
@@ -484,7 +565,7 @@
       if (e.target === viewer) closeStory();
     });
     document.addEventListener('keydown', function (e) {
-      if (viewer.hidden) return;
+      if (!viewer.classList.contains('is-open')) return;
       if (e.key === 'Escape') closeStory();
       if (e.key === 'ArrowRight') nextSlide();
       if (e.key === 'ArrowLeft') prevSlide();
@@ -497,9 +578,11 @@
     var prevBtn = document.getElementById('cal-prev');
     var nextBtn = document.getElementById('cal-next');
     var dateTitle = document.getElementById('slots-date-title');
-    var slotsList = document.getElementById('slots-list');
-    var slotsNote = document.getElementById('slots-note');
-    if (!grid || !DATA || !DATA.calendarSlots) return;
+    var statusBadge = document.getElementById('cal-status-badge');
+    var eventTag = document.getElementById('cal-event-tag');
+    var eventTitle = document.getElementById('cal-event-title');
+    var eventDesc = document.getElementById('cal-event-desc');
+    if (!grid || !DATA || !DATA.calendarEvents) return;
 
     var months = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGU', 'SEP', 'OKT', 'NOV', 'DES'];
     var now = new Date();
@@ -510,16 +593,63 @@
     var viewMonth = todayMonth;
     var selectedDay = todayDate;
 
-    function renderSlots(day) {
+    function renderDayInfo(day) {
+      if (!day) {
+        dateTitle.textContent = months[viewMonth] + ' ' + viewYear;
+        if (statusBadge) {
+          statusBadge.classList.remove('is-closed');
+          statusBadge.textContent = 'PILIH TANGGAL';
+        }
+        eventTag.textContent = 'INFO';
+        eventTitle.textContent = 'Pilih Tanggal';
+        eventDesc.textContent = 'Klik salah satu tanggal pada kalender untuk melihat status buka/tutup dan event spesial.';
+        return;
+      }
       dateTitle.textContent = day + ' ' + months[viewMonth] + ' ' + viewYear;
-      var slots = (day % 2 === 0) ? DATA.calendarSlots.defaultSlots : DATA.calendarSlots.altSlots;
-      slotsList.innerHTML = slots.map(function (s) {
-        var disabled = s.status !== 'Tersedia' ? ' disabled' : '';
-        return '<button type="button" class="slot-btn" data-time="' + s.time + '"' + disabled + '>' +
-          '<span><strong>' + s.time + '</strong> — ' + s.topic + '</span>' +
-          '<span class="mono-label">' + s.status + '</span>' +
-          '</button>';
-      }).join('');
+      var isClosed = DATA.calendarEvents.closedDays.indexOf(day) !== -1;
+      var ev = DATA.calendarEvents.events[day];
+
+      if (statusBadge) {
+        var isTodaySelected = (viewYear === todayYear && viewMonth === todayMonth && day === todayDate);
+        var selTime = new Date(viewYear, viewMonth, day).getTime();
+        var todayMidnight = new Date(todayYear, todayMonth, todayDate).getTime();
+        var minsNow = now.getHours() * 60 + now.getMinutes();
+
+        if (isClosed) {
+          statusBadge.classList.add('is-closed');
+          statusBadge.textContent = 'TUTUP • LIBUR OPERASIONAL';
+        } else if (isTodaySelected) {
+          if (minsNow < 5 * 60 + 20) {
+            statusBadge.classList.add('is-closed');
+            statusBadge.textContent = 'BELUM DIBUKA • BUKA 05.20 WIB';
+          } else if (minsNow < 9 * 60) {
+            statusBadge.classList.remove('is-closed');
+            statusBadge.textContent = 'SEDANG BUKA • 05.20–09.00 WIB';
+          } else {
+            statusBadge.classList.add('is-closed');
+            statusBadge.textContent = 'SUDAH TUTUP • BUKA BESOK 05.20';
+          }
+        } else if (selTime < todayMidnight) {
+          statusBadge.classList.add('is-closed');
+          statusBadge.textContent = 'SUDAH LEWAT • 05.20–09.00 WIB';
+        } else {
+          statusBadge.classList.remove('is-closed');
+          statusBadge.textContent = 'JADWAL BUKA • 05.20–09.00 WIB';
+        }
+      }
+      if (ev) {
+        eventTag.textContent = ev.tag;
+        eventTitle.textContent = ev.title;
+        eventDesc.textContent = ev.desc;
+      } else if (isClosed) {
+        eventTag.textContent = 'LIBUR';
+        eventTitle.textContent = 'Kedai Tutup Sementara';
+        eventDesc.textContent = 'Istirahat operasional rutin. Buka kembali esok pagi pukul 05.20 WIB.';
+      } else {
+        eventTag.textContent = 'REGULER';
+        eventTitle.textContent = 'Menu Harian Kedai';
+        eventDesc.textContent = 'Seluruh menu utama tersedia dimasak dadakan dengan bumbu ulek segar.';
+      }
     }
 
     function renderCalendar() {
@@ -531,13 +661,16 @@
         html += '<div class="cal-day is-empty" aria-hidden="true"></div>';
       }
       for (var d = 1; d <= daysInMonth; d++) {
-        var avail = (d % 3 !== 0) ? ' is-available' : '';
+        var isClosed = DATA.calendarEvents.closedDays.indexOf(d) !== -1;
+        var hasEvent = Boolean(DATA.calendarEvents.events[d]);
+        var avail = !isClosed ? ' is-available' : ' is-closed';
+        var evCls = hasEvent ? ' is-event' : '';
         var sel = (d === selectedDay) ? ' is-selected' : '';
         var isToday = (viewYear === todayYear && viewMonth === todayMonth && d === todayDate) ? ' is-today' : '';
-        html += '<button type="button" class="cal-day' + avail + sel + isToday + '" data-day="' + d + '">' + d + '</button>';
+        html += '<button type="button" class="cal-day' + avail + evCls + sel + isToday + '" data-day="' + d + '"><span class="cal-num">' + d + '</span></button>';
       }
       grid.innerHTML = html;
-      renderSlots(selectedDay);
+      renderDayInfo(selectedDay);
     }
 
     grid.addEventListener('click', function (e) {
@@ -547,24 +680,16 @@
       renderCalendar();
     });
 
-    slotsList.addEventListener('click', function (e) {
-      var btn = e.target.closest('.slot-btn');
-      if (!btn || btn.disabled) return;
-      Array.prototype.slice.call(slotsList.querySelectorAll('.slot-btn')).forEach(function (b) { b.classList.remove('is-selected'); });
-      btn.classList.add('is-selected');
-      slotsNote.textContent = 'Slot ' + btn.getAttribute('data-time') + ' dipilih (simulasi lokal, belum terhubung ke server).';
-    });
-
     if (prevBtn) prevBtn.addEventListener('click', function () {
       viewMonth--;
       if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-      selectedDay = 1;
+      selectedDay = (viewYear === todayYear && viewMonth === todayMonth) ? todayDate : null;
       renderCalendar();
     });
     if (nextBtn) nextBtn.addEventListener('click', function () {
       viewMonth++;
       if (viewMonth > 11) { viewMonth = 0; viewYear++; }
-      selectedDay = 1;
+      selectedDay = (viewYear === todayYear && viewMonth === todayMonth) ? todayDate : null;
       renderCalendar();
     });
     renderCalendar();
@@ -965,7 +1090,8 @@
       var now = new Date();
       var hh = now.getHours();
       var mm = now.getMinutes();
-      var isOpen = hh >= 17;
+      var mins = hh * 60 + mm;
+      var isOpen = mins >= (5 * 60 + 20) && mins < (9 * 60);
 
       if (hhEl) hhEl.textContent = String(hh).padStart(2, '0');
       if (mmEl) mmEl.textContent = String(mm).padStart(2, '0');
@@ -974,10 +1100,10 @@
       statusEl.classList.toggle('is-open', isOpen);
       if (isOpen) {
         statusEl.textContent = 'Open';
-        noteEl.textContent = 'Kompor menyala • Buka hingga 00.00 WIB.';
+        noteEl.textContent = 'Kompor menyala • Buka pagi 05.20–09.00 WIB.';
       } else {
         statusEl.textContent = 'Closed';
-        noteEl.textContent = 'Buka kembali pukul 17.00 WIB.';
+        noteEl.textContent = 'Buka kembali pagi pukul 05.20 WIB.';
       }
     }
 
@@ -1092,5 +1218,105 @@
         }
       });
     }
+  }
+
+  function initReviewPopup() {
+    var widget = document.getElementById('review-widget');
+    var fab = document.getElementById('review-fab');
+    var popup = document.getElementById('review-popup');
+    var closeBtn = document.getElementById('review-close');
+    var starsWrap = document.getElementById('review-stars');
+    var moodEl = document.getElementById('review-mood');
+    var form = document.getElementById('review-form');
+    var nameInput = document.getElementById('review-name');
+    var textInput = document.getElementById('review-text');
+    var photoInput = document.getElementById('review-photo');
+    var photoPreview = document.getElementById('review-photo-preview');
+    var uploadText = document.getElementById('review-upload-text');
+    if (!widget || !fab || !popup || !form) return;
+
+    var rating = 5;
+    var photoUrl = '';
+    var moods = ['KURANG', 'BIASA', 'CUKUP', 'MANTAP', 'LUAR BIASA'];
+    var starBtns = Array.prototype.slice.call(starsWrap.querySelectorAll('.star-btn'));
+
+    popup.hidden = false;
+    function setOpen(open) {
+      popup.classList.toggle('is-open', open);
+      fab.setAttribute('aria-expanded', String(open));
+      if (open && nameInput) setTimeout(function () { nameInput.focus(); }, 120);
+    }
+
+    fab.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!popup.classList.contains('is-open'));
+    });
+    if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('click', function (e) {
+      if (!widget.contains(e.target)) setOpen(false);
+    });
+
+    starsWrap.addEventListener('click', function (e) {
+      var btn = e.target.closest('.star-btn');
+      if (!btn) return;
+      rating = parseInt(btn.getAttribute('data-star'), 10) || 5;
+      starBtns.forEach(function (b, i) {
+        b.classList.toggle('is-active', i < rating);
+      });
+      if (moodEl) moodEl.textContent = moods[rating - 1] || 'LUAR BIASA';
+    });
+
+    if (photoInput && photoPreview) {
+      photoInput.addEventListener('change', function () {
+        var file = photoInput.files && photoInput.files[0];
+        if (!file) return;
+        photoUrl = URL.createObjectURL(file);
+        photoPreview.src = photoUrl;
+        photoPreview.hidden = false;
+        if (uploadText) uploadText.textContent = 'Ganti Foto';
+      });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = nameInput.value.trim();
+      var text = textInput.value.trim();
+      if (!name || !text) return;
+
+      if (DATA && DATA.transmissions) {
+        DATA.transmissions.unshift({
+          id: 'tx-user-' + Date.now(),
+          quote: text,
+          author: name,
+          role: 'Ulasan Pengunjung • ★ ' + rating + '/5',
+          waveFreq: 2.5,
+          waveAmp: 0.7,
+          seed: 1
+        });
+      }
+      form.reset();
+      if (photoPreview) { photoPreview.hidden = true; photoPreview.src = ''; }
+      if (uploadText) uploadText.textContent = '+ Tambah Foto (Opsional)';
+      photoUrl = '';
+      setOpen(false);
+      showToast('TERIMA KASIH! ULASAN DITAMBAHKAN.');
+    });
+  }
+
+  function initInstagram() {
+    var grid = document.getElementById('ig-grid');
+    if (!grid) return;
+
+    grid.addEventListener('click', function (e) {
+      var btn = e.target.closest('.ig-like-btn');
+      if (!btn) return;
+      var liked = btn.classList.toggle('is-liked');
+      btn.setAttribute('aria-pressed', String(liked));
+      var countEl = btn.querySelector('span');
+      if (countEl) {
+        var n = parseInt(countEl.textContent, 10) || 0;
+        countEl.textContent = String(liked ? n + 1 : n - 1);
+      }
+    });
   }
 })();

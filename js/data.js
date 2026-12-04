@@ -117,8 +117,8 @@
         label: 'WAJAN',
         title: 'Api & Asap Wajan',
         slides: [
-          { tag: 'DAPUR 01/02', text: 'Kompor dinyalakan pukul 17.00 WIB dengan bumbu ulek segar.', visual: 'atlas' },
-          { tag: 'DAPUR 02/02', text: 'Nasi goreng pertama siap disajikan hangat dalam 5 menit.', visual: 'wave' }
+          { tag: 'DAPUR 01/02', text: 'Kompor dinyalakan pukul 17.00 WIB dengan bumbu ulek segar.', visual: 'atlas', img: 'assets/images/download (72).jpg' },
+          { tag: 'DAPUR 02/02', text: 'Nasi goreng pertama siap disajikan hangat dalam 5 menit.', visual: 'wave', img: 'assets/images/download (73).jpg' }
         ]
       },
       {
@@ -126,8 +126,8 @@
         label: 'SAMBAL',
         title: 'Ulek Cabai Rawit',
         slides: [
-          { tag: 'RACIK 01/02', text: 'Cabai rawit merah dan bawang putih diulek dadakan.', visual: 'pulse' },
-          { tag: 'RACIK 02/02', text: 'Tersedia level 1 sampai 5 sesuai ketahanan pedas Anda.', visual: 'atlas' }
+          { tag: 'RACIK 01/02', text: 'Cabai rawit merah dan bawang putih diulek dadakan.', visual: 'pulse', img: 'assets/images/Pastry Recipe YouTube Thumbnail for Bakeries, Cafe and Restaurant YouTube Channels.jpg' },
+          { tag: 'RACIK 02/02', text: 'Tersedia level 1 sampai 5 sesuai ketahanan pedas Anda.', visual: 'atlas', img: 'assets/images/download (72).jpg' }
         ]
       },
       {
@@ -135,8 +135,8 @@
         label: 'KOPI',
         title: 'Seduh Malam Hari',
         slides: [
-          { tag: 'SEDUH 01/02', text: 'Robusta giling kasar diseduh air 94°C di gelas beling.', visual: 'lattice' },
-          { tag: 'SEDUH 02/02', text: 'Teman setia obrolan santai di tepi jalan hingga tengah malam.', visual: 'pulse' }
+          { tag: 'SEDUH 01/02', text: 'Robusta giling kasar diseduh air 94°C di gelas beling.', visual: 'lattice', img: 'assets/images/Donut Pastry Bakery YouTube Thumbnail Design Canva Editable Template Digital Download.jpg' },
+          { tag: 'SEDUH 02/02', text: 'Teman setia obrolan santai di tepi jalan hingga tengah malam.', visual: 'pulse', img: 'assets/images/Let\'s Cook Breakfast Vlog YouTube Thumbnail Bakery Cafe and Restaurant Canva Template.jpg' }
         ]
       },
       {
@@ -144,20 +144,18 @@
         label: 'SUASANA',
         title: 'Tepi Jalan Malam',
         slides: [
-          { tag: 'KEDAI 01/01', text: 'Suasana akrab di bawah lampu tenda — Jakarta Selatan.', visual: 'wave' }
+          { tag: 'KEDAI 01/01', text: 'Suasana akrab di bawah lampu tenda — Semarang.', visual: 'wave', img: 'assets/images/potrat.jpg' }
         ]
       }
     ],
-    calendarSlots: {
-      defaultSlots: [
-        { time: '18:00 WIB', topic: 'Meja Awal Malam (2–4 Orang)', status: 'Tersedia' },
-        { time: '20:00 WIB', topic: 'Jam Ramai / Rombongan', status: 'Tersedia' },
-        { time: '22:00 WIB', topic: 'Sesi Larut Malam', status: 'Penuh' }
-      ],
-      altSlots: [
-        { time: '19:00 WIB', topic: 'Makan Malam Santai', status: 'Tersedia' },
-        { time: '21:30 WIB', topic: 'Kopi & Mie Tek-Tek', status: 'Tersedia' }
-      ]
+    calendarEvents: {
+      closedDays: [7, 14, 21, 28], // Setiap Senin libur operasional (contoh)
+      events: {
+        5: { tag: 'EVENT AKHIR PEKAN', title: 'Malam Kopi Tubruk & Gorengan', desc: 'Gratis pisang goreng hangat untuk setiap pembelian 2 Kopi Tubruk Tepi.' },
+        12: { tag: 'MENU SPESIAL', title: 'Promo Paket Berdua', desc: '2 Nasi Goreng Rizdatha + 2 Es Teh Manis hanya Rp 42.000.' },
+        17: { tag: 'HARI NASIONAL', title: 'Menu Kemerdekaan / Nasional', desc: 'Porsi ekstra telur dadar & sambal ulek spesial hari nasional.' },
+        25: { tag: 'SPESIAL RAMADHAN / LIBUR', title: 'Paket Takjil & Sahur Hangat', desc: 'Buka lebih awal pukul 16.30 WIB dengan kolak hangat dan mie tek-tek.' }
+      }
     },
     diagnosticQuestions: [
       {
