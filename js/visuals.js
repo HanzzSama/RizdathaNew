@@ -82,6 +82,8 @@
 
     ctx.strokeStyle = strokeStyle;
     ctx.lineWidth = 1;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
 
     for (var l = 0; l < levels.length; l++) {
       var thresh = levels[l];
@@ -180,7 +182,7 @@
         var ctx = heroContour.getContext('2d');
         ctx.setTransform(hc.dpr, 0, 0, hc.dpr, 0, 0);
         ctx.clearRect(0, 0, hc.w, hc.h);
-        drawContours(ctx, hc.w, hc.h, 34, 20, [0.25, 0.38, 0.5, 0.62, 0.75], t, state.pattern, 'rgba(169, 174, 184, 0.45)');
+        drawContours(ctx, hc.w, hc.h, 48, 28, [0.25, 0.38, 0.5, 0.62, 0.75], t, state.pattern, 'rgba(190, 178, 162, 0.28)');
       }
 
       if (heroOrb && state.visibleMap.get(heroOrb)) {
@@ -275,12 +277,16 @@
         slctx.clearRect(0, 0, sl.w, sl.h);
         var spread = reducedMotion ? 16 : 8 + state.sliceSpread * 22;
         var baseCy = sl.h * 0.5;
+        var px = (state.pointerX - 0.5) * 18;
+        var py = (state.pointerY - 0.5) * 10;
         for (var layer = 0; layer < 6; layer++) {
-          var offsetY = (layer - 2.5) * spread;
+          var depth = (layer - 2.5);
+          var offsetY = depth * spread + depth * py * 0.35;
+          var offsetX = depth * px * 0.45;
           slctx.beginPath();
-          slctx.strokeStyle = layer === 5 ? '#FF5A1F' : 'rgba(17, 19, 21, 0.5)';
-          slctx.lineWidth = layer === 5 ? 1.5 : 1;
-          slctx.ellipse(sl.w / 2, baseCy + offsetY, sl.w * 0.34, sl.h * 0.11, 0, 0, Math.PI * 2);
+          slctx.strokeStyle = layer === 5 ? '#E63900' : 'rgba(23, 20, 18, ' + (0.18 + layer * 0.08).toFixed(2) + ')';
+          slctx.lineWidth = layer === 5 ? 2 : 1;
+          slctx.ellipse(sl.w / 2 + offsetX, baseCy + offsetY, sl.w * (0.34 - layer * 0.01), sl.h * 0.11, 0, 0, Math.PI * 2);
           slctx.stroke();
         }
       }

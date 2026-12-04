@@ -7,7 +7,7 @@
   <meta name="description" content="Kedai Rizdatha adalah tempat makan pinggir jalan yang menyajikan hidangan rumahan, racikan bumbu segar, dan kopi seduh malam.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js" defer></script>
   <script src="js/visuals.js" defer></script>
@@ -122,12 +122,15 @@
           </div>
 
           <div class="hero-pattern-panel" aria-label="Pemilih pola kontur">
-            <span class="mono-label">POLA KONTUR</span>
+            <div class="pattern-panel-head">
+              <span class="mono-label">POLA KONTUR</span>
+              <span class="mono-label pattern-mode-name" id="pattern-mode-name">PUNGGUNGAN</span>
+            </div>
             <div class="pattern-selectors" role="group" aria-label="Pilih mode topografi kontur">
-              <button type="button" class="pattern-btn is-active" data-pattern="0" aria-pressed="true" aria-label="Pola kontur 1: Punggungan">01</button>
-              <button type="button" class="pattern-btn" data-pattern="1" aria-pressed="false" aria-label="Pola kontur 2: Lembah">02</button>
-              <button type="button" class="pattern-btn" data-pattern="2" aria-pressed="false" aria-label="Pola kontur 3: Interferensi">03</button>
-              <button type="button" class="pattern-btn" data-pattern="3" aria-pressed="false" aria-label="Pola kontur 4: Teras">04</button>
+              <button type="button" class="pattern-btn is-active" data-pattern="0" data-name="PUNGGUNGAN" aria-pressed="true" aria-label="Pola kontur 1: Punggungan">01</button>
+              <button type="button" class="pattern-btn" data-pattern="1" data-name="LEMBAH" aria-pressed="false" aria-label="Pola kontur 2: Lembah">02</button>
+              <button type="button" class="pattern-btn" data-pattern="2" data-name="INTERFERENSI" aria-pressed="false" aria-label="Pola kontur 3: Interferensi">03</button>
+              <button type="button" class="pattern-btn" data-pattern="3" data-name="TERAS" aria-pressed="false" aria-label="Pola kontur 4: Teras">04</button>
             </div>
           </div>
         </div>
@@ -155,6 +158,85 @@
       </div>
     </section>
 
+    <!-- 01B MENU HARI INI (AUTO INFINITE SLIDER) -->
+    <section class="section-today-menu" id="today-menu" data-section="01B MENU HARI INI" aria-labelledby="today-menu-title">
+      <div class="container today-menu-head">
+        <div class="channel-meta">
+          <span class="mono-label">01B // MENU HARI INI</span>
+          <span class="crosshair" aria-hidden="true">+</span>
+        </div>
+        <h2 class="section-h2" id="today-menu-title">MENU HARI INI</h2>
+        <p class="section-lead">Racikan segar siap saji langsung dari wajan setiap malam</p>
+      </div>
+
+      <div class="menu-marquee">
+        <div class="menu-marquee-track">
+          <article class="today-card">
+            <img class="today-thumb" src="assets/images/download (72).jpg" alt="Nasi Goreng Rizdatha" loading="lazy">
+            <div class="today-card-top"><span class="mono-label">BEST</span><span class="today-price">Rp 22.000</span></div>
+            <h3 class="today-title">Nasi Goreng Rizdatha</h3>
+            <p class="today-desc">Asap wajan, telur setengah matang, acar timun segar.</p>
+          </article>
+          <article class="today-card">
+            <img class="today-thumb" src="assets/images/download (73).jpg" alt="Mie Tek-Tek Malam" loading="lazy">
+            <div class="today-card-top"><span class="mono-label">HOT</span><span class="today-price">Rp 20.000</span></div>
+            <h3 class="today-title">Mie Tek-Tek Malam</h3>
+            <p class="today-desc">Kuah kaldu kental berempah dengan sawi dan bakso urat.</p>
+          </article>
+          <article class="today-card">
+            <img class="today-thumb" src="assets/images/Let's Cook Breakfast Vlog YouTube Thumbnail Bakery Cafe and Restaurant Canva Template.jpg" alt="Kwetiau Asap Wajan" loading="lazy">
+            <div class="today-card-top"><span class="mono-label">NEW</span><span class="today-price">Rp 23.000</span></div>
+            <h3 class="today-title">Kwetiau Asap Wajan</h3>
+            <p class="today-desc">Kwetiau goreng api besar dengan tauge renyah dan udang.</p>
+          </article>
+          <article class="today-card">
+            <img class="today-thumb" src="assets/images/Pastry Recipe YouTube Thumbnail for Bakeries, Cafe and Restaurant YouTube Channels.jpg" alt="Ayam Geprek Ulek" loading="lazy">
+            <div class="today-card-top"><span class="mono-label">SPICY</span><span class="today-price">Rp 21.000</span></div>
+            <h3 class="today-title">Ayam Geprek Ulek</h3>
+            <p class="today-desc">Ayam goreng renyah dengan sambal rawit ulek dadakan.</p>
+          </article>
+          <article class="today-card">
+            <img class="today-thumb" src="assets/images/Donut Pastry Bakery YouTube Thumbnail Design Canva Editable Template Digital Download.jpg" alt="Kopi Tubruk Tepi" loading="lazy">
+            <div class="today-card-top"><span class="mono-label">BREW</span><span class="today-price">Rp 10.000</span></div>
+            <h3 class="today-title">Kopi Tubruk Tepi</h3>
+            <p class="today-desc">Robusta giling kasar seduh panas dalam gelas beling.</p>
+          </article>
+
+          <!-- Duplicate set for seamless infinite loop -->
+          <article class="today-card" aria-hidden="true">
+            <img class="today-thumb" src="assets/images/download (72).jpg" alt="" loading="lazy">
+            <div class="today-card-top"><span class="mono-label">BEST</span><span class="today-price">Rp 22.000</span></div>
+            <h3 class="today-title">Nasi Goreng Rizdatha</h3>
+            <p class="today-desc">Asap wajan, telur setengah matang, acar timun segar.</p>
+          </article>
+          <article class="today-card" aria-hidden="true">
+            <img class="today-thumb" src="assets/images/download (73).jpg" alt="" loading="lazy">
+            <div class="today-card-top"><span class="mono-label">HOT</span><span class="today-price">Rp 20.000</span></div>
+            <h3 class="today-title">Mie Tek-Tek Malam</h3>
+            <p class="today-desc">Kuah kaldu kental berempah dengan sawi dan bakso urat.</p>
+          </article>
+          <article class="today-card" aria-hidden="true">
+            <img class="today-thumb" src="assets/images/Let's Cook Breakfast Vlog YouTube Thumbnail Bakery Cafe and Restaurant Canva Template.jpg" alt="" loading="lazy">
+            <div class="today-card-top"><span class="mono-label">NEW</span><span class="today-price">Rp 23.000</span></div>
+            <h3 class="today-title">Kwetiau Asap Wajan</h3>
+            <p class="today-desc">Kwetiau goreng api besar dengan tauge renyah dan udang.</p>
+          </article>
+          <article class="today-card" aria-hidden="true">
+            <img class="today-thumb" src="assets/images/Pastry Recipe YouTube Thumbnail for Bakeries, Cafe and Restaurant YouTube Channels.jpg" alt="" loading="lazy">
+            <div class="today-card-top"><span class="mono-label">SPICY</span><span class="today-price">Rp 21.000</span></div>
+            <h3 class="today-title">Ayam Geprek Ulek</h3>
+            <p class="today-desc">Ayam goreng renyah dengan sambal rawit ulek dadakan.</p>
+          </article>
+          <article class="today-card" aria-hidden="true">
+            <img class="today-thumb" src="assets/images/Donut Pastry Bakery YouTube Thumbnail Design Canva Editable Template Digital Download.jpg" alt="" loading="lazy">
+            <div class="today-card-top"><span class="mono-label">BREW</span><span class="today-price">Rp 10.000</span></div>
+            <h3 class="today-title">Kopi Tubruk Tepi</h3>
+            <p class="today-desc">Robusta giling kasar seduh panas dalam gelas beling.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 02 SELECTED SYSTEMS -->
     <section class="section-systems" id="systems" data-section="02 SELECTED SYSTEMS" aria-labelledby="systems-title">
       <div class="container">
@@ -178,38 +260,44 @@
       </div>
     </section>
 
-    <!-- 03 FIELD NOTES -->
-    <section class="section-field-notes" id="field-notes" data-section="03 FIELD NOTES" aria-labelledby="field-notes-title">
+    <!-- 03 FIELD NOTES (MEMORIES & ART STYLE) -->
+    <section class="section-field-notes" id="field-notes" data-section="03 CATATAN DAPUR" aria-labelledby="field-notes-title">
       <div class="container">
-        <div class="field-notes-grid">
-          <div class="field-notes-visual" id="field-notes-visual">
-            <div class="sticky-visual-box">
-              <span class="mono-label">TOPOLOGY SLICE // 6 LAYERS</span>
-              <canvas class="slice-canvas" id="slice-canvas" aria-hidden="true"></canvas>
-              <span class="mono-label slice-caption">Z-AXIS EXPANSION ON SCROLL</span>
-            </div>
-          </div>
-
-          <div class="field-notes-copy">
+        <div class="memories-layout">
+          <div class="memories-story">
             <span class="mono-label">03 // CATATAN DAPUR</span>
             <h2 class="section-h2" id="field-notes-title">Cerita Dapur</h2>
-            <p>
+            <p class="memories-quote" id="memories-quote">
               Bermula dari gerobak sederhana dan resep keluarga, Kedai Rizdatha menyalakan kompor setiap senja untuk menyajikan makanan hangat bagi pekerja malam, mahasiswa, dan warga sekitar.
             </p>
-            <p>
-              Kami menjaga kualitas bahan segar setiap hari—dari cabai rawit pilihan hingga kopi robusta giling kasar—agar setiap piring yang tersaji selalu terasa akrab.
-            </p>
-            <div class="field-notes-ruler" aria-hidden="true"></div>
+            <div class="memories-years" id="memories-years" role="group" aria-label="Pilih tahun kenangan">
+              <button type="button" class="diag-opt-btn is-active" data-year="2021">2021 // GEROBOK AWAL</button>
+              <button type="button" class="diag-opt-btn" data-year="2023">2023 // TENDA TEPI JALAN</button>
+              <button type="button" class="diag-opt-btn" data-year="2026">2026 // KEDAI SEKARANG</button>
+            </div>
           </div>
 
-          <div class="field-notes-stats" id="field-notes-stats">
-            <div class="stats-header">
-              <span class="mono-label">TELEMETRY // CONTOH DATA</span>
+          <div class="memories-deck-wrap">
+            <div class="memories-deck" id="memories-deck" aria-label="Tumpukan foto kenangan kedai">
+              <figure class="memory-card is-front" data-year="2021">
+                <img src="assets/images/download (72).jpg" alt="Kenangan 2021" loading="lazy">
+                <figcaption class="mono-label">2021 — API PERTAMA DI TEPI JALAN</figcaption>
+              </figure>
+              <figure class="memory-card is-mid" data-year="2023">
+                <img src="assets/images/download (73).jpg" alt="Kenangan 2023" loading="lazy">
+                <figcaption class="mono-label">2023 — MEJA KAYU &amp; KOPI MALAM</figcaption>
+              </figure>
+              <figure class="memory-card is-back" data-year="2026">
+                <img src="assets/images/Let's Cook Breakfast Vlog YouTube Thumbnail Bakery Cafe and Restaurant Canva Template.jpg" alt="Kenangan 2026" loading="lazy">
+                <figcaption class="mono-label">2026 — DAPUR HANGAT TAMBAKAJI</figcaption>
+              </figure>
             </div>
-            <div class="stats-list" id="stats-list">
-              <!-- Populated by main.js from data.js -->
-            </div>
+            <span class="mono-label deck-hint">KLIK FOTO UNTUK GESER KENANGAN →</span>
           </div>
+        </div>
+
+        <div class="memories-stat-strip" id="stats-list">
+          <!-- Populated by main.js from data.js -->
         </div>
       </div>
     </section>
@@ -502,6 +590,28 @@
 
   <!-- TOAST NOTIFICATION -->
   <div class="toast-banner" id="toast-banner" role="status" aria-live="polite" hidden></div>
+
+  <!-- DYNAMIC ISLAND -->
+  <div class="dynamic-island" id="dynamic-island">
+    <button type="button" class="island-pill" id="island-pill" aria-expanded="false" aria-controls="island-drawer">
+      <span class="island-glow" id="island-dot" aria-hidden="true"></span>
+      <span class="island-center">
+        <span class="island-sub">informasi status</span>
+        <span class="island-state" id="island-status">Closed</span>
+      </span>
+      <span class="island-clock" aria-hidden="true">
+        <span id="island-hh">00</span>
+        <span id="island-mm">00</span>
+      </span>
+    </button>
+    <div class="island-drawer" id="island-drawer" hidden>
+      <p class="island-note" id="island-note"></p>
+      <div class="island-actions">
+        <a href="#systems" class="btn btn-signal btn-sm">Lihat Menu</a>
+        <a href="#location-map" class="btn btn-primary btn-sm">Peta Lokasi</a>
+      </div>
+    </div>
+  </div>
 
   <!-- HUD TELEMETRY -->
   <aside class="hud-telemetry" id="hud-telemetry" aria-label="Telemetri halaman">

@@ -3,31 +3,32 @@
 
   function buildCapabilitySvg(type) {
     if (type === 'radar') {
+      // Abstract Mortar & Spice Aroma
       return '<svg class="cap-svg" viewBox="0 0 120 72" fill="none" aria-hidden="true">' +
-        '<circle cx="60" cy="36" r="28" stroke="#DADBD6" stroke-width="1"/>' +
-        '<circle cx="60" cy="36" r="18" stroke="#DADBD6" stroke-width="1"/>' +
-        '<circle cx="60" cy="36" r="8" stroke="#FF5A1F" stroke-width="1.5"/>' +
-        '<path class="draw-path" d="M60 36 L84 20" stroke="#111315" stroke-width="1.5"/>' +
+        '<path class="draw-path" d="M36 44 C36 58, 84 58, 84 44 Z" stroke="#171412" stroke-width="1.5"/>' +
+        '<path class="draw-path" d="M68 42 L86 18" stroke="#E63900" stroke-width="2" stroke-linecap="round"/>' +
+        '<circle cx="48" cy="24" r="2.5" fill="#E63900"/><circle cx="58" cy="18" r="1.5" fill="#171412"/>' +
         '</svg>';
     }
     if (type === 'bars') {
+      // Abstract Wok Flame & Steam
       return '<svg class="cap-svg" viewBox="0 0 120 72" fill="none" aria-hidden="true">' +
-        '<path class="draw-path" d="M16 58 V38 M34 58 V22 M52 58 V30 M70 58 V14 M88 58 V26 M106 58 V42" stroke="#111315" stroke-width="4"/>' +
-        '<line x1="10" y1="58" x2="112" y2="58" stroke="#FF5A1F" stroke-width="1.5"/>' +
+        '<path class="draw-path" d="M34 52 Q60 62 86 52" stroke="#171412" stroke-width="2" stroke-linecap="round"/>' +
+        '<path class="draw-path" d="M46 44 Q42 32 48 22 M60 44 Q56 28 62 16 M74 44 Q70 32 76 22" stroke="#E63900" stroke-width="1.75" stroke-linecap="round"/>' +
         '</svg>';
     }
     if (type === 'nodes') {
+      // Abstract Plate & Chopsticks
       return '<svg class="cap-svg" viewBox="0 0 120 72" fill="none" aria-hidden="true">' +
-        '<path class="draw-path" d="M20 50 L48 22 L78 44 L102 18" stroke="#111315" stroke-width="1.5"/>' +
-        '<circle cx="20" cy="50" r="4" fill="#111315"/>' +
-        '<circle cx="48" cy="22" r="4" fill="#FF5A1F"/>' +
-        '<circle cx="78" cy="44" r="4" fill="#111315"/>' +
-        '<circle cx="102" cy="18" r="4" fill="#111315"/>' +
+        '<circle cx="60" cy="38" r="20" stroke="#171412" stroke-width="1.5"/>' +
+        '<circle cx="60" cy="38" r="11" stroke="#E2DBD0" stroke-width="1"/>' +
+        '<path class="draw-path" d="M30 20 L88 46 M34 14 L92 38" stroke="#E63900" stroke-width="1.5" stroke-linecap="round"/>' +
         '</svg>';
     }
+    // Abstract Bowl & Night Steam
     return '<svg class="cap-svg" viewBox="0 0 120 72" fill="none" aria-hidden="true">' +
-      '<path class="draw-path" d="M8 36 Q26 10 44 36 T80 36 T112 36" stroke="#FF5A1F" stroke-width="2" fill="none"/>' +
-      '<line x1="8" y1="36" x2="112" y2="36" stroke="#DADBD6" stroke-width="1"/>' +
+      '<path class="draw-path" d="M38 42 A22 18 0 0 0 82 42 Z" stroke="#171412" stroke-width="1.5"/>' +
+      '<path class="draw-path" d="M50 32 Q54 22 48 14 M68 32 Q72 22 66 14" stroke="#E63900" stroke-width="1.5" stroke-linecap="round"/>' +
       '</svg>';
   }
 
@@ -71,22 +72,42 @@
   function renderSystems() {
     var container = document.getElementById('systems-cards');
     if (!container || !DATA) return;
-    container.innerHTML = DATA.systems.map(function (sys) {
-      return '<article class="system-card">' +
-        '<div class="system-card-top">' +
-          '<span class="mono-label">' + sys.code + '</span>' +
-          '<span class="system-status">' + sys.status + '</span>' +
-        '</div>' +
-        '<canvas class="system-canvas" data-visual="' + sys.visualType + '" aria-hidden="true"></canvas>' +
+    var imgs = [
+      'assets/images/download (72).jpg',
+      'assets/images/download (73).jpg',
+      'assets/images/Donut Pastry Bakery YouTube Thumbnail Design Canva Editable Template Digital Download.jpg'
+    ];
+    var activeIdx = 1; // Center card active by default
+
+    container.innerHTML = DATA.systems.map(function (sys, sysIdx) {
+      return '<article class="system-card" data-sys-idx="' + sysIdx + '">' +
+        '<div class="system-thumb-wrap"><img class="system-thumb" src="' + imgs[sysIdx % imgs.length] + '" alt="' + sys.name + '" loading="lazy"></div>' +
         '<div class="system-card-bottom">' +
-          '<div>' +
-            '<h3 class="system-name">' + sys.name + '</h3>' +
-            '<p class="system-brief">' + sys.brief + '</p>' +
-          '</div>' +
-          '<button type="button" class="system-plus-btn" data-system-id="' + sys.id + '" aria-label="Lihat detail sistem ' + sys.name + '">+</button>' +
+        '<div>' +
+        '<h3 class="system-name">' + sys.name + '</h3>' +
+        '<p class="system-brief">' + sys.brief + '</p>' +
         '</div>' +
-      '</article>';
+        '<button type="button" class="system-plus-btn" data-system-id="' + sys.id + '" aria-label="Lihat detail sistem ' + sys.name + '">+</button>' +
+        '</div>' +
+        '</article>';
     }).join('');
+
+    var cards = Array.prototype.slice.call(container.querySelectorAll('.system-card'));
+
+    function renderCarousel() {
+      var leftIdx = (activeIdx - 1 + DATA.systems.length) % DATA.systems.length;
+      var rightIdx = (activeIdx + 1) % DATA.systems.length;
+
+      cards.forEach(function (card, idx) {
+        var isCenter = idx === activeIdx;
+        card.classList.toggle('is-active', isCenter);
+        if (idx === leftIdx) card.style.order = '0';
+        else if (isCenter) card.style.order = '1';
+        else if (idx === rightIdx) card.style.order = '2';
+      });
+    }
+
+    renderCarousel();
 
     var modal = document.getElementById('system-modal');
     var modalCode = document.getElementById('modal-code');
@@ -115,10 +136,17 @@
 
     container.addEventListener('click', function (e) {
       var btn = e.target.closest('.system-plus-btn');
-      if (!btn) return;
-      var id = btn.getAttribute('data-system-id');
-      var sys = DATA.systems.find(function (s) { return s.id === id; });
-      if (sys) openModal(sys, btn);
+      if (btn) {
+        var id = btn.getAttribute('data-system-id');
+        var sys = DATA.systems.find(function (s) { return s.id === id; });
+        if (sys) openModal(sys, btn);
+        return;
+      }
+      var card = e.target.closest('.system-card');
+      if (card && !card.classList.contains('is-active')) {
+        activeIdx = parseInt(card.getAttribute('data-sys-idx'), 10) || 0;
+        renderCarousel();
+      }
     });
 
     if (modalClose) modalClose.addEventListener('click', closeModal);
@@ -139,7 +167,7 @@
       return '<div class="stat-item">' +
         '<span class="stat-value" data-target="' + st.value + '" id="stat-val-' + idx + '">0</span>' +
         '<span class="stat-label">' + st.label + '</span>' +
-      '</div>';
+        '</div>';
     }).join('');
 
     var els = Array.prototype.slice.call(list.querySelectorAll('.stat-value'));
@@ -180,11 +208,11 @@
       var item = DATA.transmissions[idx];
       card.innerHTML = '<blockquote class="testimonial-quote">“' + item.quote + '”</blockquote>' +
         '<div class="testimonial-author">' +
-          buildAvatarSvg(item.seed) +
-          '<div>' +
-            '<p class="author-name">' + item.author + '</p>' +
-            '<p class="author-role">' + item.role + '</p>' +
-          '</div>' +
+        buildAvatarSvg(item.seed) +
+        '<div>' +
+        '<p class="author-name">' + item.author + '</p>' +
+        '<p class="author-role">' + item.role + '</p>' +
+        '</div>' +
         '</div>';
       if (counter) counter.textContent = '0' + (idx + 1) + ' / 0' + DATA.transmissions.length;
       if (window.RIZDATHA_VISUALS) {
@@ -209,13 +237,31 @@
 
   function initNavbarAndForm() {
     var header = document.getElementById('site-header');
+    var island = document.getElementById('dynamic-island');
     var toggle = document.getElementById('nav-toggle');
     var mobileMenu = document.getElementById('mobile-menu');
+    var lastScrollY = window.scrollY || 0;
+    var upDelta = 0;
 
     window.addEventListener('scroll', function () {
-      if (!header) return;
-      if ((window.scrollY || 0) > 24) header.classList.add('is-scrolled');
-      else header.classList.remove('is-scrolled');
+      var y = window.scrollY || 0;
+      if (header) {
+        if (y > 24) header.classList.add('is-scrolled');
+        else header.classList.remove('is-scrolled');
+
+        if (y > lastScrollY && y > 90) {
+          upDelta = 0;
+          header.classList.add('is-hidden');
+          if (island) island.classList.add('is-docked');
+        } else if (y < lastScrollY) {
+          upDelta += (lastScrollY - y);
+          if (upDelta > 40 || y <= 40) {
+            header.classList.remove('is-hidden');
+            if (island) island.classList.remove('is-docked');
+          }
+        }
+      }
+      lastScrollY = y;
     }, { passive: true });
 
     if (toggle && mobileMenu) {
@@ -233,15 +279,18 @@
     }
 
     var patternBtns = Array.prototype.slice.call(document.querySelectorAll('.pattern-btn'));
+    var patternModeName = document.getElementById('pattern-mode-name');
     patternBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var p = parseInt(btn.getAttribute('data-pattern'), 10) || 0;
+        var name = btn.getAttribute('data-name') || '';
         patternBtns.forEach(function (b) {
           b.classList.remove('is-active');
           b.setAttribute('aria-pressed', 'false');
         });
         btn.classList.add('is-active');
         btn.setAttribute('aria-pressed', 'true');
+        if (patternModeName && name) patternModeName.textContent = name;
         if (window.RIZDATHA_VISUALS) window.RIZDATHA_VISUALS.setPattern(p);
       });
     });
@@ -331,6 +380,9 @@
     initMagneticButtons();
     initCopyTelemetry();
     initInteractiveMap();
+    initDynamicIsland();
+    initTodayMenuScale();
+    initMemoriesDeck();
     initNavbarAndForm();
     initHud();
     if (window.RIZDATHA_VISUALS) window.RIZDATHA_VISUALS.init();
@@ -352,15 +404,15 @@
     strip.innerHTML = DATA.stories.map(function (st, idx) {
       return '<button type="button" class="story-tile" data-story-idx="' + idx + '" role="listitem" aria-label="Buka story ' + st.title + '">' +
         '<span class="story-tile-top">' +
-          '<span class="story-ring"><span class="story-core">' + st.label.slice(0, 2) + '</span></span>' +
-          '<span class="mono-label story-count">0' + st.slides.length + '</span>' +
+        '<span class="story-ring"><span class="story-core">' + st.label.slice(0, 2) + '</span></span>' +
+        '<span class="mono-label story-count">0' + st.slides.length + '</span>' +
         '</span>' +
         '<span class="story-tile-pattern" aria-hidden="true"></span>' +
         '<span class="story-tile-bottom">' +
-          '<span class="mono-label">' + st.label + '</span>' +
-          '<span class="story-tile-title">' + st.title + '</span>' +
+        '<span class="mono-label">' + st.label + '</span>' +
+        '<span class="story-tile-title">' + st.title + '</span>' +
         '</span>' +
-      '</button>';
+        '</button>';
     }).join('');
 
     var activeStory = 0;
@@ -466,7 +518,7 @@
         return '<button type="button" class="slot-btn" data-time="' + s.time + '"' + disabled + '>' +
           '<span><strong>' + s.time + '</strong> — ' + s.topic + '</span>' +
           '<span class="mono-label">' + s.status + '</span>' +
-        '</button>';
+          '</button>';
       }).join('');
     }
 
@@ -551,7 +603,7 @@
         q.options.map(function (opt) {
           return '<button type="button" class="diag-opt-btn" data-qid="' + q.id + '" data-rec="' + opt.rec + '">' + opt.label + '</button>';
         }).join('') +
-      '</div></div>';
+        '</div></div>';
     }).join('');
 
     qContainer.addEventListener('click', function (e) {
@@ -599,7 +651,7 @@
         var key = el.getAttribute('data-i18n');
         if (t[key]) el.textContent = t[key];
       });
-      try { localStorage.setItem('rizdatha_lang', lang); } catch (e) {}
+      try { localStorage.setItem('rizdatha_lang', lang); } catch (e) { }
     }
 
     function setOpen(open) {
@@ -608,7 +660,7 @@
     }
 
     var saved = 'id';
-    try { saved = localStorage.getItem('rizdatha_lang') || 'id'; } catch (e) {}
+    try { saved = localStorage.getItem('rizdatha_lang') || 'id'; } catch (e) { }
     if (dict[saved]) applyLang(saved);
 
     trigger.addEventListener('click', function (e) {
@@ -644,13 +696,13 @@
     function setTheme(next) {
       if (next === 'obsidian') root.setAttribute('data-theme', 'obsidian');
       else root.removeAttribute('data-theme');
-      try { localStorage.setItem('rizdatha_theme', next); } catch (e) {}
+      try { localStorage.setItem('rizdatha_theme', next); } catch (e) { }
     }
 
     try {
       var saved = localStorage.getItem('rizdatha_theme');
       if (saved === 'obsidian') setTheme('obsidian');
-    } catch (e) {}
+    } catch (e) { }
 
     btn.addEventListener('click', function () {
       var isObsidian = root.getAttribute('data-theme') === 'obsidian';
@@ -896,5 +948,149 @@
       });
       stage.classList.toggle('is-arch', mode === 'mono');
     });
+  }
+
+  function initDynamicIsland() {
+    var island = document.getElementById('dynamic-island');
+    var pill = document.getElementById('island-pill');
+    var dot = document.getElementById('island-dot');
+    var statusEl = document.getElementById('island-status');
+    var hhEl = document.getElementById('island-hh');
+    var mmEl = document.getElementById('island-mm');
+    var drawer = document.getElementById('island-drawer');
+    var noteEl = document.getElementById('island-note');
+    if (!island || !pill || !drawer) return;
+
+    function updateIsland() {
+      var now = new Date();
+      var hh = now.getHours();
+      var mm = now.getMinutes();
+      var isOpen = hh >= 17;
+
+      if (hhEl) hhEl.textContent = String(hh).padStart(2, '0');
+      if (mmEl) mmEl.textContent = String(mm).padStart(2, '0');
+
+      dot.classList.toggle('is-open', isOpen);
+      statusEl.classList.toggle('is-open', isOpen);
+      if (isOpen) {
+        statusEl.textContent = 'Open';
+        noteEl.textContent = 'Kompor menyala • Buka hingga 00.00 WIB.';
+      } else {
+        statusEl.textContent = 'Closed';
+        noteEl.textContent = 'Buka kembali pukul 17.00 WIB.';
+      }
+    }
+
+    function setExpanded(open) {
+      drawer.hidden = !open;
+      pill.setAttribute('aria-expanded', String(open));
+    }
+
+    pill.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setExpanded(drawer.hidden);
+    });
+
+    drawer.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') setExpanded(false);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!island.contains(e.target)) setExpanded(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !drawer.hidden) setExpanded(false);
+    });
+
+    updateIsland();
+    setInterval(updateIsland, 30000);
+  }
+
+  function initTodayMenuScale() {
+    var marquee = document.querySelector('.menu-marquee');
+    if (!marquee) return;
+    var cards = Array.prototype.slice.call(marquee.querySelectorAll('.today-card'));
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !cards.length) return;
+
+    var inView = true;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+      }, { threshold: 0.01 });
+      io.observe(marquee);
+    }
+
+    function updateScale() {
+      if (inView) {
+        var mRect = marquee.getBoundingClientRect();
+        var center = mRect.left + mRect.width / 2;
+        var half = Math.max(1, mRect.width / 2);
+
+        for (var i = 0; i < cards.length; i++) {
+          var c = cards[i];
+          var r = c.getBoundingClientRect();
+          var cardCenter = r.left + r.width / 2;
+          var dist = Math.min(1, Math.abs(cardCenter - center) / half);
+          var scale = 1 - Math.pow(dist, 1.4) * 0.45;
+          var opacity = Math.max(0.15, 1 - Math.pow(dist, 1.3) * 0.85);
+          c.style.transform = 'scale(' + scale.toFixed(3) + ')';
+          c.style.opacity = opacity.toFixed(3);
+        }
+      }
+      requestAnimationFrame(updateScale);
+    }
+
+    requestAnimationFrame(updateScale);
+  }
+
+  function initMemoriesDeck() {
+    var deck = document.getElementById('memories-deck');
+    var yearsEl = document.getElementById('memories-years');
+    var quoteEl = document.getElementById('memories-quote');
+    if (!deck) return;
+
+    var cards = Array.prototype.slice.call(deck.querySelectorAll('.memory-card'));
+    var quotes = {
+      '2021': 'Bermula dari gerobak sederhana dan resep keluarga, Kedai Rizdatha menyalakan kompor setiap senja untuk menyajikan makanan hangat bagi pekerja malam dan mahasiswa.',
+      '2023': 'Meja kayu terbuka di tepi jalan mulai ramai oleh obrolan larut malam, ditemani kepulan asap wajan dan kopi robusta giling kasar.',
+      '2026': 'Kini hadir di Tambakaji dengan 14 menu andalan yang tetap dimasak dadakan menggunakan bumbu ulek segar setiap hari.'
+    };
+    var order = [0, 1, 2];
+
+    function syncDeck() {
+      var classes = ['is-front', 'is-mid', 'is-back'];
+      cards.forEach(function (c, i) {
+        c.classList.remove('is-front', 'is-mid', 'is-back');
+        var pos = order.indexOf(i);
+        c.classList.add(classes[pos]);
+      });
+      var frontYear = cards[order[0]].getAttribute('data-year');
+      if (quoteEl && quotes[frontYear]) quoteEl.textContent = quotes[frontYear];
+      if (yearsEl) {
+        Array.prototype.slice.call(yearsEl.querySelectorAll('[data-year]')).forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-year') === frontYear);
+        });
+      }
+    }
+
+    deck.addEventListener('click', function () {
+      order.push(order.shift());
+      syncDeck();
+    });
+
+    if (yearsEl) {
+      yearsEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-year]');
+        if (!btn) return;
+        var targetYear = btn.getAttribute('data-year');
+        var targetIdx = cards.findIndex(function (c) { return c.getAttribute('data-year') === targetYear; });
+        if (targetIdx !== -1) {
+          while (order[0] !== targetIdx) order.push(order.shift());
+          syncDeck();
+        }
+      });
+    }
   }
 })();
