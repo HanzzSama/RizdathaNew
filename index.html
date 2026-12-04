@@ -1,19 +1,24 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kedai Rizdatha — Tempat Makan Pinggir Jalan</title>
-  <meta name="description" content="Kedai Rizdatha adalah tempat makan pinggir jalan yang menyajikan hidangan rumahan, racikan bumbu segar, dan kopi seduh malam.">
+  <meta name="description"
+    content="Kedai Rizdatha adalah tempat makan pinggir jalan yang menyajikan sarapan rumahan, racikan bumbu segar, dan kopi tubruk hangat mulai pukul 05.20 WIB.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js" defer></script>
   <script src="js/visuals.js" defer></script>
   <script src="js/parallax.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
@@ -28,37 +33,40 @@
       <nav class="nav-desktop" aria-label="Navigasi utama">
         <ul class="nav-list">
           <li><a href="#origin" class="nav-link" data-i18n="nav_home">Beranda</a></li>
-          <li><a href="#systems" class="nav-link" data-i18n="nav_systems">Sistem</a></li>
-          <li><a href="#field-notes" class="nav-link" data-i18n="nav_about">Tentang</a></li>
-          <li><a href="#transmissions" class="nav-link" data-i18n="nav_transmissions">Transmisi</a></li>
-          <li><a href="#end-of-signal" class="nav-link" data-i18n="nav_contact">Kontak</a></li>
+          <li><a href="#systems" class="nav-link" data-i18n="nav_systems">Menu</a></li>
+          <li><a href="#field-notes" class="nav-link" data-i18n="nav_about">Cerita</a></li>
+          <li><a href="#transmissions" class="nav-link" data-i18n="nav_transmissions">Ulasan</a></li>
+          <li><a href="#location-map" class="nav-link" data-i18n="nav_contact">Lokasi</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
+        <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="false"
+          aria-label="Suara suasana pagi kedai">♪ Pagi</button>
         <div class="lang-switcher" id="lang-switcher">
-          <button type="button" class="lang-trigger" id="lang-trigger" aria-expanded="false" aria-haspopup="listbox" aria-label="Pilih bahasa">
+          <button type="button" class="lang-trigger" id="lang-trigger" aria-expanded="false" aria-haspopup="listbox"
+            aria-label="Pilih bahasa">
             <span class="lang-dot" aria-hidden="true"></span>
             <span class="lang-current" id="lang-current">ID</span>
           </button>
           <div class="lang-popover" id="lang-popover" role="listbox" aria-label="Daftar bahasa" hidden>
-            <button type="button" class="lang-opt is-active" data-lang="id" role="option" aria-selected="true"><span>ID</span><span class="lang-name">Indonesia</span></button>
-            <button type="button" class="lang-opt" data-lang="en" role="option" aria-selected="false"><span>EN</span><span class="lang-name">English</span></button>
-            <button type="button" class="lang-opt" data-lang="zh" role="option" aria-selected="false"><span>ZH</span><span class="lang-name">中文</span></button>
-            <button type="button" class="lang-opt" data-lang="ja" role="option" aria-selected="false"><span>JA</span><span class="lang-name">日本語</span></button>
-            <button type="button" class="lang-opt" data-lang="de" role="option" aria-selected="false"><span>DE</span><span class="lang-name">Deutsch</span></button>
+            <button type="button" class="lang-opt is-active" data-lang="id" role="option"
+              aria-selected="true"><span>ID</span><span class="lang-name">Indonesia</span></button>
+            <button type="button" class="lang-opt" data-lang="en" role="option"
+              aria-selected="false"><span>EN</span><span class="lang-name">English</span></button>
+            <button type="button" class="lang-opt" data-lang="zh" role="option"
+              aria-selected="false"><span>ZH</span><span class="lang-name">中文</span></button>
+            <button type="button" class="lang-opt" data-lang="ja" role="option"
+              aria-selected="false"><span>JA</span><span class="lang-name">日本語</span></button>
+            <button type="button" class="lang-opt" data-lang="de" role="option"
+              aria-selected="false"><span>DE</span><span class="lang-name">Deutsch</span></button>
           </div>
         </div>
-        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ganti tema Limestone atau Obsidian" title="Ganti Tema">◐</button>
-        <a href="#end-of-signal" class="btn btn-primary btn-sm" data-i18n="nav_cta">Mulai Proyek</a>
-        <button
-          type="button"
-          class="nav-toggle"
-          id="nav-toggle"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-          aria-label="Buka menu navigasi"
-        >
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ganti tema Limestone atau Obsidian"
+          title="Ganti Tema">◐</button>
+        <a href="#end-of-signal" class="btn btn-primary btn-sm" data-i18n="nav_cta">Pesan Pagi</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu"
+          aria-label="Buka menu navigasi">
           <span class="nav-toggle-line"></span>
           <span class="nav-toggle-line"></span>
         </button>
@@ -68,35 +76,37 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <nav aria-label="Navigasi mobile">
         <ul class="mobile-nav-list">
-          <li><a href="#origin" class="mobile-nav-link">Beranda</a></li>
-          <li><a href="#systems" class="mobile-nav-link">Sistem</a></li>
-          <li><a href="#field-notes" class="mobile-nav-link">Tentang</a></li>
-          <li><a href="#transmissions" class="mobile-nav-link">Transmisi</a></li>
-          <li><a href="#end-of-signal" class="mobile-nav-link">Kontak</a></li>
+          <li><a href="#origin" class="mobile-nav-link" data-i18n="nav_home">Beranda</a></li>
+          <li><a href="#systems" class="mobile-nav-link" data-i18n="nav_systems">Menu</a></li>
+          <li><a href="#field-notes" class="mobile-nav-link" data-i18n="nav_about">Cerita</a></li>
+          <li><a href="#transmissions" class="mobile-nav-link" data-i18n="nav_transmissions">Ulasan</a></li>
+          <li><a href="#location-map" class="mobile-nav-link" data-i18n="nav_contact">Lokasi</a></li>
         </ul>
-        <a href="#end-of-signal" class="btn btn-primary mobile-cta">Mulai Proyek</a>
+        <a href="#end-of-signal" class="btn btn-primary mobile-cta" data-i18n="nav_cta">Pesan Pagi</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- 00 ORIGIN -->
-    <section class="section-origin" id="origin" data-section="00 ORIGIN" aria-labelledby="origin-headline">
-      <canvas class="hero-canvas hero-contour-canvas" id="hero-contour-canvas" aria-hidden="true" data-parallax="0.2"></canvas>
-      <canvas class="hero-canvas hero-particle-canvas" id="hero-particle-canvas" aria-hidden="true" data-parallax="1.2"></canvas>
+    <!-- 00 BERANDA -->
+    <section class="section-origin" id="origin" data-section="00 BERANDA" aria-labelledby="origin-headline">
+      <canvas class="hero-canvas hero-contour-canvas" id="hero-contour-canvas" aria-hidden="true"
+        data-parallax="0.2"></canvas>
+      <canvas class="hero-canvas hero-particle-canvas" id="hero-particle-canvas" aria-hidden="true"
+        data-parallax="1.2"></canvas>
 
       <div class="vertical-rail vertical-rail-left" aria-hidden="true">
         <span>KEDAI PINGGIR JALAN // BUKA 05.20–09.00</span>
       </div>
       <div class="vertical-rail vertical-rail-right" aria-hidden="true">
-        <span>LAT -6.2088 / LON 106.8456</span>
+        <span>LAT -6.9930 / LON 110.3263</span>
       </div>
 
-      <div class="hero-wordmark-wrap" data-parallax="0.5" aria-hidden="true">
+      <div class="hero-wordmark-wrap" data-parallax="0.35" aria-hidden="true">
         <div class="hero-wordmark" id="hero-wordmark">
           <span>R</span><span>I</span><span>Z</span>
           <span class="wordmark-d-slot">
-            <canvas class="hero-orb-canvas" id="hero-orb-canvas" data-parallax="0.8" aria-hidden="true"></canvas>
+            <canvas class="hero-orb-canvas" id="hero-orb-canvas" aria-hidden="true"></canvas>
           </span>
           <span>A</span><span>T</span><span>H</span><span>A</span>
         </div>
@@ -104,7 +114,7 @@
 
       <div class="container hero-content">
         <div class="hero-meta-row">
-          <span class="mono-label">00 // KEDAI</span>
+          <span class="mono-label">00 // KEDAI RIZDATHA</span>
           <span class="crosshair" aria-hidden="true">+</span>
           <span class="mono-label">TEMPAT MAKAN PINGGIR JALAN</span>
         </div>
@@ -113,7 +123,8 @@
           <div class="hero-copy">
             <h1 class="hero-headline" id="origin-headline" data-i18n="hero_headline">Rasa hangat di tepi jalan.</h1>
             <p class="hero-sub" data-i18n="hero_sub">
-              Kedai Rizdatha menyajikan hidangan rumahan, racikan bumbu segar, dan kopi seduh malam untuk siapa saja yang singgah.
+              Kedai Rizdatha menyajikan sarapan rumahan, racikan bumbu segar, dan kopi tubruk hangat mulai fajar pukul
+              05.20 WIB.
             </p>
             <div class="hero-cta-row">
               <a href="#systems" class="btn btn-primary" data-i18n="hero_cta">Lihat Menu</a>
@@ -127,10 +138,14 @@
               <span class="mono-label pattern-mode-name" id="pattern-mode-name">PUNGGUNGAN</span>
             </div>
             <div class="pattern-selectors" role="group" aria-label="Pilih mode topografi kontur">
-              <button type="button" class="pattern-btn is-active" data-pattern="0" data-name="PUNGGUNGAN" aria-pressed="true" aria-label="Pola kontur 1: Punggungan">01</button>
-              <button type="button" class="pattern-btn" data-pattern="1" data-name="LEMBAH" aria-pressed="false" aria-label="Pola kontur 2: Lembah">02</button>
-              <button type="button" class="pattern-btn" data-pattern="2" data-name="INTERFERENSI" aria-pressed="false" aria-label="Pola kontur 3: Interferensi">03</button>
-              <button type="button" class="pattern-btn" data-pattern="3" data-name="TERAS" aria-pressed="false" aria-label="Pola kontur 4: Teras">04</button>
+              <button type="button" class="pattern-btn is-active" data-pattern="0" data-name="PUNGGUNGAN"
+                aria-pressed="true" aria-label="Pola kontur 1: Punggungan">01</button>
+              <button type="button" class="pattern-btn" data-pattern="1" data-name="LEMBAH" aria-pressed="false"
+                aria-label="Pola kontur 2: Lembah">02</button>
+              <button type="button" class="pattern-btn" data-pattern="2" data-name="INTERFERENSI" aria-pressed="false"
+                aria-label="Pola kontur 3: Interferensi">03</button>
+              <button type="button" class="pattern-btn" data-pattern="3" data-name="TERAS" aria-pressed="false"
+                aria-label="Pola kontur 4: Teras">04</button>
             </div>
           </div>
         </div>
@@ -139,111 +154,48 @@
       <div class="tick-ruler" aria-hidden="true"></div>
     </section>
 
-    <!-- 01 CAPABILITIES -->
-    <section class="section-capabilities" id="capabilities" data-section="01 CAPABILITIES" aria-labelledby="capabilities-title">
+    <!-- 01 KEUNGGULAN -->
+    <section class="section-capabilities" id="capabilities" data-section="01 KEUNGGULAN"
+      aria-labelledby="capabilities-title">
       <div class="container">
-        <div class="capabilities-strip">
-          <div class="capabilities-header">
-            <span class="mono-label">01 // CAPABILITIES</span>
-            <h2 class="sr-only" id="capabilities-title">Kapabilitas Studio</h2>
-            <span class="mono-label">4 DISIPLIN INTI</span>
-          </div>
-          <div class="capabilities-grid" id="capabilities-grid">
-            <!-- Populated by main.js from data.js; fallback static structure below -->
-            <noscript>
-              <p>Data, Interface, Automation, Visual — empat disiplin inti RIzdatha.</p>
-            </noscript>
-          </div>
+        <header class="pillars-header" data-px-y="-12">
+          <span class="pillars-eyebrow">FILOSOFI PAGI</span>
+          <h2 class="pillars-title" id="capabilities-title">Empat Pilar Rasa</h2>
+        </header>
+        <div class="pillars-grid" id="pillars-grid" data-px-y="-18">
+          <noscript>
+            <p>Bumbu Ulek Segar, Saji Cepat &amp; Panas, Ramah di Kantong, Kehangatan Fajar.</p>
+          </noscript>
         </div>
       </div>
     </section>
 
-    <!-- 01B MENU HARI INI (AUTO INFINITE SLIDER) -->
-    <section class="section-today-menu" id="today-menu" data-section="01B MENU HARI INI" aria-labelledby="today-menu-title">
-      <div class="container today-menu-head">
+    <!-- 02 MENU HARI INI -->
+    <section class="section-today-menu" id="today-menu" data-section="02 MENU HARI INI"
+      aria-labelledby="today-menu-title">
+      <div class="container today-menu-head" data-px-y="14">
         <div class="channel-meta">
-          <span class="mono-label">01B // MENU HARI INI</span>
+          <span class="mono-label">02 // MENU HARI INI</span>
           <span class="crosshair" aria-hidden="true">+</span>
         </div>
-        <h2 class="section-h2" id="today-menu-title">MENU HARI INI</h2>
-        <p class="section-lead">Racikan segar siap saji langsung dari wajan setiap malam</p>
+        <h2 class="section-h2" id="today-menu-title" data-i18n="sec_today">MENU HARI INI</h2>
+        <p class="section-lead">Racikan segar siap saji langsung dari wajan setiap pagi</p>
       </div>
 
-      <div class="menu-marquee">
-        <div class="menu-marquee-track">
-          <article class="today-card">
-            <img class="today-thumb" src="assets/images/download (72).jpg" alt="Nasi Goreng Rizdatha" loading="lazy">
-            <div class="today-card-top"><span class="mono-label">BEST</span><span class="today-price">Rp 22.000</span></div>
-            <h3 class="today-title">Nasi Goreng Rizdatha</h3>
-            <p class="today-desc">Asap wajan, telur setengah matang, acar timun segar.</p>
-          </article>
-          <article class="today-card">
-            <img class="today-thumb" src="assets/images/download (73).jpg" alt="Mie Tek-Tek Malam" loading="lazy">
-            <div class="today-card-top"><span class="mono-label">HOT</span><span class="today-price">Rp 20.000</span></div>
-            <h3 class="today-title">Mie Tek-Tek Malam</h3>
-            <p class="today-desc">Kuah kaldu kental berempah dengan sawi dan bakso urat.</p>
-          </article>
-          <article class="today-card">
-            <img class="today-thumb" src="assets/images/Let's Cook Breakfast Vlog YouTube Thumbnail Bakery Cafe and Restaurant Canva Template.jpg" alt="Kwetiau Asap Wajan" loading="lazy">
-            <div class="today-card-top"><span class="mono-label">NEW</span><span class="today-price">Rp 23.000</span></div>
-            <h3 class="today-title">Kwetiau Asap Wajan</h3>
-            <p class="today-desc">Kwetiau goreng api besar dengan tauge renyah dan udang.</p>
-          </article>
-          <article class="today-card">
-            <img class="today-thumb" src="assets/images/Pastry Recipe YouTube Thumbnail for Bakeries, Cafe and Restaurant YouTube Channels.jpg" alt="Ayam Geprek Ulek" loading="lazy">
-            <div class="today-card-top"><span class="mono-label">SPICY</span><span class="today-price">Rp 21.000</span></div>
-            <h3 class="today-title">Ayam Geprek Ulek</h3>
-            <p class="today-desc">Ayam goreng renyah dengan sambal rawit ulek dadakan.</p>
-          </article>
-          <article class="today-card">
-            <img class="today-thumb" src="assets/images/Donut Pastry Bakery YouTube Thumbnail Design Canva Editable Template Digital Download.jpg" alt="Kopi Tubruk Tepi" loading="lazy">
-            <div class="today-card-top"><span class="mono-label">BREW</span><span class="today-price">Rp 10.000</span></div>
-            <h3 class="today-title">Kopi Tubruk Tepi</h3>
-            <p class="today-desc">Robusta giling kasar seduh panas dalam gelas beling.</p>
-          </article>
-
-          <!-- Duplicate set for seamless infinite loop -->
-          <article class="today-card" aria-hidden="true">
-            <img class="today-thumb" src="assets/images/download (72).jpg" alt="" loading="lazy">
-            <div class="today-card-top"><span class="mono-label">BEST</span><span class="today-price">Rp 22.000</span></div>
-            <h3 class="today-title">Nasi Goreng Rizdatha</h3>
-            <p class="today-desc">Asap wajan, telur setengah matang, acar timun segar.</p>
-          </article>
-          <article class="today-card" aria-hidden="true">
-            <img class="today-thumb" src="assets/images/download (73).jpg" alt="" loading="lazy">
-            <div class="today-card-top"><span class="mono-label">HOT</span><span class="today-price">Rp 20.000</span></div>
-            <h3 class="today-title">Mie Tek-Tek Malam</h3>
-            <p class="today-desc">Kuah kaldu kental berempah dengan sawi dan bakso urat.</p>
-          </article>
-          <article class="today-card" aria-hidden="true">
-            <img class="today-thumb" src="assets/images/Let's Cook Breakfast Vlog YouTube Thumbnail Bakery Cafe and Restaurant Canva Template.jpg" alt="" loading="lazy">
-            <div class="today-card-top"><span class="mono-label">NEW</span><span class="today-price">Rp 23.000</span></div>
-            <h3 class="today-title">Kwetiau Asap Wajan</h3>
-            <p class="today-desc">Kwetiau goreng api besar dengan tauge renyah dan udang.</p>
-          </article>
-          <article class="today-card" aria-hidden="true">
-            <img class="today-thumb" src="assets/images/Pastry Recipe YouTube Thumbnail for Bakeries, Cafe and Restaurant YouTube Channels.jpg" alt="" loading="lazy">
-            <div class="today-card-top"><span class="mono-label">SPICY</span><span class="today-price">Rp 21.000</span></div>
-            <h3 class="today-title">Ayam Geprek Ulek</h3>
-            <p class="today-desc">Ayam goreng renyah dengan sambal rawit ulek dadakan.</p>
-          </article>
-          <article class="today-card" aria-hidden="true">
-            <img class="today-thumb" src="assets/images/Donut Pastry Bakery YouTube Thumbnail Design Canva Editable Template Digital Download.jpg" alt="" loading="lazy">
-            <div class="today-card-top"><span class="mono-label">BREW</span><span class="today-price">Rp 10.000</span></div>
-            <h3 class="today-title">Kopi Tubruk Tepi</h3>
-            <p class="today-desc">Robusta giling kasar seduh panas dalam gelas beling.</p>
-          </article>
+      <div class="menu-marquee" data-px-x="-28">
+        <div class="menu-marquee-track" id="today-marquee-track">
+          <!-- Populated dynamically by main.js from data.js -->
         </div>
       </div>
     </section>
 
-    <!-- 02 SELECTED SYSTEMS -->
-    <section class="section-systems" id="systems" data-section="02 SELECTED SYSTEMS" aria-labelledby="systems-title">
+    <!-- 03 MENU PILIHAN -->
+    <section class="section-systems" id="systems" data-section="03 MENU PILIHAN" aria-labelledby="systems-title">
       <div class="container">
         <div class="systems-layout">
-          <div class="systems-intro">
-            <span class="mono-label">02 // MENU ANDALAN</span>
-            <h2 class="section-h2" id="systems-title">Menu Pilihan</h2>
+          <div class="systems-intro" data-px-y="-20">
+            <span class="mono-label">03 // MENU ANDALAN</span>
+            <h2 class="section-h2" id="systems-title" data-i18n="sec_systems">Menu Pilihan</h2>
             <p class="section-lead">
               Setiap hidangan dimasak dadakan dengan bumbu ulek segar—panas, gurih, dan pas dinikmati di tepi jalan.
             </p>
@@ -253,22 +205,22 @@
             </div>
           </div>
 
-          <div class="systems-cards" id="systems-cards">
-            <!-- Populated by main.js from data.js -->
-          </div>
+          <div class="systems-cards" id="systems-cards" data-px-y="18"></div>
         </div>
       </div>
     </section>
 
-    <!-- 03 FIELD NOTES (MEMORIES & ART STYLE) -->
-    <section class="section-field-notes" id="field-notes" data-section="03 CATATAN DAPUR" aria-labelledby="field-notes-title">
+    <!-- 04 CATATAN DAPUR -->
+    <section class="section-field-notes" id="field-notes" data-section="04 CATATAN DAPUR"
+      aria-labelledby="field-notes-title">
       <div class="container">
         <div class="memories-layout">
-          <div class="memories-story">
-            <span class="mono-label">03 // CATATAN DAPUR</span>
-            <h2 class="section-h2" id="field-notes-title">Cerita Dapur</h2>
+          <div class="memories-story" data-px-y="-16">
+            <span class="mono-label">04 // CATATAN DAPUR</span>
+            <h2 class="section-h2" id="field-notes-title" data-i18n="sec_memories">Cerita Dapur</h2>
             <p class="memories-quote" id="memories-quote">
-              Bermula dari gerobak sederhana dan resep keluarga, Kedai Rizdatha menyalakan kompor setiap senja untuk menyajikan makanan hangat bagi pekerja malam, mahasiswa, dan warga sekitar.
+              Bermula dari gerobak sederhana dan resep keluarga, Kedai Rizdatha menyalakan kompor setiap pagi untuk
+              menyajikan makanan hangat bagi pekerja, mahasiswa, dan warga sekitar.
             </p>
             <div class="memories-years" id="memories-years" role="group" aria-label="Pilih tahun kenangan">
               <button type="button" class="diag-opt-btn is-active" data-year="2021">2021 // GEROBOK AWAL</button>
@@ -277,7 +229,7 @@
             </div>
           </div>
 
-          <div class="memories-deck-wrap">
+          <div class="memories-deck-wrap" data-px-y="20" data-px-rot="2.5">
             <div class="memories-deck" id="memories-deck" aria-label="Tumpukan foto kenangan kedai">
               <figure class="memory-card is-front" data-year="2021">
                 <img src="assets/images/download (72).jpg" alt="Kenangan 2021" loading="lazy">
@@ -285,10 +237,12 @@
               </figure>
               <figure class="memory-card is-mid" data-year="2023">
                 <img src="assets/images/download (73).jpg" alt="Kenangan 2023" loading="lazy">
-                <figcaption class="mono-label">2023 — MEJA KAYU &amp; KOPI MALAM</figcaption>
+                <figcaption class="mono-label">2023 — MEJA KAYU &amp; KOPI PAGI</figcaption>
               </figure>
               <figure class="memory-card is-back" data-year="2026">
-                <img src="assets/images/Let's Cook Breakfast Vlog YouTube Thumbnail Bakery Cafe and Restaurant Canva Template.jpg" alt="Kenangan 2026" loading="lazy">
+                <img
+                  src="assets/images/Let's Cook Breakfast Vlog YouTube Thumbnail Bakery Cafe and Restaurant Canva Template.jpg"
+                  alt="Kenangan 2026" loading="lazy">
                 <figcaption class="mono-label">2026 — DAPUR HANGAT TAMBAKAJI</figcaption>
               </figure>
             </div>
@@ -296,81 +250,55 @@
           </div>
         </div>
 
-        <div class="memories-stat-strip" id="stats-list">
-          <!-- Populated by main.js from data.js -->
-        </div>
+        <div class="memories-stat-strip" id="stats-list" data-px-scale="0.04"></div>
       </div>
     </section>
 
-    <!-- 04 OPEN CHANNEL -->
-    <section class="section-open-channel" id="open-channel" data-section="04 OPEN CHANNEL" aria-labelledby="open-channel-title">
+    <!-- 05 PESAN & BUNGKUS (DARK BANNER) -->
+    <section class="section-open-channel" id="open-channel" data-section="05 PESAN & BUNGKUS"
+      aria-labelledby="open-channel-title">
       <canvas class="channel-canvas" id="channel-canvas" aria-hidden="true"></canvas>
       <div class="outline-marquee" id="outline-marquee" aria-hidden="true">
-        <span>KANAL TERBUKA — PETA SINYAL — KONSULTASI ARSITEKTUR DATA — </span>
+        <span>PESAN &amp; BUNGKUS — KEDAI RIZDATHA — BUKA PAGI 05.20–09.00 WIB — </span>
       </div>
-      <div class="container channel-inner">
-        <div class="channel-meta">
-          <span class="mono-label mono-label-light">04 // OPEN CHANNEL</span>
-          <span class="crosshair crosshair-light" aria-hidden="true">+</span>
+      <div class="container channel-inner" data-px-y="-16">
+        <div class="channel-profile">
+          <div class="channel-avatar" aria-hidden="true">R</div>
+          <div>
+            <span class="mono-label mono-label-light">05 // KEDAI RIZDATHA</span>
+            <span class="channel-tagline">yuk!, buruan pesan</span>
+          </div>
         </div>
         <h2 class="channel-title" id="open-channel-title">PESAN &amp; BUNGKUS</h2>
-        <p class="channel-sub">Pesan lebih awal untuk ambil di kedai atau acara kumpul</p>
-        <a href="#end-of-signal" class="btn btn-signal">Pesan Sekarang</a>
+        <p class="channel-sub">Pesan makanan lebih mudah dan cepat melalui WhatsApp—lihat menu, cek ketersediaan, hingga
+          konfirmasi praktis dari mana saja.</p>
+        <a href="#end-of-signal" class="btn btn-wa">Hubungi Kami</a>
       </div>
     </section>
 
-    <!-- 05 TRANSMISSIONS -->
-    <section class="section-transmissions" id="transmissions" data-section="05 TRANSMISSIONS" aria-labelledby="transmissions-title">
-      <div class="container">
-        <div class="transmissions-grid">
-          <div class="transmissions-header">
-            <span class="mono-label">05 // ULASAN PELANGGAN</span>
-            <h2 class="section-h2" id="transmissions-title">Kata Mereka</h2>
-            <span class="mono-label badge-sample">Contoh testimoni</span>
-          </div>
-
-          <div class="transmissions-stage">
-            <span class="giant-quote-mark" id="giant-quote-mark" aria-hidden="true">“</span>
-            <div class="testimonial-card" id="testimonial-card" aria-live="polite">
-              <!-- Populated by main.js -->
-            </div>
-            <div class="testimonial-progress" aria-hidden="true">
-              <div class="testimonial-progress-fill" id="testimonial-progress-fill"></div>
-            </div>
-          </div>
-
-          <div class="transmissions-controls">
-            <button type="button" class="arrow-btn" id="prev-transmission" aria-label="Transmisi sebelumnya">←</button>
-            <span class="mono-label" id="transmission-counter">01 / 03</span>
-            <button type="button" class="arrow-btn" id="next-transmission" aria-label="Transmisi berikutnya">→</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07 SIGNAL STORIES (WHATSAPP-STYLE) -->
-    <section class="section-stories" id="stories" data-section="07 SIGNAL STORIES" aria-labelledby="stories-title">
+    <!-- 06 KILAS DAPUR (STORIES) -->
+    <section class="section-stories" id="stories" data-section="06 KILAS DAPUR" aria-labelledby="stories-title">
       <div class="container">
         <div class="section-head-row">
           <div>
-            <span class="mono-label">07 // SIGNAL STORIES</span>
-            <h2 class="section-h2" id="stories-title">Kilas Sinyal</h2>
+            <span class="mono-label">06 // KILAS DAPUR</span>
+            <h2 class="section-h2" id="stories-title" data-i18n="sec_stories">Kilas Dapur</h2>
           </div>
-          <span class="mono-label">KLIK AVATAR UNTUK MEMBUKA STORY</span>
+          <span class="mono-label">KLIK KARTU UNTUK MEMBUKA STORY</span>
         </div>
-        <div class="stories-strip" id="stories-strip" role="list" aria-label="Daftar story studio"></div>
+        <div class="stories-strip" id="stories-strip" role="list" aria-label="Daftar story kedai" data-px-x="22"></div>
       </div>
     </section>
 
-    <!-- 08 SCHEDULE MATRIX (CALENDAR) -->
-    <section class="section-calendar" id="calendar" data-section="08 SCHEDULE MATRIX" aria-labelledby="calendar-title">
+    <!-- 07 JADWAL KEDAI (CALENDAR) -->
+    <section class="section-calendar" id="calendar" data-section="07 JADWAL KEDAI" aria-labelledby="calendar-title">
       <div class="container">
         <div class="calendar-layout">
-          <div class="calendar-panel">
+          <div class="calendar-panel" data-px-y="-16">
             <div class="calendar-head">
               <div>
-                <span class="mono-label">08 // SCHEDULE MATRIX</span>
-                <h2 class="section-h2" id="calendar-title">Jadwal Kanal</h2>
+                <span class="mono-label">07 // JADWAL &amp; EVENT</span>
+                <h2 class="section-h2" id="calendar-title" data-i18n="sec_calendar">Jadwal Kedai</h2>
               </div>
               <div class="calendar-nav">
                 <button type="button" class="arrow-btn" id="cal-prev" aria-label="Bulan sebelumnya">←</button>
@@ -381,13 +309,13 @@
             <div class="calendar-weekdays" aria-hidden="true">
               <span>MIN</span><span>SEN</span><span>SEL</span><span>RAB</span><span>KAM</span><span>JUM</span><span>SAB</span>
             </div>
-            <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Kalender ketersediaan"></div>
+            <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Kalender operasional kedai"></div>
           </div>
 
-          <div class="calendar-slots-panel">
+          <div class="calendar-slots-panel" data-px-y="18">
             <span class="mono-label">INFO OPERASIONAL</span>
             <h3 class="slots-date-title" id="slots-date-title">Pilih tanggal</h3>
-            <div class="cal-status-badge" id="cal-status-badge">BUKA • 17.00–00.00 WIB</div>
+            <div class="cal-status-badge" id="cal-status-badge">BUKA • 05.20–09.00 WIB</div>
             <div class="cal-event-box" id="cal-event-box">
               <span class="mono-label" id="cal-event-tag">REGULER</span>
               <strong class="cal-event-title" id="cal-event-title">Menu Harian Kedai</strong>
@@ -403,53 +331,58 @@
       </div>
     </section>
 
-    <!-- 09 SIGNAL LAB & 10 SYSTEM DIAGNOSTIC -->
-    <section class="section-lab" id="signal-lab" data-section="09 SIGNAL LAB" aria-labelledby="lab-title">
+    <!-- 08 KATA MEREKA -->
+    <section class="section-transmissions" id="transmissions" data-section="08 KATA MEREKA"
+      aria-labelledby="transmissions-title">
       <div class="container">
-        <div class="lab-grid">
-          <div class="lab-sandbox">
-            <span class="mono-label">09 // RACIK LEVEL</span>
-            <h2 class="section-h2" id="lab-title">Racik Selera</h2>
-            <canvas class="lab-canvas" id="lab-canvas" aria-hidden="true"></canvas>
-            <div class="lab-controls">
-              <label class="lab-slider">
-                <span class="mono-label">PEDAS <strong id="lab-freq-val">3.0</strong></span>
-                <input type="range" id="lab-freq" min="1" max="8" step="0.5" value="3">
-              </label>
-              <label class="lab-slider">
-                <span class="mono-label">GURIH <strong id="lab-amp-val">0.6</strong></span>
-                <input type="range" id="lab-amp" min="0.2" max="1" step="0.1" value="0.6">
-              </label>
-              <label class="lab-slider">
-                <span class="mono-label">PORSI <strong id="lab-dens-val">5</strong></span>
-                <input type="range" id="lab-dens" min="3" max="9" step="1" value="5">
-              </label>
+        <div class="transmissions-grid">
+          <div class="transmissions-header" data-px-y="-14">
+            <span class="mono-label">08 // ULASAN PELANGGAN</span>
+            <h2 class="section-h2" id="transmissions-title" data-i18n="sec_reviews">Kata Mereka</h2>
+            <span class="mono-label badge-sample">Contoh testimoni</span>
+          </div>
+
+          <div class="transmissions-stage" data-px-y="16">
+            <span class="giant-quote-mark" id="giant-quote-mark" aria-hidden="true">“</span>
+            <div class="testimonial-card" id="testimonial-card" aria-live="polite"></div>
+            <div class="testimonial-progress" aria-hidden="true">
+              <div class="testimonial-progress-fill" id="testimonial-progress-fill"></div>
             </div>
           </div>
 
-          <div class="diagnostic-box">
-            <span class="mono-label">10 // PEMILIH MENU</span>
-            <h3 class="diagnostic-title">Rekomendasi Menu</h3>
-            <div id="diagnostic-questions" class="diagnostic-questions"></div>
-            <div class="diagnostic-result" id="diagnostic-result" aria-live="polite">
-              <span class="mono-label">REKOMENDASI SISTEM</span>
-              <strong class="diagnostic-rec" id="diagnostic-rec">Atlas</strong>
-              <p class="diagnostic-rec-desc" id="diagnostic-rec-desc">Pilih opsi di atas untuk memetakan sistem yang paling sesuai.</p>
-            </div>
+          <div class="transmissions-controls">
+            <button type="button" class="arrow-btn" id="prev-transmission" aria-label="Ulasan sebelumnya">←</button>
+            <span class="mono-label" id="transmission-counter">01 / 03</span>
+            <button type="button" class="arrow-btn" id="next-transmission" aria-label="Ulasan berikutnya">→</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 11 INTERACTIVE MAPS -->
-    <section class="section-map" id="location-map" data-section="11 LOKASI KEDAI" aria-labelledby="map-title">
+    <!-- 09 INSTAGRAM -->
+    <section class="section-instagram" id="instagram" data-section="09 INSTAGRAM" aria-labelledby="ig-title">
+      <div class="container">
+        <div class="section-head-row" data-px-y="-12">
+          <div>
+            <span class="mono-label">09 // INSTAGRAM</span>
+            <h2 class="section-h2" id="ig-title">@kedairizdatha</h2>
+          </div>
+          <a href="#end-of-signal" class="btn btn-primary btn-sm">Ikuti Kami ↗</a>
+        </div>
+        <div class="ig-grid" id="ig-grid" data-px-y="16"></div>
+      </div>
+    </section>
+
+    <!-- 10 LOKASI KEDAI -->
+    <section class="section-map" id="location-map" data-section="10 LOKASI KEDAI" aria-labelledby="map-title">
       <div class="container">
         <div class="map-layout">
-          <div class="map-info">
-            <span class="mono-label">11 // PETA LOKASI</span>
-            <h2 class="section-h2" id="map-title">Temukan Kedai</h2>
+          <div class="map-info" data-px-y="-16">
+            <span class="mono-label">10 // PETA LOKASI</span>
+            <h2 class="section-h2" id="map-title" data-i18n="sec_map">Temukan Kedai</h2>
             <p class="section-lead">
-              Berlokasi di Tambakaji, Kota Semarang, Jawa Tengah (sekitar Bundaran Beringin Lestari). Klik peta atau buka langsung di Google Maps.
+              Berlokasi di Tambakaji, Kota Semarang, Jawa Tengah (sekitar Bundaran Beringin Lestari). Klik peta atau
+              buka langsung di Google Maps.
             </p>
             <div class="map-landmarks" id="map-landmarks" role="group" aria-label="Pilih titik keberangkatan">
               <button type="button" class="diag-opt-btn is-active" data-node="mrt">Bundaran Beringin (80m)</button>
@@ -460,11 +393,12 @@
               <span class="mono-label">KOORDINAT &amp; RUTE</span>
               <strong class="map-eta" id="map-eta">6°59'34.8"S 110°19'34.7"E</strong>
               <span class="mono-label hero-coord" title="Klik untuk salin koordinat">-6.993000, 110.326306</span>
-              <a href="https://maps.google.com/?q=-6.993000,110.326306" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="margin-top:0.5rem;width:fit-content;">Buka di Google Maps ↗</a>
+              <a href="https://maps.google.com/?q=-6.993000,110.326306" target="_blank" rel="noopener noreferrer"
+                class="btn btn-primary btn-sm" style="margin-top:0.5rem;width:fit-content;">Buka di Google Maps ↗</a>
             </div>
           </div>
 
-          <div class="map-stage" id="map-stage">
+          <div class="map-stage" id="map-stage" data-px-y="18">
             <div class="map-hud-bar">
               <span class="map-live-badge"><span class="lang-dot" aria-hidden="true"></span>LIVE LOC // SEMARANG</span>
               <div class="map-filter-group" role="group" aria-label="Mode tampilan peta">
@@ -472,15 +406,9 @@
                 <button type="button" class="map-filter-btn" data-map-filter="mono">ARCH</button>
               </div>
             </div>
-            <iframe
-              class="map-iframe"
-              id="map-iframe"
-              title="Lokasi Kedai Rizdatha di Google Maps"
-              src="https://maps.google.com/maps?q=-6.993000,110.326306&amp;z=17&amp;output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              allowfullscreen
-            ></iframe>
+            <iframe class="map-iframe" id="map-iframe" title="Lokasi Kedai Rizdatha di Google Maps"
+              src="https://maps.google.com/maps?q=-6.993000,110.326306&amp;z=17&amp;output=embed" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             <div class="map-reticle" aria-hidden="true">
               <span class="reticle-corner tl">+</span>
               <span class="reticle-corner tr">+</span>
@@ -491,75 +419,25 @@
         </div>
       </div>
     </section>
-
-    <!-- 12 INSTAGRAM -->
-    <section class="section-instagram" id="instagram" data-section="12 INSTAGRAM" aria-labelledby="ig-title">
-      <div class="container">
-        <div class="section-head-row">
-          <div>
-            <span class="mono-label">12 // INSTAGRAM</span>
-            <h2 class="section-h2" id="ig-title">@kedairizdatha</h2>
-          </div>
-          <a href="#end-of-signal" class="btn btn-primary btn-sm">Ikuti Kami ↗</a>
-        </div>
-
-        <div class="ig-grid" id="ig-grid">
-          <article class="ig-card ig-card-1">
-            <img src="assets/images/download (72).jpg" alt="Nasi Goreng pagi Kedai Rizdatha" loading="lazy">
-            <div class="ig-overlay">
-              <p class="ig-caption">Api pertama pukul 05.20 WIB.</p>
-              <button type="button" class="ig-like-btn" aria-pressed="false" aria-label="Suka postingan ini">♥ <span>128</span></button>
-            </div>
-          </article>
-          <article class="ig-card ig-card-2">
-            <img src="assets/images/potrat.jpg" alt="Suasana pagi di Kedai Rizdatha" loading="lazy">
-            <div class="ig-overlay">
-              <p class="ig-caption">Hangatnya sarapan di tepi jalan Tambakaji.</p>
-              <button type="button" class="ig-like-btn" aria-pressed="false" aria-label="Suka postingan ini">♥ <span>94</span></button>
-            </div>
-          </article>
-          <article class="ig-card ig-card-3">
-            <img src="assets/images/download (73).jpg" alt="Mie Tek-Tek Kedai Rizdatha" loading="lazy">
-            <div class="ig-overlay">
-              <p class="ig-caption">Bumbu ulek segar langsung dari wajan.</p>
-              <button type="button" class="ig-like-btn" aria-pressed="false" aria-label="Suka postingan ini">♥ <span>156</span></button>
-            </div>
-          </article>
-          <article class="ig-card ig-card-4">
-            <img src="assets/images/Donut Pastry Bakery YouTube Thumbnail Design Canva Editable Template Digital Download.jpg" alt="Kopi Tubruk Tepi" loading="lazy">
-            <div class="ig-overlay">
-              <p class="ig-caption">Kopi tubruk giling kasar teman pagi.</p>
-              <button type="button" class="ig-like-btn" aria-pressed="false" aria-label="Suka postingan ini">♥ <span>112</span></button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- 06 END OF SIGNAL -->
-  <footer class="section-footer" id="end-of-signal" data-section="06 END OF SIGNAL">
-    <div class="container footer-top">
+  <!-- FOOTER -->
+  <footer class="section-footer" id="end-of-signal" data-section="KEDAI RIZDATHA">
+    <div class="container footer-top" data-px-y="-12">
       <div class="footer-brand-col">
-        <span class="mono-label mono-label-light">06 // LOKASI &amp; KONTAK</span>
-        <div class="footer-logo">Kedai Rizdatha</div>
-        <p class="footer-desc">Tempat makan pinggir jalan. Buka setiap pagi pukul 05.20–09.00 WIB di Tambakaji, Semarang.</p>
+        <span class="mono-label mono-label-light">KEDAI RIZDATHA // SEMARANG</span>
+        <h2 class="footer-hero-line">Singgah Pagi di Tambakaji.</h2>
+        <p class="footer-desc">Tempat makan pinggir jalan. Buka setiap pagi pukul 05.20–09.00 WIB dengan bumbu ulek
+          segar.</p>
       </div>
 
       <div class="footer-form-col">
-        <h2 class="footer-form-title">Buka Kanal Kontak</h2>
+        <h3 class="footer-form-title" data-i18n="footer_title">Buka Kanal Kontak</h3>
         <form class="contact-form" id="contact-form" novalidate>
           <label for="contact-email" class="mono-label mono-label-light">ALAMAT EMAIL</label>
-          <div class="form-row">
-            <input
-              type="email"
-              id="contact-email"
-              name="email"
-              placeholder="nama@domain.id"
-              autocomplete="email"
-              required
-              aria-describedby="form-feedback"
-            >
+          <div class="form-row footer-pill-form">
+            <input type="email" id="contact-email" name="email" placeholder="nama@domain.id" autocomplete="email"
+              required aria-describedby="form-feedback">
             <button type="submit" class="btn btn-signal">Validasi</button>
           </div>
           <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
@@ -567,22 +445,25 @@
       </div>
 
       <div class="footer-links-col">
-        <span class="mono-label mono-label-light">SALURAN</span>
-        <ul class="footer-links">
-          <li><a href="#origin">GitHub (Placeholder)</a></li>
-          <li><a href="#origin">LinkedIn (Placeholder)</a></li>
-          <li><a href="#origin">X / Twitter (Placeholder)</a></li>
-        </ul>
+        <span class="mono-label mono-label-light">SALURAN &amp; NAVIGASI</span>
+        <div class="footer-pill-links">
+          <a href="#instagram" class="footer-pill-link">Instagram <span>↗</span></a>
+          <a href="#location-map" class="footer-pill-link">Google Maps <span>↗</span></a>
+          <a href="#open-channel" class="footer-pill-link">Pesan &amp; Bungkus <span>↗</span></a>
+          <a href="#origin" class="footer-pill-link">Kembali ke Atas <span>↑</span></a>
+        </div>
       </div>
     </div>
 
     <div class="container footer-legal">
-      <span class="mono-label mono-label-light">© 2026 RIzdatha Studio. Seluruh hak cipta dilindungi.</span>
-      <span class="mono-label mono-label-light">PETA SINYAL v1.0</span>
+      <span class="mono-label mono-label-light">© 2026 Kedai Rizdatha — Tambakaji, Semarang.</span>
+      <span class="mono-label mono-label-light">BUKA PAGI 05.20–09.00 WIB</span>
     </div>
 
     <div class="footer-wordmark-mask" aria-hidden="true">
-      <div class="footer-giant-wordmark" id="footer-giant-wordmark">RIZDATHA</div>
+      <div class="footer-giant-wordmark" id="footer-giant-wordmark">
+        <span>R</span><span>I</span><span>Z</span><span>D</span><span>A</span><span>T</span><span>H</span><span>A</span>
+      </div>
     </div>
   </footer>
 
@@ -590,10 +471,10 @@
   <div class="modal-backdrop" id="system-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-panel">
       <div class="modal-header">
-        <span class="mono-label" id="modal-code">SYS-00</span>
-        <button type="button" class="modal-close" id="modal-close" aria-label="Tutup detail sistem">✕</button>
+        <span class="mono-label" id="modal-code">MNU-00</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Tutup detail menu">✕</button>
       </div>
-      <h3 class="modal-title" id="modal-title">Sistem</h3>
+      <h3 class="modal-title" id="modal-title">Menu</h3>
       <p class="modal-status" id="modal-status"></p>
       <p class="modal-desc" id="modal-desc"></p>
       <ul class="modal-specs" id="modal-specs"></ul>
@@ -601,7 +482,8 @@
   </div>
 
   <!-- STORY VIEWER MODAL -->
-  <div class="story-viewer" id="story-viewer" hidden role="dialog" aria-modal="true" aria-labelledby="story-viewer-title">
+  <div class="story-viewer" id="story-viewer" hidden role="dialog" aria-modal="true"
+    aria-labelledby="story-viewer-title">
     <div class="story-card">
       <div class="story-progress-row" id="story-progress-row"></div>
       <div class="story-card-head">
@@ -635,11 +517,16 @@
   <div class="cmd-backdrop" id="cmd-palette" hidden role="dialog" aria-modal="true" aria-label="Command Palette">
     <div class="cmd-panel">
       <div class="cmd-input-row">
+        <span class="lang-dot" aria-hidden="true"></span>
         <span class="mono-label">CMD //</span>
-        <input type="text" id="cmd-input" class="cmd-input" placeholder="Ketik perintah: sistem, tema, bahasa..." autocomplete="off">
-        <span class="mono-label">ESC</span>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Ketik perintah: menu, pesan, tema, bahasa..."
+          autocomplete="off">
+        <kbd class="ctx-kbd">ESC</kbd>
       </div>
       <div class="cmd-list" id="cmd-list" role="listbox"></div>
+      <div class="cmd-foot">
+        <span class="mono-label">↑↓ PILIH • ↵ JALANKAN • ESC TUTUP</span>
+      </div>
     </div>
   </div>
 
@@ -660,10 +547,17 @@
       </span>
     </button>
     <div class="island-drawer" id="island-drawer" hidden>
+      <div class="island-drawer-head">
+        <span class="mono-label mono-label-light">JAM PAGI 05.20–09.00</span>
+        <span class="mono-label island-eta-pill" id="island-eta-pill">WIB</span>
+      </div>
       <p class="island-note" id="island-note"></p>
+      <div class="island-meter" aria-hidden="true">
+        <div class="island-meter-fill" id="island-meter-fill"></div>
+      </div>
       <div class="island-actions">
-        <a href="#systems" class="btn btn-signal btn-sm">Lihat Menu</a>
-        <a href="#location-map" class="btn btn-primary btn-sm">Peta Lokasi</a>
+        <a href="#systems" class="btn btn-signal btn-sm">Menu ↗</a>
+        <a href="#location-map" class="btn island-sec-btn btn-sm">Lokasi ↗</a>
       </div>
     </div>
   </div>
@@ -688,7 +582,8 @@
       </div>
       <form class="review-form" id="review-form">
         <input type="text" id="review-name" placeholder="Nama Anda" required maxlength="40">
-        <textarea id="review-text" rows="3" placeholder="Ceritakan rasa atau suasana kedai..." required maxlength="180"></textarea>
+        <textarea id="review-text" rows="3" placeholder="Ceritakan rasa atau suasana kedai..." required
+          maxlength="180"></textarea>
         <label class="review-upload-label" for="review-photo">
           <span id="review-upload-text">+ Tambah Foto (Opsional)</span>
           <input type="file" id="review-photo" accept="image/*" hidden>
@@ -703,6 +598,60 @@
     </button>
   </div>
 
+  <!-- MOBILE QUICK ACTION BAR -->
+  <nav class="mobile-quick-bar" aria-label="Akses cepat mobile">
+    <a href="#today-menu" class="mobile-quick-link">Menu</a>
+    <a href="#open-channel" class="mobile-quick-link">Pesan</a>
+    <a href="#stories" class="mobile-quick-link">Story</a>
+    <a href="#location-map" class="mobile-quick-link">Lokasi</a>
+  </nav>
+
+  <!-- CUSTOM CONTEXT MENU -->
+  <div class="ctx-menu" id="ctx-menu" role="menu" aria-label="Menu konteks cepat" hidden>
+    <div class="ctx-head">
+      <span class="ctx-head-title"><span class="lang-dot" aria-hidden="true"></span>KEDAI.MENU // CONTEXT</span>
+      <span class="mono-label">06°59'S</span>
+    </div>
+
+    <span class="ctx-section-label">01 // Sistem &amp; Suasana</span>
+    <button type="button" class="ctx-item" data-ctx="theme" role="menuitem"><span>Ganti Tema Visual</span><kbd
+        class="ctx-kbd">[DARK]</kbd></button>
+    <button type="button" class="ctx-item" data-ctx="sound" role="menuitem"><span>Suara Pagi Kedai</span><kbd
+        class="ctx-kbd">[AUDIO]</kbd></button>
+    <button type="button" class="ctx-item" data-ctx="cmd" role="menuitem"><span>Command Palette</span><kbd
+        class="ctx-kbd">[Ctrl+K]</kbd></button>
+    <button type="button" class="ctx-item" data-ctx="review" role="menuitem"><span>Beri Ulasan</span><kbd
+        class="ctx-kbd">[★]</kbd></button>
+
+    <div class="ctx-sep" aria-hidden="true"></div>
+    <span class="ctx-section-label">02 // Navigasi Cepat</span>
+    <button type="button" class="ctx-item ctx-nav-item" data-ctx="nav" data-target="#origin" role="menuitem"><span
+        class="ctx-num">00</span><span>Beranda</span></button>
+    <button type="button" class="ctx-item ctx-nav-item" data-ctx="nav" data-target="#today-menu" role="menuitem"><span
+        class="ctx-num">02</span><span>Menu Hari Ini</span></button>
+    <button type="button" class="ctx-item ctx-nav-item" data-ctx="nav" data-target="#systems" role="menuitem"><span
+        class="ctx-num">03</span><span>Menu Pilihan</span></button>
+    <button type="button" class="ctx-item ctx-nav-item" data-ctx="nav" data-target="#field-notes" role="menuitem"><span
+        class="ctx-num">04</span><span>Cerita Dapur</span></button>
+    <button type="button" class="ctx-item ctx-nav-item" data-ctx="nav" data-target="#open-channel" role="menuitem"><span
+        class="ctx-num">05</span><span>Pesan &amp; Bungkus</span></button>
+    <button type="button" class="ctx-item ctx-nav-item" data-ctx="nav" data-target="#calendar" role="menuitem"><span
+        class="ctx-num">07</span><span>Jadwal Kedai</span></button>
+    <button type="button" class="ctx-item ctx-nav-item" data-ctx="nav" data-target="#location-map" role="menuitem"><span
+        class="ctx-num">10</span><span>Lokasi Kedai</span></button>
+
+    <div class="ctx-sep" aria-hidden="true"></div>
+    <span class="ctx-section-label">03 // Utilitas</span>
+    <button type="button" class="ctx-item" data-ctx="copy" role="menuitem"><span>Salin Teks / Koordinat</span><kbd
+        class="ctx-kbd">[GPS]</kbd></button>
+    <button type="button" class="ctx-item" data-ctx="top" role="menuitem"><span>Kembali ke Paling Atas</span><kbd
+        class="ctx-kbd">[TOP]</kbd></button>
+    <button type="button" class="ctx-item" data-ctx="reload" role="menuitem"><span>Muat Ulang Halaman</span><kbd
+        class="ctx-kbd">[R]</kbd></button>
+
+    <div class="ctx-foot">Shift + klik kanan untuk menu peramban bawaan</div>
+  </div>
+
   <!-- HUD TELEMETRY -->
   <aside class="hud-telemetry" id="hud-telemetry" aria-label="Telemetri halaman">
     <div class="hud-row">
@@ -711,7 +660,7 @@
     </div>
     <div class="hud-row">
       <span class="hud-key">SECT</span>
-      <span class="hud-val" id="hud-section">00 ORIGIN</span>
+      <span class="hud-val" id="hud-section">00 BERANDA</span>
     </div>
     <div class="hud-row">
       <span class="hud-key">PTR</span>
@@ -723,4 +672,5 @@
     </div>
   </aside>
 </body>
+
 </html>

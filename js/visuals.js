@@ -4,18 +4,10 @@
     pattern: 0,
     pointerX: 0.5,
     pointerY: 0.5,
-    scrollProgress: 0,
-    sliceSpread: 0,
-    waveFreq: 2.2,
-    waveAmp: 0.72,
-    labFreq: 3.0,
-    labAmp: 0.6,
-    labDens: 5,
     storyVisual: 'atlas',
     visibleMap: new WeakMap()
   };
 
-  // Simple deterministic 2D value noise
   function hash2(ix, iy) {
     var n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453123;
     return n - Math.floor(n);
@@ -40,7 +32,7 @@
   function fieldValue(nx, ny, t, pattern) {
     if (pattern === 0) {
       return smoothNoise(nx * 3.2 + t * 0.12, ny * 3.2 - t * 0.08) * 0.7 +
-        smoothNoise(nx * 6.5 - t * 0.1, ny * 6.5) * 0.3;
+             smoothNoise(nx * 6.5 - t * 0.1, ny * 6.5) * 0.3;
     }
     if (pattern === 1) {
       var dx = nx - 0.5;
@@ -50,7 +42,7 @@
     }
     if (pattern === 2) {
       return 0.5 + 0.25 * Math.sin(nx * 10 + t * 0.4) * Math.cos(ny * 10 - t * 0.3) +
-        smoothNoise(nx * 5, ny * 5) * 0.35;
+             smoothNoise(nx * 5, ny * 5) * 0.35;
     }
     var terrace = smoothNoise(nx * 2.6 + t * 0.08, ny * 2.6);
     return Math.floor(terrace * 8) / 8 + smoothNoise(nx * 8, ny * 8) * 0.12;
@@ -68,7 +60,6 @@
     return { w: rect.width, h: rect.height, dpr: dpr };
   }
 
-  // Marching squares contour drawer
   function drawContours(ctx, w, h, cols, rows, levels, t, pattern, strokeStyle) {
     var cw = w / cols;
     var ch = h / rows;
@@ -131,7 +122,7 @@
 
   function observeVisibility(elements) {
     if (!('IntersectionObserver' in window)) {
-      elements.forEach(function (el) { state.visibleMap.set(el, true); });
+      elements.forEach(function (el) { if (el) state.visibleMap.set(el, true); });
       return;
     }
     var io = new IntersectionObserver(function (entries) {
@@ -151,22 +142,19 @@
     var heroContour = document.getElementById('hero-contour-canvas');
     var heroOrb = document.getElementById('hero-orb-canvas');
     var heroParticles = document.getElementById('hero-particle-canvas');
-    var sliceCanvas = document.getElementById('slice-canvas');
     var channelCanvas = document.getElementById('channel-canvas');
-    var oscCanvas = document.getElementById('oscilloscope-canvas');
-    var labCanvas = document.getElementById('lab-canvas');
     var storyCanvas = document.getElementById('story-canvas');
-    var sysCanvases = Array.prototype.slice.call(document.querySelectorAll('.system-canvas'));
+    var storyViewer = document.getElementById('story-viewer');
 
-    var allCanvases = [heroContour, heroOrb, heroParticles, sliceCanvas, channelCanvas, oscCanvas, labCanvas, storyCanvas].concat(sysCanvases);
-    observeVisibility(allCanvases);
+    observeVisibility([heroContour, heroOrb, heroParticles, channelCanvas, storyCanvas]);
 
     var particles = [];
-    for (var i = 0; i < 28; i++) {
+    var pCount = window.innerWidth < 768 ? 14 : 24;
+    for (var i = 0; i < pCount; i++) {
       particles.push({
         x: Math.random(),
         y: Math.random(),
-        r: 1 + Math.random() * 1.6,
+        r: 1 + Math.random() * 1.5,
         vx: (Math.random() - 0.5) * 0.0004,
         vy: (Math.random() - 0.5) * 0.0004
       });
@@ -175,198 +163,87 @@
     var start = performance.now();
 
     function render(now) {
-      var t = reducedMotion ? 0 : (now - start) * 0.001;
+      if (!document.hidden) {
+        var t = reducedMotion ? 0 : (now - start) * 0.001;
+        var mobile = window.innerWidth < 768;
 
-      if (heroContour && state.visibleMap.get(heroContour)) {
-        var hc = resizeCanvas(heroContour);
-        var ctx = heroContour.getContext('2d');
-        ctx.setTransform(hc.dpr, 0, 0, hc.dpr, 0, 0);
-        ctx.clearRect(0, 0, hc.w, hc.h);
-        drawContours(ctx, hc.w, hc.h, 48, 28, [0.25, 0.38, 0.5, 0.62, 0.75], t, state.pattern, 'rgba(190, 178, 162, 0.28)');
-      }
-
-      if (heroOrb && state.visibleMap.get(heroOrb)) {
-        var ho = resizeCanvas(heroOrb);
-        var octx = heroOrb.getContext('2d');
-        octx.setTransform(ho.dpr, 0, 0, ho.dpr, 0, 0);
-        octx.clearRect(0, 0, ho.w, ho.h);
-
-        var px = (state.pointerX - 0.5) * 10;
-        var py = (state.pointerY - 0.5) * 10;
-        var pad = ho.w * 0.1;
-        var w = ho.w - pad * 2;
-        var h = ho.h - pad * 2;
-        var r = h * 0.5;
-
-        octx.save();
-        octx.translate(px, py);
-        octx.beginPath();
-        octx.moveTo(pad, pad);
-        octx.lineTo(pad + w * 0.45, pad);
-        octx.arc(pad + w * 0.45, pad + r, r, -Math.PI / 2, Math.PI / 2);
-        octx.lineTo(pad, pad + h);
-        octx.closePath();
-        octx.fillStyle = '#FF5A1F';
-        octx.fill();
-
-        octx.clip();
-        drawContours(octx, ho.w, ho.h, 14, 14, [0.3, 0.45, 0.6, 0.75], t * 1.4, state.pattern, 'rgba(255, 255, 255, 0.55)');
-        octx.restore();
-      }
-
-      if (heroParticles && state.visibleMap.get(heroParticles)) {
-        var hp = resizeCanvas(heroParticles);
-        var pctx = heroParticles.getContext('2d');
-        pctx.setTransform(hp.dpr, 0, 0, hp.dpr, 0, 0);
-        pctx.clearRect(0, 0, hp.w, hp.h);
-        pctx.fillStyle = 'rgba(17, 19, 21, 0.25)';
-        for (var p = 0; p < particles.length; p++) {
-          var pt = particles[p];
-          if (!reducedMotion) {
-            pt.x = (pt.x + pt.vx + 1) % 1;
-            pt.y = (pt.y + pt.vy + 1) % 1;
-          }
-          pctx.beginPath();
-          pctx.arc(pt.x * hp.w, pt.y * hp.h, pt.r, 0, Math.PI * 2);
-          pctx.fill();
+        if (heroContour && state.visibleMap.get(heroContour)) {
+          var hc = resizeCanvas(heroContour);
+          var ctx = heroContour.getContext('2d');
+          ctx.setTransform(hc.dpr, 0, 0, hc.dpr, 0, 0);
+          ctx.clearRect(0, 0, hc.w, hc.h);
+          drawContours(ctx, hc.w, hc.h, mobile ? 24 : 44, mobile ? 14 : 24, [0.25, 0.38, 0.5, 0.62, 0.75], t, state.pattern, 'rgba(190, 178, 162, 0.28)');
         }
-      }
 
-      sysCanvases.forEach(function (sc) {
-        if (!state.visibleMap.get(sc)) return;
-        var dim = resizeCanvas(sc);
-        var sctx = sc.getContext('2d');
-        sctx.setTransform(dim.dpr, 0, 0, dim.dpr, 0, 0);
-        sctx.clearRect(0, 0, dim.w, dim.h);
-        var type = sc.getAttribute('data-visual');
+        if (heroOrb && state.visibleMap.get(heroOrb)) {
+          var ho = resizeCanvas(heroOrb);
+          var octx = heroOrb.getContext('2d');
+          octx.setTransform(ho.dpr, 0, 0, ho.dpr, 0, 0);
+          octx.clearRect(0, 0, ho.w, ho.h);
 
-        if (type === 'atlas') {
-          drawContours(sctx, dim.w, dim.h, 18, 12, [0.3, 0.45, 0.6, 0.75], t * 0.8, 0, 'rgba(17, 19, 21, 0.45)');
-        } else if (type === 'pulse') {
-          var cx = dim.w / 2;
-          var cy = dim.h / 2;
-          for (var ring = 1; ring <= 4; ring++) {
-            var rad = ring * 16;
-            sctx.beginPath();
-            sctx.strokeStyle = ring === 3 ? '#FF5A1F' : 'rgba(17, 19, 21, 0.35)';
-            sctx.lineWidth = ring === 3 ? 1.5 : 1;
-            sctx.arc(cx, cy, rad, t * (ring % 2 ? 0.5 : -0.4), t * (ring % 2 ? 0.5 : -0.4) + Math.PI * 1.45);
-            sctx.stroke();
-          }
-        } else if (type === 'lattice') {
-          sctx.strokeStyle = 'rgba(17, 19, 21, 0.32)';
-          sctx.lineWidth = 1;
-          var step = 20;
-          for (var gx = -dim.h; gx < dim.w + dim.h; gx += step) {
-            sctx.beginPath();
-            sctx.moveTo(gx, 0);
-            sctx.lineTo(gx + dim.h * 0.6, dim.h);
-            sctx.stroke();
-            sctx.beginPath();
-            sctx.moveTo(gx, dim.h);
-            sctx.lineTo(gx + dim.h * 0.6, 0);
-            sctx.stroke();
+          var px = (state.pointerX - 0.5) * 6;
+          var py = (state.pointerY - 0.5) * 6;
+          var padX = ho.w * 0.08;
+          var padY = ho.h * 0.05;
+          var w = ho.w - padX * 2;
+          var h = ho.h - padY * 2;
+          var r = h * 0.5;
+
+          octx.save();
+          octx.translate(px, py);
+          octx.beginPath();
+          octx.moveTo(padX, padY);
+          octx.lineTo(padX + w * 0.42, padY);
+          octx.arc(padX + w * 0.42, padY + r, r, -Math.PI / 2, Math.PI / 2);
+          octx.lineTo(padX, padY + h);
+          octx.closePath();
+          octx.fillStyle = '#E63900';
+          octx.fill();
+
+          octx.clip();
+          drawContours(octx, ho.w, ho.h, 12, 12, [0.3, 0.45, 0.6, 0.75], t * 1.4, state.pattern, 'rgba(255, 255, 255, 0.55)');
+          octx.restore();
+        }
+
+        if (heroParticles && state.visibleMap.get(heroParticles)) {
+          var hp = resizeCanvas(heroParticles);
+          var pctx = heroParticles.getContext('2d');
+          pctx.setTransform(hp.dpr, 0, 0, hp.dpr, 0, 0);
+          pctx.clearRect(0, 0, hp.w, hp.h);
+          pctx.fillStyle = 'rgba(23, 20, 18, 0.22)';
+          for (var p = 0; p < particles.length; p++) {
+            var pt = particles[p];
+            if (!reducedMotion) {
+              pt.x = (pt.x + pt.vx + 1) % 1;
+              pt.y = (pt.y + pt.vy + 1) % 1;
+            }
+            pctx.beginPath();
+            pctx.arc(pt.x * hp.w, pt.y * hp.h, pt.r, 0, Math.PI * 2);
+            pctx.fill();
           }
         }
-      });
 
-      if (sliceCanvas && state.visibleMap.get(sliceCanvas)) {
-        var sl = resizeCanvas(sliceCanvas);
-        var slctx = sliceCanvas.getContext('2d');
-        slctx.setTransform(sl.dpr, 0, 0, sl.dpr, 0, 0);
-        slctx.clearRect(0, 0, sl.w, sl.h);
-        var spread = reducedMotion ? 16 : 8 + state.sliceSpread * 22;
-        var baseCy = sl.h * 0.5;
-        var px = (state.pointerX - 0.5) * 18;
-        var py = (state.pointerY - 0.5) * 10;
-        for (var layer = 0; layer < 6; layer++) {
-          var depth = (layer - 2.5);
-          var offsetY = depth * spread + depth * py * 0.35;
-          var offsetX = depth * px * 0.45;
-          slctx.beginPath();
-          slctx.strokeStyle = layer === 5 ? '#E63900' : 'rgba(23, 20, 18, ' + (0.18 + layer * 0.08).toFixed(2) + ')';
-          slctx.lineWidth = layer === 5 ? 2 : 1;
-          slctx.ellipse(sl.w / 2 + offsetX, baseCy + offsetY, sl.w * (0.34 - layer * 0.01), sl.h * 0.11, 0, 0, Math.PI * 2);
-          slctx.stroke();
-        }
-      }
-
-      if (channelCanvas && state.visibleMap.get(channelCanvas)) {
-        var ch = resizeCanvas(channelCanvas);
-        var chctx = channelCanvas.getContext('2d');
-        chctx.setTransform(ch.dpr, 0, 0, ch.dpr, 0, 0);
-        chctx.clearRect(0, 0, ch.w, ch.h);
-        var ccx = ch.w * 0.78;
-        var ccy = ch.h * 0.5;
-        for (var c = 1; c <= 5; c++) {
-          chctx.beginPath();
-          chctx.strokeStyle = c === 2 ? 'rgba(255, 90, 31, 0.45)' : 'rgba(255, 255, 255, 0.12)';
-          chctx.arc(ccx, ccy, c * 42 + Math.sin(t + c) * 4, 0, Math.PI * 2);
-          chctx.stroke();
-        }
-      }
-
-      if (oscCanvas && state.visibleMap.get(oscCanvas)) {
-        var oc = resizeCanvas(oscCanvas);
-        var occtx = oscCanvas.getContext('2d');
-        occtx.setTransform(oc.dpr, 0, 0, oc.dpr, 0, 0);
-        occtx.clearRect(0, 0, oc.w, oc.h);
-        occtx.beginPath();
-        occtx.strokeStyle = '#FF5A1F';
-        occtx.lineWidth = 1.5;
-        for (var x = 0; x <= oc.w; x += 3) {
-          var norm = x / oc.w;
-          var y = oc.h / 2 + Math.sin(norm * Math.PI * 2 * state.waveFreq + t * 3) * (oc.h * 0.35 * state.waveAmp);
-          if (x === 0) occtx.moveTo(x, y);
-          else occtx.lineTo(x, y);
-        }
-        occtx.stroke();
-      }
-
-      if (labCanvas && state.visibleMap.get(labCanvas)) {
-        var lc = resizeCanvas(labCanvas);
-        var lctx = labCanvas.getContext('2d');
-        lctx.setTransform(lc.dpr, 0, 0, lc.dpr, 0, 0);
-        lctx.clearRect(0, 0, lc.w, lc.h);
-        var levels = [];
-        for (var lv = 0; lv < state.labDens; lv++) {
-          levels.push(0.2 + (lv / Math.max(1, state.labDens)) * 0.65);
-        }
-        drawContours(lctx, lc.w, lc.h, 24, 14, levels, t * (state.labFreq * 0.35), 2, 'rgba(17, 19, 21, ' + (0.25 + state.labAmp * 0.5).toFixed(2) + ')');
-      }
-
-      if (storyCanvas && !document.getElementById('story-viewer').hidden) {
-        var stc = resizeCanvas(storyCanvas);
-        var stctx = storyCanvas.getContext('2d');
-        stctx.setTransform(stc.dpr, 0, 0, stc.dpr, 0, 0);
-        stctx.clearRect(0, 0, stc.w, stc.h);
-        if (state.storyVisual === 'atlas') {
-          drawContours(stctx, stc.w, stc.h, 20, 14, [0.3, 0.45, 0.6, 0.75], t, 0, 'rgba(255, 90, 31, 0.75)');
-        } else if (state.storyVisual === 'pulse') {
-          for (var r = 1; r <= 4; r++) {
-            stctx.beginPath();
-            stctx.strokeStyle = r === 2 ? '#FF5A1F' : 'rgba(255,255,255,0.3)';
-            stctx.arc(stc.w / 2, stc.h / 2, r * 20, t * 0.6, t * 0.6 + Math.PI * 1.4);
-            stctx.stroke();
+        if (channelCanvas && state.visibleMap.get(channelCanvas)) {
+          var ch = resizeCanvas(channelCanvas);
+          var chctx = channelCanvas.getContext('2d');
+          chctx.setTransform(ch.dpr, 0, 0, ch.dpr, 0, 0);
+          chctx.clearRect(0, 0, ch.w, ch.h);
+          var ccx = ch.w * 0.78;
+          var ccy = ch.h * 0.5;
+          for (var c = 1; c <= 5; c++) {
+            chctx.beginPath();
+            chctx.strokeStyle = c === 2 ? 'rgba(230, 57, 0, 0.45)' : 'rgba(255, 255, 255, 0.12)';
+            chctx.arc(ccx, ccy, c * 42 + Math.sin(t + c) * 4, 0, Math.PI * 2);
+            chctx.stroke();
           }
-        } else if (state.storyVisual === 'lattice') {
-          stctx.strokeStyle = 'rgba(255,255,255,0.28)';
-          for (var lx = -stc.h; lx < stc.w + stc.h; lx += 22) {
-            stctx.beginPath();
-            stctx.moveTo(lx, 0);
-            stctx.lineTo(lx + stc.h * 0.5, stc.h);
-            stctx.stroke();
-          }
-        } else {
-          stctx.beginPath();
-          stctx.strokeStyle = '#FF5A1F';
-          stctx.lineWidth = 2;
-          for (var wx = 0; wx <= stc.w; wx += 4) {
-            var wy = stc.h / 2 + Math.sin((wx / stc.w) * Math.PI * 4 + t * 3) * 38;
-            if (wx === 0) stctx.moveTo(wx, wy);
-            else stctx.lineTo(wx, wy);
-          }
-          stctx.stroke();
+        }
+
+        if (storyCanvas && storyViewer && storyViewer.classList.contains('is-open') && !storyCanvas.hidden) {
+          var stc = resizeCanvas(storyCanvas);
+          var stctx = storyCanvas.getContext('2d');
+          stctx.setTransform(stc.dpr, 0, 0, stc.dpr, 0, 0);
+          stctx.clearRect(0, 0, stc.w, stc.h);
+          drawContours(stctx, stc.w, stc.h, 20, 14, [0.3, 0.45, 0.6, 0.75], t, 0, 'rgba(230, 57, 0, 0.75)');
         }
       }
 
@@ -382,9 +259,6 @@
     init: initVisuals,
     setPattern: function (idx) { state.pattern = idx; },
     setPointer: function (nx, ny) { state.pointerX = nx; state.pointerY = ny; },
-    setSliceSpread: function (v) { state.sliceSpread = v; },
-    setOscilloscope: function (freq, amp) { state.waveFreq = freq; state.waveAmp = amp; },
-    setLabParams: function (f, a, d) { state.labFreq = f; state.labAmp = a; state.labDens = d; },
     setStoryVisual: function (v) { state.storyVisual = v; }
   };
 })();

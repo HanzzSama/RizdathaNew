@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isDesktop = function () { return window.innerWidth >= 1024; };
 
