@@ -1650,13 +1650,20 @@ button {
 .form-row input {
   flex: 1 1 220px;
   min-width: 0;
-  padding: 0.85rem 1rem;
-  background-color: #1A1D21;
-  border: 1px solid #353941;
-  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.25rem;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
   color: #F7F3EC;
   font-family: var(--font-body);
   font-size: 0.9375rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.form-row input:focus {
+  outline: none;
+  border-color: var(--signal);
+  background-color: rgba(255, 255, 255, 0.09);
 }
 
 .form-row input::placeholder {
