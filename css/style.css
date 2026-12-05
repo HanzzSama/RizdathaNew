@@ -53,6 +53,24 @@ svg {
   max-width: 100%;
 }
 
+img,
+picture {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+img::selection {
+  background: transparent;
+}
+
+img::-moz-selection {
+  background: transparent;
+}
+
 a {
   color: inherit;
   text-decoration: none;

@@ -1668,7 +1668,18 @@
     updateScroll();
   }
 
+  function initGlobalImageLock() {
+    var root = document.documentElement;
+    root.addEventListener('dragstart', function (e) {
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+    });
+    root.addEventListener('selectstart', function (e) {
+      if (e.target && e.target.tagName === 'IMG') e.preventDefault();
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initGlobalImageLock();
     renderCapabilities();
     renderTodayMenu();
     renderSystems();
