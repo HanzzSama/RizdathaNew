@@ -1,154 +1,88 @@
-# RIzdatha: Konsep dan Prompt Implementasi
+# Kedai Rizdatha: Konsep dan Prompt Implementasi
 
-## A. Ringkasan konsep
+## A. Ringkasan Konsep
 
-**Ide utama: "Peta sinyal".** Data digambarkan sebagai bentang alam. Garis kontur adalah medannya, telemetry adalah instrumennya, tipografi raksasa adalah arsitekturnya.
+**Ide utama: "Peta Sinyal & Kehangatan Fajar."** Suasana kedai sarapan pagi (`05:20–09:00 WIB`, Tambakaji, Semarang) divisualisasikan sebagai bentang alam topografi editorial yang bersih, abstrak, interaktif, dan **zero glow**.
 
-- Dari gambar 2: urutan dan susunan section.
-- Dari gambar 1: kanvas terang yang lapang, huruf raksasa abu-abu, satu objek bundar sebagai fokus, label vertikal di tepi, satu warna aksen.
-- Asumsi: RIzdatha adalah studio data dan teknologi kreatif. Ganti bagian KONTEKS bila bidangnya lain.
+- **Karakter visual**: kanvas lapang adaptif tema (**Limestone** terang & **Obsidian** gelap), garis kontur topografis prosedural (2D Canvas), monolith geometris **"D"**, label vertikal tepi layar, dan satu warna aksen per tema tanpa efek *glow* atau *shadow*.
+- **Konteks**: **Kedai Rizdatha** — tempat makan pinggir jalan yang menyajikan sarapan rumahan, bumbu ulek segar, dan kopi tubruk hangat. Bahasa konten: Indonesia (dengan dukungan multi-bahasa `ID / EN / ZH / JA / DE`).
 
-| Section (gambar 2) | Versi RIzdatha | Visual unik |
-|---|---|---|
-| Navbar + Hero | 00 / ORIGIN | Orb kontur menggantikan huruf D |
-| Strip 4 fitur | 01 / CAPABILITIES | 4 instrumen mini |
-| Popular Dishes | 02 / SELECTED SYSTEMS | 3 kartu artefak generatif |
-| About + statistik | 03 / FIELD NOTES | Irisan topografi berlapis |
-| Banner promo | 04 / OPEN CHANNEL | Blok gelap dengan gelombang sinyal |
-| Testimoni | 05 / TRANSMISSIONS | Osiloskop dan kutipan besar |
-| Footer + subscribe | 06 / END OF SIGNAL | Wordmark raksasa terpotong |
+| Bagian / Komponen | Identitas di Kedai Rizdatha | Visual & Interaksi Utama |
+| :--- | :--- | :--- |
+| Loadscreen | **WAVE MONOLITH** | Siluet `"D"` dengan strata gelombang cair SVG + cincin progres + *Liquid SVG Wave Curtain* keluar |
+| Navbar + Control Center | **KEDAI OS // SETELAN** | Navbar adaptif + Panel *Control Center* 4-kolom (*soft squircle*, slider Pixel, media audio Web Audio) |
+| Dynamic Island | **PULAU STATUS** | Status buka/tutup otomatis `05:20–09:00 WIB` + jam WIB + laci aksi cepat |
+| `00` Hero | **ORIGIN** | Wordmark latar `"Kedai / Rizdatha"`, monolith `"D"` interaktif, CTA `Lihat Menu` |
+| `01` Filosofi Pagi | **CAPABILITIES** | 4 pilar terbuka tanpa container (*Empat Pilar Rasa*) dengan ikon SVG animasi garis |
+| `01B` Menu Hari Ini | **TODAY MENU** | Marquee kartu foto menu harian dengan skala fokus dinamis |
+| `02` Menu Pilihan | **SELECTED SYSTEMS** | Kartu menu unggulan interaktif + modal detail komposisi |
+| `03` Catatan Dapur | **FIELD NOTES** | Dek kartu kenangan (*Memories Deck*) + statistik kedai |
+| `04` Kanal Terbuka | **OPEN CHANNEL** | Banner ajakan pesan/bungkus WhatsApp + kanvas gelombang konsentris |
+| `05` Dapur Pagi | **KITCHEN & ORDER** | Pemantau stok live + peracik pesanan & struk salin cepat |
+| `06` Kilas Dapur | **SIGNAL STORIES** | Strip *stories* dengan status `BARU` / `DIBACA` tersimpan di `localStorage` |
+| `07` Jadwal Kedai | **SCHEDULE MATRIX** | Kalender bulanan status buka/tutup & agenda kedai |
+| `08` Kata Mereka | **TRANSMISSIONS** | Slider testimoni pelanggan dengan avatar generatif |
+| `09–10` Lokasi & IG | **MAP & INSTAGRAM** | Peta interaktif Tambakaji (mode standar/arsitektural) & galeri dengan tombol suka |
+| `11` Footer | **END OF SIGNAL** | Form email validasi bergaya pill, tautan sosial, dan wordmark raksasa |
 
-## B. Prompt utama (salin semua isi blok di bawah)
+---
+
+## B. Prompt Utama (Referensi Arsitektur Aktual)
 
 ```text
 PERAN
 Kamu adalah creative developer senior dan art director. Bangun landing page satu halaman
-bernama "RIzdatha" sebagai project lengkap yang bisa langsung dijalankan.
+bernama "Kedai Rizdatha" sebagai project lengkap berbasis HTML5, CSS3, dan Vanilla JavaScript
+yang bisa langsung dijalankan baik lewat server lokal maupun dibuka langsung via file://.
 
 KONTEKS
-RIzdatha adalah studio data dan teknologi kreatif. Bahasa konten: Indonesia, dengan label
-teknis pendek berbahasa Inggris. Tulis nama persis "RIzdatha"; wordmark display boleh
-huruf kapital semua.
+Kedai Rizdatha adalah tempat makan pinggir jalan (buka 05:20–09:00 WIB di Tambakaji, Semarang)
+yang menyajikan sarapan rumahan, racikan bumbu segar, dan kopi tubruk hangat.
+Bahasa utama: Indonesia, dilengkapi i18n (ID, EN, ZH, JA, DE).
 
-STACK
-- Vite + TypeScript, HTML semantik, CSS biasa dengan custom properties. Tanpa framework UI.
-- GSAP + ScrollTrigger untuk animasi, Lenis untuk smooth scroll.
-- Canvas 2D dan SVG untuk semua visual. Kontur dibuat prosedural (simplex noise +
-  marching squares). Tanpa foto stok dan tanpa aset berhak cipta.
+STACK & ARSITEKTUR
+- Tanpa bundler & tanpa framework UI. Gunakan <link rel="stylesheet"> dan <script defer> berurutan
+  (hindari <script type="module"> agar tetap kompatibel penuh dengan protokol file://).
+- HTML semantik (index.html), CSS custom properties (css/style.css), dan JS modular (js/):
+  - js/data.js     : data menu, stok, testimoni, cerita, i18n, & RIZDATHA_STORE (localStorage).
+  - js/core.js     : helper bersama (showToast, reducedMotion) & Event Bus terpusat rAF-throttled.
+  - js/loader.js   : loadscreen Wave Monolith + Liquid SVG Wave Curtain keluar.
+  - js/visuals.js  : mesin Canvas 2D topografi (smooth noise + marching squares) + partikel.
+  - js/parallax.js : engine parallax 2D ringan berbasis Idle-Sleep rAF.
+  - js/main.js     : orkestrator UI, Control Center, Dynamic Island, Dapur, Kalender, Peta, & HUD.
 
-DESIGN SYSTEM
-- Warna: paper #F4F4F1, surface #FFFFFF, ink #111315, grey #A9AEB8, line #DADBD6,
-  signal #FF5A1F (aksen dekoratif dan teks besar), signal-deep #B93A0B (teks kecil
-  dan tombol berteks putih).
-- Font (Google Fonts): Space Grotesk untuk display, Inter untuk body,
-  JetBrains Mono untuk data dan label.
-- Skala: display clamp(4rem, 17vw, 17rem); H2 clamp(2.25rem, 5vw, 4.5rem);
-  body 1rem; label 0.75rem uppercase, letter-spacing 0.14em.
-- Grid 12 kolom, max-width 1440px, ruang kosong luas, garis 1px, radius 2px atau penuh.
-- Gaya: minimalis, abstrak, editorial-teknis. Aksen signal maksimal sekitar 10% bidang.
-- Elemen berulang: garis kontur, crosshair, koordinat, tick ruler, nomor section,
-  label vertikal di tepi layar.
+DESIGN SYSTEM (ZERO GLOW)
+- Prinsip utama: ZERO GLOW (tanpa box-shadow, tanpa text-shadow, tanpa radial glow).
+  Pemisahan bidang mengandalkan kontras warna dan garis border 1px.
+- Tema Limestone (Default):
+  paper #F7F3EC, surface #FFFFFF, ink #171412, grey #D5CDC0, line #E2DBD0,
+  signal #E63900, signal-deep #B82900.
+- Tema Obsidian (Gelap):
+  paper #0E1310, surface #161D19, ink #F2F3EE, grey #7C857E, line #263029,
+  signal #84A98C, signal-deep #52796F.
+- Transisi tema memakai View Transitions API (radial clip-path wave dari tombol pemicu,
+  dengan kelas html.theme-switching untuk mencegah flicker warna).
+- Font (Google Fonts): Playfair Display (display), Inter (body), JetBrains Mono (data/label).
 
-STRUKTUR DAN ANIMASI
-Navbar: logo, menu (Beranda, Sistem, Tentang, Transmisi, Kontak), tombol "Mulai Proyek".
-Transparan di atas, menjadi solid saat scroll. Menu hamburger di mobile.
+KOMPONEN INTERAKTIF UTAMA
+1. Loadscreen Wave Monolith:
+   - Pre-script di <head> membaca localStorage ('rizdatha_theme') agar bebas flash warna.
+   - Monolith "D" dengan strata gelombang cair + cincin progres + klik untuk ripple/percepat.
+   - Keluar lewat tirai gelombang SVG (Liquid Wave Curtain) ke atas, dapat diputar ulang lewat Ctrl+K.
+2. Navbar & Control Center (4-Kolom):
+   - Tombol roda gigi membuka panel Control Center (soft squircle, standby terbuka saat diubah).
+   - Berisi: 2x2 toggle cepat (Tema, Parallax 2D, HUD, Pulau Status), widget 2x2 Pola Kontur (01–04),
+     stepper Skala Teks (A- / A / A+), tombol Reset & Command Palette (Ctrl+K), Bahasa, Pulsa Kontur,
+     Lompat Pesan Pagi, slider Aliran Visual bergaya Pixel, serta kartu Web Audio ambien 3 profil.
+3. Instrumen Global:
+   - Dynamic Island (status buka/tutup real-time + laci menu cepat, hidden saat ditutup).
+   - Floating Review Widget (tersembunyi penuh dengan [hidden] saat ditutup).
+   - HUD Telemetri sudut (IntersectionObserver section aktif, koordinat pointer, jam lokal).
+   - Command Palette (Ctrl+K), Smart Signal Scrollbar, dan Custom Context Menu (klik kanan).
 
-00 ORIGIN (hero, 100svh)
-- Kata raksasa "RIZDATHA" abu-abu. Huruf D diganti orb kontur berbentuk D warna signal.
-- Headline kecil "Membaca pola, membentuk arah." dan CTA "Jelajahi Sistem".
-- Label vertikal di kiri, 4 titik selector bundar yang mengganti pola kontur.
-- Parallax: 4 lapisan (kontur latar 0.2x, wordmark 0.5x, orb 0.8x, partikel 1.2x).
-  Orb dan kontur mengikuti pointer secara halus.
-
-01 CAPABILITIES (strip 4 kolom yang menimpa batas bawah hero)
-- Data, Interface, Automation, Visual. Masing-masing punya instrumen SVG mini:
-  radar, bar meter, node graph, waveform.
-- Parallax: tiap kolom naik dengan kecepatan berbeda; garis instrumen tergambar saat masuk.
-
-02 SELECTED SYSTEMS (intro di kiri, 3 kartu di kanan)
-- Kartu: "Atlas", "Pulse", "Lattice". Visual: medan topografi, cincin orbit, kisi isometrik.
-- Tiap kartu punya kode, status, tombol "+" yang membuka detail.
-- Parallax: kartu bergerak pada kedalaman berbeda, tilt 3D mengikuti pointer.
-
-03 FIELD NOTES (visual kiri, teks tengah, 3 statistik kanan)
-- Visual: 6 lapisan irisan kontur yang merenggang saat scroll (exploded view).
-- Statistik count-up, diberi label "contoh data": 24 proyek, 12 sistem aktif, 4 disiplin.
-- Parallax: section di-pin singkat di desktop.
-
-04 OPEN CHANNEL (banner lebar, latar ink)
-- Teks besar "KANAL TERBUKA", subteks "Konsultasi awal untuk proyek baru", tombol CTA.
-- Visual: gelombang sinyal dan lingkaran konsentris.
-- Parallax: teks outline bergeser horizontal berlawanan arah dengan scroll.
-
-05 TRANSMISSIONS (judul kiri, kutipan tengah, tombol panah kanan)
-- Slider 3 testimoni, semuanya ditandai jelas sebagai "Contoh testimoni" dengan nama
-  placeholder. Avatar berupa pola generatif.
-- Visual: garis osiloskop berubah bentuk setiap ganti slide.
-- Parallax: tanda kutip raksasa bergerak lambat.
-
-06 END OF SIGNAL (footer, latar ink)
-- Logo, form email dengan validasi (tanpa backend, beri komentar tempat integrasinya),
-  tautan sosial placeholder, legal.
-- Parallax: wordmark raksasa naik terungkap dari bawah.
-
-HUD TELEMETRY GLOBAL
-Panel kecil tetap di sudut: persen scroll, nama section aktif, koordinat pointer,
-jam lokal. Semua nilai harus nyata dari browser, bukan angka acak. Sembunyikan di mobile.
-
-ATURAN TEKNIS
-- Responsif untuk 360, 768, 1024, 1440px. Tanpa scroll horizontal.
-- Mobile: kurangi lapisan parallax, matikan pinning, tilt, dan efek pointer.
-- prefers-reduced-motion: matikan parallax dan smooth scroll, tampilkan keadaan akhir.
-- Target 60fps: animasikan hanya transform dan opacity, batasi devicePixelRatio ke 2,
-  hentikan canvas yang di luar viewport (IntersectionObserver).
-- Sinkronkan Lenis dengan ticker GSAP dan ScrollTrigger.
-- Aksesibilitas: kontras WCAG AA, navigasi keyboard, fokus terlihat, aria-label,
-  canvas dekoratif aria-hidden, konten tetap terbaca bila animasi gagal.
-
-STRUKTUR FILE
-rizdatha/
-  index.html
-  package.json
-  tsconfig.json
-  README.md
-  src/main.ts
-  src/styles/{tokens,base,layout,sections}.css
-  src/core/{scroll,pointer,reducedMotion,canvas}.ts
-  src/visuals/{contour,instruments,artifacts,strata,signal,scope}.ts
-  src/sections/{nav,hero,capabilities,systems,notes,channel,transmissions,footer,hud}.ts
-  src/data/content.ts
-
-CARA KERJA
-Kerjakan bertahap dan berhenti setelah tiap tahap untuk menunggu konfirmasi:
-1. Setup project, token desain, kerangka HTML semua section.
-2. Engine scroll, kontur, hero, dan HUD.
-3. Section 01 sampai 03.
-4. Section 04 sampai footer.
-5. Responsif, aksesibilitas, performa, README.
-Selalu tulis isi file secara utuh dengan path-nya. Tanpa "..." atau TODO kosong.
-Pastikan "npm run build" berhasil di akhir tiap tahap.
-
-KRITERIA SELESAI
-- Semua section ada, masing-masing punya visual dan parallax yang berbeda.
-- Tidak ada error di console maupun saat build.
-- Tampilan terasa lapang dan minimalis, bukan penuh dekorasi.
+ATURAN PERFORMA & AKSESIBILITAS
+- Hentikan rAF kanvas saat tab tersembunyi atau aliran visual dijeda (flowSpeed = 0).
+- Gunakan IntersectionObserver untuk deteksi section & animasi masuk; hindari layout thrashing.
+- Dukung penuh prefers-reduced-motion, navigasi keyboard, aria-expanded/aria-pressed,
+  serta penguncian drag/seleksi gambar global.
 ```
-
-## C. Prompt lanjutan (dipakai bila perlu)
-
-**Visual terlalu ramai**
-> Kurangi dekorasi 40%. Perbesar ruang kosong, turunkan opacity kontur latar, sisakan satu titik fokus per section.
-
-**Parallax kurang terasa**
-> Perbesar selisih kecepatan antar lapisan di hero, systems, dan notes. Gunakan scrub yang halus. Jangan ubah layout.
-
-**Scroll patah-patah**
-> Audit performa. Cari animasi yang memicu layout, loop canvas yang tetap jalan di luar layar, dan ScrollTrigger ganda. Perbaiki dan jelaskan perubahannya.
-
-**Cek mobile**
-> Periksa lebar 360px. Perbaiki teks terpotong, overflow horizontal, dan area sentuh di bawah 44px.
-
-## D. Cara pakai
-1. Tempel prompt B ke AI coding pilihan Anda.
-2. Lampirkan kedua gambar referensi, lalu tulis: "Gambar 1 untuk gaya, gambar 2 untuk susunan layout."
-3. Setelah tiap tahap, jalankan `npm install` (sekali) dan `npm run dev`, cek hasilnya, baru lanjut.
