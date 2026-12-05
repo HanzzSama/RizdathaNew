@@ -13,6 +13,16 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('rizdatha_theme') === 'obsidian') {
+          document.documentElement.setAttribute('data-theme', 'obsidian');
+        }
+        document.documentElement.classList.add('is-loading');
+      } catch (e) { }
+    })();
+  </script>
   <script src="js/data.js" defer></script>
   <script src="js/visuals.js" defer></script>
   <script src="js/parallax.js" defer></script>
@@ -20,6 +30,88 @@
 </head>
 
 <body>
+  <!-- LOADSCREEN WAVE MONOLITH -->
+  <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Memuat Kedai Rizdatha">
+    <canvas class="loader-wave-canvas" id="loader-wave-canvas" aria-hidden="true"></canvas>
+
+    <div class="loader-edge-bar loader-edge-top">
+      <span class="loader-kicker-row">
+        <span class="loader-dot" aria-hidden="true"></span>
+        <span class="mono-label">00 // KEDAI RIZDATHA</span>
+      </span>
+      <span class="mono-label loader-edge-muted">FAJAR · 05:20 WIB</span>
+    </div>
+
+    <div class="loader-stage">
+      <div class="loader-monolith-wrap" id="loader-monolith-wrap"
+        title="Gerakkan kursor atau ketuk untuk memberi gelombang">
+        <svg class="loader-monolith-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="loader-d-clip">
+              <path d="M52 34 H102 A66 66 0 0 1 102 166 H52 Z" />
+            </clipPath>
+          </defs>
+          <!-- Tilted Architectural Axis -->
+          <line x1="22" y1="168" x2="178" y2="32" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" />
+          <!-- Calibration Crosshairs -->
+          <path d="M24 34 H32 M28 30 V38 M168 166 H176 M172 162 V170" stroke="var(--signal)" stroke-opacity="0.55"
+            stroke-width="1.1" stroke-linecap="round" />
+          <!-- Orbital Dashed Ring -->
+          <circle class="loader-orbit-ring" cx="100" cy="100" r="84" stroke="currentColor" stroke-opacity="0.15"
+            stroke-width="1" stroke-dasharray="3 6" />
+          <!-- Radial Progress Arc -->
+          <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-opacity="0.08" stroke-width="1.2" />
+          <circle class="loader-arc-progress" id="loader-arc-progress" cx="100" cy="100" r="92" stroke="var(--signal)"
+            stroke-width="1.8" stroke-linecap="round" stroke-dasharray="578.05" stroke-dashoffset="578.05"
+            transform="rotate(-90 100 100)" />
+
+          <!-- Sculptural Abstract "D" Aperture -->
+          <g clip-path="url(#loader-d-clip)">
+            <path id="loader-liquid-back" fill="var(--signal)" fill-opacity="0.12" d="M40 180 L180 180 Z" />
+            <path id="loader-liquid-front" fill="var(--signal)" fill-opacity="0.22" d="M40 180 L180 180 Z" />
+            <path id="loader-strata-1" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.05" fill="none"
+              d="M40 180" />
+            <path id="loader-strata-2" stroke="var(--signal)" stroke-opacity="0.55" stroke-width="1.15" fill="none"
+              d="M40 180" />
+            <path id="loader-strata-3" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.1" fill="none"
+              d="M40 180" />
+            <path id="loader-liquid-line" stroke="var(--signal)" stroke-width="2" stroke-linecap="round" fill="none"
+              d="M40 180" />
+          </g>
+          <!-- Crisp "D" Frame Outline -->
+          <path d="M52 34 H102 A66 66 0 0 1 102 166 H52 Z" stroke="currentColor" stroke-opacity="0.55"
+            stroke-width="1.35" />
+        </svg>
+      </div>
+
+      <div class="loader-telemetry">
+        <div class="loader-bar-track" aria-hidden="true">
+          <div class="loader-bar-fill" id="loader-bar-fill"></div>
+        </div>
+        <div class="loader-readout-row">
+          <span class="mono-label loader-phase" id="loader-phase">MENYALAKAN TUNGKU</span>
+          <span class="loader-pct" id="loader-pct">000%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="loader-edge-bar loader-edge-bottom">
+      <span class="mono-label loader-edge-muted">LAT -6.9930 / LON 110.3263</span>
+      <div class="loader-bottom-actions">
+        <span class="mono-label loader-hint-text">KETUK LAYAR UNTUK GELOMBANG</span>
+        <button type="button" class="loader-skip" id="loader-skip" hidden>
+          <span>LEWATI</span>
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+
+    <svg class="loader-curtain-svg" id="loader-curtain-svg" viewBox="0 0 1440 160" preserveAspectRatio="none"
+      aria-hidden="true">
+      <path id="loader-curtain-path" d="M0 0 L1440 0 L1440 40 Q1080 120 720 40 T0 40 Z" />
+    </svg>
+  </div>
+
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
   <!-- NAVBAR -->
