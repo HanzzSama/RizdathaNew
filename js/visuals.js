@@ -50,7 +50,7 @@
     var val = 0;
     if (pattern === 0) {
       val = smoothNoise(nx * 3.2 + t * 0.14, ny * 3.2 - t * 0.09) * 0.7 +
-            smoothNoise(nx * 6.5 - t * 0.11, ny * 6.5) * 0.3;
+        smoothNoise(nx * 6.5 - t * 0.11, ny * 6.5) * 0.3;
     } else if (pattern === 1) {
       var dx = nx - 0.5;
       var dy = ny - 0.5;
@@ -58,7 +58,7 @@
       val = 0.5 + 0.5 * Math.sin(dist * 14 - t * 0.65) * 0.4 + smoothNoise(nx * 4, ny * 4) * 0.4;
     } else if (pattern === 2) {
       val = 0.5 + 0.25 * Math.sin(nx * 10 + t * 0.45) * Math.cos(ny * 10 - t * 0.35) +
-            smoothNoise(nx * 5, ny * 5) * 0.35;
+        smoothNoise(nx * 5, ny * 5) * 0.35;
     } else {
       var terrace = smoothNoise(nx * 2.6 + t * 0.1, ny * 2.6);
       val = Math.floor(terrace * 8) / 8 + smoothNoise(nx * 8, ny * 8) * 0.12;
