@@ -20,26 +20,35 @@
 
     var parallaxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
     parallaxElsRef = parallaxEls;
-    var fieldNotesEl = document.getElementById('field-notes');
     var outlineMarquee = document.getElementById('outline-marquee');
     outlineRef = outlineMarquee;
     var giantQuote = document.getElementById('giant-quote-mark');
     giantQuoteRef = giantQuote;
+    var rafId = 0;
+
+    function scheduleTick() {
+      if (!rafId && !reducedMotion) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
 
     window.addEventListener('scroll', function () {
       targetScroll = window.scrollY || 0;
+      scheduleTick();
     }, { passive: true });
 
     window.addEventListener('pointermove', function (e) {
       if (!isDesktop() || reducedMotion) return;
       targetPtrX = e.clientX / Math.max(1, window.innerWidth);
       targetPtrY = e.clientY / Math.max(1, window.innerHeight);
+      scheduleTick();
     }, { passive: true });
 
     function tick() {
-      currentScroll = lerp(currentScroll, targetScroll, 0.1);
-      currentPtrX = lerp(currentPtrX, targetPtrX, 0.1);
-      currentPtrY = lerp(currentPtrY, targetPtrY, 0.1);
+      rafId = 0;
+      currentScroll = lerp(currentScroll, targetScroll, 0.12);
+      currentPtrX = lerp(currentPtrX, targetPtrX, 0.12);
+      currentPtrY = lerp(currentPtrY, targetPtrY, 0.12);
 
       if (window.RIZDATHA_VISUALS) {
         window.RIZDATHA_VISUALS.setPointer(currentPtrX, currentPtrY);
@@ -55,12 +64,6 @@
           el.style.transform = 'translate3d(0, ' + y.toFixed(2) + 'px, 0)';
         }
 
-        if (fieldNotesEl && window.RIZDATHA_VISUALS) {
-          var rect = fieldNotesEl.getBoundingClientRect();
-          var progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
-          window.RIZDATHA_VISUALS.setSliceSpread(progress);
-        }
-
         if (outlineMarquee) {
           var shift = -(currentScroll * 0.15) % 400;
           outlineMarquee.style.transform = 'translate3d(' + shift.toFixed(1) + 'px, -50%, 0)';
@@ -72,12 +75,15 @@
         }
       }
 
-      requestAnimationFrame(tick);
+      var moving = Math.abs(targetScroll - currentScroll) > 0.05 ||
+        Math.abs(targetPtrX - currentPtrX) > 0.001 ||
+        Math.abs(targetPtrY - currentPtrY) > 0.001;
+      if (moving) {
+        scheduleTick();
+      }
     }
 
-    if (!reducedMotion) {
-      requestAnimationFrame(tick);
-    }
+    scheduleTick();
   }
 
   window.RIZDATHA_PARALLAX = {

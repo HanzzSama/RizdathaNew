@@ -11,10 +11,18 @@
     visibleMap: new WeakMap()
   };
 
-  function getSignalColor() {
-    if (!window.getComputedStyle) return '#E63900';
+  var cachedSignal = '#E63900';
+  var cachedIsDark = false;
+  var wakeRender = null;
+
+  function refreshThemeCache() {
+    cachedIsDark = document.documentElement.getAttribute('data-theme') === 'obsidian';
+    if (!window.getComputedStyle) {
+      cachedSignal = cachedIsDark ? '#84A98C' : '#E63900';
+      return;
+    }
     var val = window.getComputedStyle(document.documentElement).getPropertyValue('--signal').trim();
-    return val || '#E63900';
+    cachedSignal = val || (cachedIsDark ? '#84A98C' : '#E63900');
   }
 
   function hash2(ix, iy) {
@@ -193,16 +201,47 @@
 
     state.startTime = performance.now();
     var lastFrame = state.startTime;
+    var rafId = 0;
+
+    refreshThemeCache();
+    if (window.RIZDATHA_STORE && window.RIZDATHA_STORE.on) {
+      window.RIZDATHA_STORE.on('theme', function () {
+        refreshThemeCache();
+        if (wakeRender) wakeRender();
+      });
+    }
+
+    function scheduleFrame() {
+      if (!rafId && !reducedMotion && !document.hidden) {
+        rafId = requestAnimationFrame(render);
+      }
+    }
+
+    wakeRender = function () {
+      lastFrame = performance.now();
+      scheduleFrame();
+    };
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) {
+        lastFrame = performance.now();
+        scheduleFrame();
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    });
 
     function render(now) {
+      rafId = 0;
       if (!document.hidden) {
         var dt = Math.min(0.05, Math.max(0, (now - lastFrame) * 0.001));
         lastFrame = now;
         if (!reducedMotion) state.phase += dt * state.flowSpeed;
         var t = reducedMotion ? 0 : state.phase;
         var mobile = window.innerWidth < 768;
-        var signalColor = getSignalColor();
-        var isDark = document.documentElement.getAttribute('data-theme') === 'obsidian';
+        var signalColor = cachedSignal;
+        var isDark = cachedIsDark;
 
         for (var r = state.ripples.length - 1; r >= 0; r--) {
           if (t - state.ripples[r].start > 1.55) {
@@ -312,19 +351,22 @@
         }
       }
 
-      if (!reducedMotion) {
-        requestAnimationFrame(render);
+      if (!reducedMotion && !document.hidden && (state.flowSpeed > 0 || state.ripples.length > 0)) {
+        scheduleFrame();
       }
     }
 
-    requestAnimationFrame(render);
+    scheduleFrame();
   }
 
   window.RIZDATHA_VISUALS = {
     init: initVisuals,
-    setPattern: function (idx) { state.pattern = idx; },
-    setPointer: function (nx, ny) { state.pointerX = nx; state.pointerY = ny; },
-    setFlowSpeed: function (mult) { state.flowSpeed = Math.max(0, Math.min(2, Number(mult) || 0)); },
+    setPattern: function (idx) { state.pattern = idx; if (wakeRender) wakeRender(); },
+    setPointer: function (nx, ny) { state.pointerX = nx; state.pointerY = ny; if (wakeRender) wakeRender(); },
+    setFlowSpeed: function (mult) {
+      state.flowSpeed = Math.max(0, Math.min(2, Number(mult) || 0));
+      if (state.flowSpeed > 0 && wakeRender) wakeRender();
+    },
     setStoryVisual: function (v) { state.storyVisual = v; },
     triggerPulse: function (nx, ny) {
       if (reducedMotion) return;
@@ -333,6 +375,7 @@
         y: typeof ny === 'number' ? ny : 0.45,
         start: state.phase
       });
+      if (wakeRender) wakeRender();
     }
   };
 })();

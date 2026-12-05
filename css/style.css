@@ -649,14 +649,6 @@ button {
   transform: scale(0.95);
 }
 
-.hero-pattern-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  width: 100%;
-  padding: 0.25rem;
-}
-
 .pattern-panel-head {
   display: flex;
   justify-content: space-between;
@@ -685,16 +677,6 @@ button {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
-}
-
-.pattern-btn.is-active::before {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1px dashed var(--signal);
-  animation: orbit-spin 12s linear infinite;
-  pointer-events: none;
 }
 
 @keyframes orbit-spin {
@@ -3797,14 +3779,6 @@ html.theme-switching *::after {
 }
 
 /* EXPRESSIVE BUTTON HOVER SYSTEM (Zero Glow) */
-.btn,
-.slot-btn,
-.diag-opt-btn {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
 .arrow-btn,
 .system-plus-btn,
 .pattern-btn {
@@ -4274,6 +4248,10 @@ html.theme-switching *::after {
   transform: translateY(0) scale(1);
 }
 
+.island-drawer[hidden] {
+  display: none !important;
+}
+
 .island-drawer-head {
   display: flex;
   justify-content: space-between;
@@ -4555,6 +4533,10 @@ html.theme-switching *::after {
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0) scale(1);
+}
+
+.review-popup[hidden] {
+  display: none !important;
 }
 
 [data-theme="obsidian"] .review-popup {

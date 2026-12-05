@@ -1,16 +1,9 @@
 (function () {
   var DATA = window.RIZDATHA_DATA;
   var STORE = window.RIZDATHA_STORE;
-  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function showToast(msg) {
-    var toast = document.getElementById('toast-banner');
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.hidden = false;
-    clearTimeout(toast._t);
-    toast._t = setTimeout(function () { toast.hidden = true; }, 2400);
-  }
+  var CORE = window.RIZDATHA_CORE || {};
+  var reducedMotion = !!CORE.reducedMotion;
+  var showToast = CORE.showToast || function () {};
 
   function buildCapabilitySvg(type) {
     if (type === 'mortar') {
@@ -311,7 +304,7 @@
             '<div><span class="cart-row-name">' + item.name + '</span>' +
             '<span class="cart-row-price">' + formatRp(sub) + ' (' + q + ' ' + item.unit + ')</span></div>' +
             '<div class="cart-qty-ctrl">' +
-            '<button type="button" class="cart-qty-btn" data-cart-dec="' + id + '" aria-label="Kurangi ' + item.name + '">−</button>' +
+            '<button type="button" class="cart-qty-btn" data-cart-dec="' + id + '" aria-label="Kurangi ' + item.name + '">âˆ’</button>' +
             '<span class="mono-label mono-label-light">' + q + '</span>' +
             '<button type="button" class="cart-qty-btn" data-cart-inc="' + id + '" aria-label="Tambah ' + item.name + '">+</button>' +
             '</div>' +
@@ -319,7 +312,7 @@
         }).join('');
       }
 
-      if (metaEl) metaEl.textContent = totalItems + ' UNIT • ESTIMASI ±' + (totalMins + 2) + ' MENIT • ' + mode.toUpperCase();
+      if (metaEl) metaEl.textContent = totalItems + ' UNIT â€¢ ESTIMASI Â±' + (totalMins + 2) + ' MENIT â€¢ ' + mode.toUpperCase();
       if (totalEl) totalEl.textContent = formatRp(totalRp);
       if (bookBtn) bookBtn.disabled = false;
     }
@@ -337,7 +330,7 @@
         return '<div class="stock-item' + (inCart > 0 ? ' is-selected' : '') + '">' +
           '<div class="stock-item-row">' +
           '<div><span class="stock-item-name">' + m.name + '</span>' +
-          '<span class="stock-item-meta">' + m.priceLabel + ' / ' + m.unit + ' • ' + m.tag + '</span></div>' +
+          '<span class="stock-item-meta">' + m.priceLabel + ' / ' + m.unit + ' â€¢ ' + m.tag + '</span></div>' +
           '<div class="stock-item-right">' +
           '<span class="stock-pill' + cls + '">' + label + '</span>' +
           '<button type="button" class="stock-add-btn" data-add-id="' + m.id + '" aria-label="Tambah ' + m.name + '"' + (avail <= inCart ? ' disabled' : '') + '>+</button>' +
@@ -358,7 +351,7 @@
       if (ticketCodeEl) ticketCodeEl.textContent = bookings[0].code;
       bookingListEl.innerHTML = bookings.map(function (bk, i) {
         return '<div class="booking-chip">' +
-          '<span>' + bk.code + ' • ' + bk.summary + ' (' + formatRp(bk.total) + ')</span>' +
+          '<span>' + bk.code + ' â€¢ ' + bk.summary + ' (' + formatRp(bk.total) + ')</span>' +
           '<button type="button" class="booking-cancel-btn" data-cancel-idx="' + i + '">Batal</button>' +
           '</div>';
       }).join('');
@@ -488,7 +481,7 @@
         renderStock();
         renderCart();
         renderBookings();
-        showToast('BOOKING ' + bk.code + ' DIBATALKAN • STOK DIKEMBALIKAN.');
+        showToast('BOOKING ' + bk.code + ' DIBATALKAN â€¢ STOK DIKEMBALIKAN.');
       });
     }
 
@@ -497,7 +490,7 @@
         var keys = Object.keys(cart).filter(function (id) { return cart[id] > 0; });
         if (!keys.length && bookings.length) {
           var latest = bookings[0];
-          var txt = latest.code + ' • Kedai Rizdatha: ' + latest.summary + ' (' + latest.mode + ') — Total ' + formatRp(latest.total);
+          var txt = latest.code + ' â€¢ Kedai Rizdatha: ' + latest.summary + ' (' + latest.mode + ') â€” Total ' + formatRp(latest.total);
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { showToast('STRUK DISALIN KE CLIPBOARD'); });
           return;
         }
@@ -507,7 +500,7 @@
           total += item.price * cart[id];
           return cart[id] + 'x ' + item.name;
         });
-        var slipText = 'Kedai Rizdatha: ' + parts.join(', ') + ' (' + mode + ') — Total ' + formatRp(total);
+        var slipText = 'Kedai Rizdatha: ' + parts.join(', ') + ' (' + mode + ') â€” Total ' + formatRp(total);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(slipText).then(function () { showToast('STRUK DISALIN KE CLIPBOARD'); });
         } else {
@@ -538,7 +531,7 @@
     function renderSlide() {
       var item = DATA.transmissions[idx];
       card.innerHTML = '<div class="testimonial-copy">' +
-        '<blockquote class="testimonial-quote">“' + item.quote + '”</blockquote>' +
+        '<blockquote class="testimonial-quote">â€œ' + item.quote + 'â€</blockquote>' +
         '<div class="testimonial-author">' +
         buildAvatarSvg(item.seed) +
         '<div>' +
@@ -623,9 +616,9 @@
     }
 
     function formatStatusPill(stInfo) {
-      if (stInfo.allSeen) return '✓ DIBACA';
+      if (stInfo.allSeen) return 'âœ“ DIBACA';
       if (stInfo.partial) return stInfo.seenCount + '/' + stInfo.total + ' DIBACA';
-      return '<span class="story-status-dot" aria-hidden="true"></span>BARU · 0' + stInfo.total;
+      return '<span class="story-status-dot" aria-hidden="true"></span>BARU Â· 0' + stInfo.total;
     }
 
     strip.innerHTML = DATA.stories.map(function (st, idx) {
@@ -633,7 +626,7 @@
       var statusCls = info.allSeen ? ' is-seen' : (info.partial ? ' is-partial' : '');
       return '<button type="button" class="story-tile' + statusCls + '" data-story-idx="' + idx + '" role="listitem" aria-label="Buka story ' + st.title + (info.allSeen ? ' (Sudah dibaca)' : '') + '">' +
         '<span class="story-tile-top">' +
-        '<span class="story-ring"><span class="story-core">' + st.label.slice(0, 2) + '</span><span class="story-check" aria-hidden="true">✓</span></span>' +
+        '<span class="story-ring"><span class="story-core">' + st.label.slice(0, 2) + '</span><span class="story-check" aria-hidden="true">âœ“</span></span>' +
         '<span class="mono-label story-status-pill' + statusCls + '">' + formatStatusPill(info) + '</span>' +
         '</span>' +
         '<span class="story-tile-pattern" aria-hidden="true"></span>' +
@@ -818,24 +811,24 @@
 
         if (isClosed) {
           statusBadge.classList.add('is-closed');
-          statusBadge.textContent = 'TUTUP • LIBUR OPERASIONAL';
+          statusBadge.textContent = 'TUTUP â€¢ LIBUR OPERASIONAL';
         } else if (isTodaySelected) {
           if (minsNow < 5 * 60 + 20) {
             statusBadge.classList.add('is-closed');
-            statusBadge.textContent = 'BELUM DIBUKA • BUKA 05.20 WIB';
+            statusBadge.textContent = 'BELUM DIBUKA â€¢ BUKA 05.20 WIB';
           } else if (minsNow < 9 * 60) {
             statusBadge.classList.remove('is-closed');
-            statusBadge.textContent = 'SEDANG BUKA • 05.20–09.00 WIB';
+            statusBadge.textContent = 'SEDANG BUKA â€¢ 05.20â€“09.00 WIB';
           } else {
             statusBadge.classList.add('is-closed');
-            statusBadge.textContent = 'SUDAH TUTUP • BUKA BESOK 05.20';
+            statusBadge.textContent = 'SUDAH TUTUP â€¢ BUKA BESOK 05.20';
           }
         } else if (selTime < todayMidnight) {
           statusBadge.classList.add('is-closed');
-          statusBadge.textContent = 'SUDAH LEWAT • 05.20–09.00 WIB';
+          statusBadge.textContent = 'SUDAH LEWAT â€¢ 05.20â€“09.00 WIB';
         } else {
           statusBadge.classList.remove('is-closed');
-          statusBadge.textContent = 'JADWAL BUKA • 05.20–09.00 WIB';
+          statusBadge.textContent = 'JADWAL BUKA â€¢ 05.20â€“09.00 WIB';
         }
       }
 
@@ -955,9 +948,9 @@
     var src = null;
     var playing = false;
     var presets = [
-      { id: 'warm', name: 'Api & Wajan', sub: 'Hangat · 240Hz', freq: 240, pct: 33 },
-      { id: 'morning', name: 'Suara Pagi Kedai', sub: 'Ambien Pagi · 380Hz', freq: 380, pct: 66 },
-      { id: 'crisp', name: 'Angin Tambakaji', sub: 'Jernih · 760Hz', freq: 760, pct: 100 }
+      { id: 'warm', name: 'Api & Wajan', sub: 'Hangat Â· 240Hz', freq: 240, pct: 33 },
+      { id: 'morning', name: 'Suara Pagi Kedai', sub: 'Ambien Pagi Â· 380Hz', freq: 380, pct: 66 },
+      { id: 'crisp', name: 'Angin Tambakaji', sub: 'Jernih Â· 760Hz', freq: 760, pct: 100 }
     ];
     var presetIdx = 1;
 
@@ -1001,13 +994,13 @@
         playing = true;
         btn.classList.add('is-playing');
         btn.setAttribute('aria-pressed', 'true');
-        btn.textContent = '♪ Aktif';
+        btn.textContent = 'â™ª Aktif';
       } else {
         if (ctx) ctx.suspend();
         playing = false;
         btn.classList.remove('is-playing');
         btn.setAttribute('aria-pressed', 'false');
-        btn.textContent = '♪ Pagi';
+        btn.textContent = 'â™ª Pagi';
       }
     }
 
@@ -1200,7 +1193,8 @@
       window.scrollTo({ top: pct * maxScroll, behavior: 'auto' });
     }
 
-    window.addEventListener('scroll', syncThumb, { passive: true });
+    if (CORE.onScroll) CORE.onScroll(syncThumb);
+    else window.addEventListener('scroll', syncThumb, { passive: true });
     window.addEventListener('resize', syncThumb, { passive: true });
 
     rail.addEventListener('pointerdown', function (e) {
@@ -1356,9 +1350,9 @@
     if (!stage) return;
 
     var routes = {
-      mrt: 'Bundaran Beringin • 1 Menit Jalan Kaki (80m)',
-      halte: 'Jl. Beringin Raya • 2 Menit Jalan Kaki (150m)',
-      parkir: 'Area Parkir • < 1 Menit (50m)'
+      mrt: 'Bundaran Beringin â€¢ 1 Menit Jalan Kaki (80m)',
+      halte: 'Jl. Beringin Raya â€¢ 2 Menit Jalan Kaki (150m)',
+      parkir: 'Area Parkir â€¢ < 1 Menit (50m)'
     };
 
     if (landmarksEl) {
@@ -1397,7 +1391,8 @@
     var meterFillEl = document.getElementById('island-meter-fill');
     if (!island || !pill || !drawer) return;
 
-    drawer.hidden = false;
+    var drawerCloseTimer = 0;
+    drawer.hidden = true;
 
     function updateIsland() {
       var now = new Date();
@@ -1421,7 +1416,7 @@
         statusEl.textContent = 'Open';
         if (etaPillEl) etaPillEl.textContent = 'TUTUP ' + Math.floor(leftC / 60) + 'J ' + (leftC % 60) + 'M';
         if (meterFillEl) meterFillEl.style.width = pctOpen + '%';
-        noteEl.textContent = 'Kompor menyala • Siap saji hangat di Tambakaji.';
+        noteEl.textContent = 'Kompor menyala â€¢ Siap saji hangat di Tambakaji.';
       } else {
         var leftO = mins < openMin ? (openMin - mins) : (24 * 60 - mins + openMin);
         statusEl.textContent = 'Closed';
@@ -1432,8 +1427,19 @@
     }
 
     function setExpanded(open) {
-      drawer.classList.toggle('is-open', open);
+      clearTimeout(drawerCloseTimer);
       pill.setAttribute('aria-expanded', String(open));
+      if (open) {
+        drawer.hidden = false;
+        requestAnimationFrame(function () {
+          drawer.classList.add('is-open');
+        });
+      } else {
+        drawer.classList.remove('is-open');
+        drawerCloseTimer = setTimeout(function () {
+          if (!drawer.classList.contains('is-open')) drawer.hidden = true;
+        }, 300);
+      }
     }
 
     pill.addEventListener('click', function (e) {
@@ -1473,12 +1479,25 @@
     var photoUrl = '';
     var moods = ['KURANG', 'BIASA', 'CUKUP', 'MANTAP', 'LUAR BIASA'];
     var starBtns = Array.prototype.slice.call(starsWrap.querySelectorAll('.star-btn'));
-    popup.hidden = false;
+    var closeTimer = 0;
+    popup.hidden = true;
 
     function setOpen(open) {
-      popup.classList.toggle('is-open', open);
+      clearTimeout(closeTimer);
       fab.setAttribute('aria-expanded', String(open));
-      if (open && nameInput) setTimeout(function () { nameInput.focus(); }, 120);
+      if (open) {
+        popup.hidden = false;
+        requestAnimationFrame(function () {
+          popup.classList.add('is-open');
+        });
+        if (nameInput) setTimeout(function () { nameInput.focus(); }, 120);
+      } else {
+        if (popup.contains(document.activeElement)) fab.focus();
+        popup.classList.remove('is-open');
+        closeTimer = setTimeout(function () {
+          if (!popup.classList.contains('is-open')) popup.hidden = true;
+        }, 350);
+      }
     }
 
     fab.addEventListener('click', function (e) {
@@ -1522,7 +1541,7 @@
           id: 'tx-user-' + Date.now(),
           quote: text,
           author: name,
-          role: 'Ulasan Pengunjung • ★ ' + rating + '/5',
+          role: 'Ulasan Pengunjung â€¢ â˜… ' + rating + '/5',
           img: photoUrl || 'assets/images/download (72).jpg',
           seed: 1
         });
@@ -1549,7 +1568,7 @@
         '<img src="' + post.img + '" alt="' + post.alt + '" loading="lazy">' +
         '<div class="ig-overlay">' +
         '<p class="ig-caption">' + post.caption + '</p>' +
-        '<button type="button" class="ig-like-btn' + (isLiked ? ' is-liked' : '') + '" data-ig-id="' + post.id + '" aria-pressed="' + isLiked + '" aria-label="Suka postingan ini">♥ <span>' + count + '</span></button>' +
+        '<button type="button" class="ig-like-btn' + (isLiked ? ' is-liked' : '') + '" data-ig-id="' + post.id + '" aria-pressed="' + isLiked + '" aria-label="Suka postingan ini">â™¥ <span>' + count + '</span></button>' +
         '</div>' +
         '</article>';
     }).join('');
@@ -1583,8 +1602,7 @@
     var upDelta = 0;
     var idleTimer = null;
 
-    window.addEventListener('scroll', function () {
-      var y = window.scrollY || 0;
+    function onNavbarScroll(y) {
       if (reviewWidget) reviewWidget.classList.add('is-active');
       if (hud) hud.classList.add('is-active');
       clearTimeout(idleTimer);
@@ -1612,7 +1630,10 @@
         }
       }
       lastScrollY = y;
-    }, { passive: true });
+    }
+
+    if (CORE.onScroll) CORE.onScroll(onNavbarScroll);
+    else window.addEventListener('scroll', function () { onNavbarScroll(window.scrollY || 0); }, { passive: true });
 
     if (toggle && mobileMenu) {
       toggle.addEventListener('click', function () {
@@ -1674,7 +1695,7 @@
       try { localStorage.setItem('rizdatha_qs_prefs', JSON.stringify(qsPrefs)); } catch (e) { }
     }
 
-    var LANG_LABELS = { id: 'ID · Indonesia', en: 'EN · English', zh: 'ZH · 中文', ja: 'JA · 日本語', de: 'DE · Deutsch' };
+    var LANG_LABELS = { id: 'ID Â· Indonesia', en: 'EN Â· English', zh: 'ZH Â· ä¸­æ–‡', ja: 'JA Â· æ—¥æœ¬èªž', de: 'DE Â· Deutsch' };
     var CONTOUR_SVGS = [
       '<path d="M6 52C26 18 46 18 66 42C84 62 100 32 114 14" stroke="var(--signal)" stroke-width="2.2" stroke-linecap="round"/><path d="M6 38C28 10 52 10 74 32C92 48 104 28 114 8" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/><circle cx="66" cy="42" r="3" fill="var(--signal)"/>',
       '<path d="M6 16C26 52 44 52 60 32C76 12 94 12 114 48" stroke="var(--signal)" stroke-width="2.2" stroke-linecap="round"/><path d="M6 28C28 58 48 58 66 38C84 18 98 24 114 54" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/><circle cx="60" cy="32" r="3" fill="var(--signal)"/>',
@@ -1710,15 +1731,15 @@
 
       var navSoundBtn = document.getElementById('sound-toggle');
       var soundOn = navSoundBtn ? navSoundBtn.getAttribute('aria-pressed') === 'true' : false;
-      var preset = window.RIZDATHA_AUDIO ? window.RIZDATHA_AUDIO.getPreset() : { name: 'Suara Pagi Kedai', sub: 'Ambien Pagi · 380Hz', freq: 380, pct: 66 };
+      var preset = window.RIZDATHA_AUDIO ? window.RIZDATHA_AUDIO.getPreset() : { name: 'Suara Pagi Kedai', sub: 'Ambien Pagi Â· 380Hz', freq: 380, pct: 66 };
       if (qsSoundTile) {
         qsSoundTile.classList.toggle('is-active', soundOn);
         qsSoundTile.setAttribute('aria-pressed', String(soundOn));
       }
-      if (qsPlayIcon) qsPlayIcon.textContent = soundOn ? '❚❚' : '▶';
+      if (qsPlayIcon) qsPlayIcon.textContent = soundOn ? 'âšâš' : 'â–¶';
       if (qsEqBars) qsEqBars.classList.toggle('is-playing', soundOn);
       if (qsMediaCard) qsMediaCard.classList.toggle('is-playing', soundOn);
-      if (qsSoundVal) qsSoundVal.textContent = (soundOn ? 'AKTIF · ' : 'MATI · ') + preset.freq + 'Hz';
+      if (qsSoundVal) qsSoundVal.textContent = (soundOn ? 'AKTIF Â· ' : 'MATI Â· ') + preset.freq + 'Hz';
       if (qsAudioTitle) qsAudioTitle.textContent = preset.name;
       if (qsAudioSub) qsAudioSub.textContent = preset.sub;
       if (qsAudioProgress) qsAudioProgress.style.width = preset.pct + '%';
@@ -1786,7 +1807,7 @@
         if (open) {
           updateQsClock();
           syncQuickTiles();
-          setHint('CONTROL CENTER · SIAP');
+          setHint('CONTROL CENTER Â· SIAP');
         }
       }
 
@@ -1823,13 +1844,13 @@
       });
 
       settingsPopover.addEventListener('pointerleave', function () {
-        setHint('CONTROL CENTER · SIAP');
+        setHint('CONTROL CENTER Â· SIAP');
       });
 
       if (qsFlowSlider) {
         qsFlowSlider.addEventListener('input', function () {
           applyFlowSpeed(qsFlowSlider.value);
-          setHint('ALIRAN VISUAL · ' + (qsPrefs.flowSpeed === 0 ? 'JEDA' : qsPrefs.flowSpeed + '%'));
+          setHint('ALIRAN VISUAL Â· ' + (qsPrefs.flowSpeed === 0 ? 'JEDA' : qsPrefs.flowSpeed + '%'));
           saveQsPrefs();
         });
       }
@@ -1845,7 +1866,7 @@
           setTimeout(function () {
             syncQuickTiles();
             var isObs = document.documentElement.getAttribute('data-theme') === 'obsidian';
-            setHint('TEMA VISUAL · ' + (isObs ? 'OBSIDIAN' : 'LIMESTONE'));
+            setHint('TEMA VISUAL Â· ' + (isObs ? 'OBSIDIAN' : 'LIMESTONE'));
           }, 30);
         });
       }
@@ -1860,7 +1881,7 @@
           }
           syncQuickTiles();
           var playingNow = window.RIZDATHA_AUDIO && window.RIZDATHA_AUDIO.isPlaying();
-          setHint('AUDIO PAGI · ' + (playingNow ? 'DIPUTAR' : 'JEDA'));
+          setHint('AUDIO PAGI Â· ' + (playingNow ? 'DIPUTAR' : 'JEDA'));
         });
       }
 
@@ -1869,7 +1890,7 @@
           if (window.RIZDATHA_AUDIO && window.RIZDATHA_AUDIO.prevPreset) {
             var p = window.RIZDATHA_AUDIO.prevPreset();
             syncQuickTiles();
-            setHint('PROFIL AUDIO · ' + p.name.toUpperCase());
+            setHint('PROFIL AUDIO Â· ' + p.name.toUpperCase());
           }
         });
       }
@@ -1879,7 +1900,7 @@
           if (window.RIZDATHA_AUDIO && window.RIZDATHA_AUDIO.nextPreset) {
             var p = window.RIZDATHA_AUDIO.nextPreset();
             syncQuickTiles();
-            setHint('PROFIL AUDIO · ' + p.name.toUpperCase());
+            setHint('PROFIL AUDIO Â· ' + p.name.toUpperCase());
           }
         });
       }
@@ -1906,7 +1927,7 @@
           }
           syncQuickTiles();
           var nextLang = (STORE && STORE.get('lang')) || document.documentElement.lang || 'id';
-          setHint('BAHASA · ' + (LANG_LABELS[nextLang] || nextLang).toUpperCase());
+          setHint('BAHASA Â· ' + (LANG_LABELS[nextLang] || nextLang).toUpperCase());
         });
       }
 
@@ -1916,7 +1937,7 @@
           applyVisibilityAndMotionPrefs();
           saveQsPrefs();
           syncQuickTiles();
-          setHint('PARALLAX 2D · ' + (qsPrefs.parallax ? 'AKTIF' : 'MATI'));
+          setHint('PARALLAX 2D Â· ' + (qsPrefs.parallax ? 'AKTIF' : 'MATI'));
         });
       }
 
@@ -1926,7 +1947,7 @@
           applyVisibilityAndMotionPrefs();
           saveQsPrefs();
           syncQuickTiles();
-          setHint('TELEMETRI HUD · ' + (qsPrefs.hud ? 'TAMPIL' : 'TERSEMBUNYI'));
+          setHint('TELEMETRI HUD Â· ' + (qsPrefs.hud ? 'TAMPIL' : 'TERSEMBUNYI'));
         });
       }
 
@@ -1936,7 +1957,7 @@
           applyVisibilityAndMotionPrefs();
           saveQsPrefs();
           syncQuickTiles();
-          setHint('PULAU STATUS · ' + (qsPrefs.island ? 'TAMPIL' : 'TERSEMBUNYI'));
+          setHint('PULAU STATUS Â· ' + (qsPrefs.island ? 'TAMPIL' : 'TERSEMBUNYI'));
         });
       }
 
@@ -1944,7 +1965,7 @@
         b.addEventListener('click', function () {
           applyTextScale(b.getAttribute('data-scale'));
           saveQsPrefs();
-          setHint('SKALA TEKS · ' + b.textContent);
+          setHint('SKALA TEKS Â· ' + b.textContent);
         });
       });
 
@@ -1960,7 +1981,7 @@
           if (window.RIZDATHA_VISUALS && window.RIZDATHA_VISUALS.triggerPulse) {
             window.RIZDATHA_VISUALS.triggerPulse(0.55, 0.45);
           }
-          setHint('PULSA · GELOMBANG KONTUR DIKIRIM');
+          setHint('PULSA Â· GELOMBANG KONTUR DIKIRIM');
         });
       }
 
@@ -1981,7 +2002,7 @@
           selectHeroPattern(0);
           saveQsPrefs();
           syncQuickTiles();
-          setHint('RESET · SETELAN KEMBALI DEFAULT');
+          setHint('RESET Â· SETELAN KEMBALI DEFAULT');
           showToast('SETELAN DIKEMBALIKAN KE DEFAULT');
         });
       }
@@ -2023,7 +2044,7 @@
         window.RIZDATHA_VISUALS.setPattern(activePatternIdx);
         window.RIZDATHA_VISUALS.triggerPulse(0.68, 0.46);
       }
-      setHint('KONTUR 0' + (activePatternIdx + 1) + ' · ' + name);
+      setHint('KONTUR 0' + (activePatternIdx + 1) + ' Â· ' + name);
     }
 
     if (qsContourWidget) {
@@ -2102,35 +2123,42 @@
     var hudTime = document.getElementById('hud-time');
     var sections = Array.prototype.slice.call(document.querySelectorAll('[data-section]'));
 
-    function updateScroll() {
+    function updateScroll(y) {
+      var scrollY = typeof y === 'number' ? y : (window.scrollY || 0);
       var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      var pct = Math.min(100, Math.round(((window.scrollY || 0) / max) * 100));
+      var pct = Math.min(100, Math.round((scrollY / max) * 100));
       if (hudScroll) hudScroll.textContent = String(pct).padStart(3, '0') + '%';
-
-      var current = '00 BERANDA';
-      for (var i = 0; i < sections.length; i++) {
-        var r = sections[i].getBoundingClientRect();
-        if (r.top <= window.innerHeight * 0.45) {
-          current = sections[i].getAttribute('data-section');
-        }
-      }
-      if (hudSection) hudSection.textContent = current;
     }
 
-    window.addEventListener('scroll', updateScroll, { passive: true });
-    window.addEventListener('pointermove', function (e) {
-      if (hudPointer) {
+    if (hudSection && sections.length && 'IntersectionObserver' in window) {
+      var sectionIo = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            hudSection.textContent = entries[i].target.getAttribute('data-section') || '00 BERANDA';
+          }
+        }
+      }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+      sections.forEach(function (s) { sectionIo.observe(s); });
+    }
+
+    if (CORE.onScroll) CORE.onScroll(updateScroll);
+    else window.addEventListener('scroll', function () { updateScroll(window.scrollY || 0); }, { passive: true });
+
+    var onPtr = function (e) {
+      if (hudPointer && !document.body.classList.contains('hide-hud') && window.innerWidth >= 1024) {
         hudPointer.textContent = String(Math.round(e.clientX)).padStart(4, '0') + ', ' + String(Math.round(e.clientY)).padStart(4, '0');
       }
-    }, { passive: true });
+    };
+    if (CORE.onPointerMove) CORE.onPointerMove(onPtr);
+    else window.addEventListener('pointermove', onPtr, { passive: true });
 
     function updateClock() {
-      if (!hudTime) return;
+      if (!hudTime || document.hidden || document.body.classList.contains('hide-hud') || window.innerWidth < 1024) return;
       hudTime.textContent = new Date().toTimeString().slice(0, 8);
     }
     updateClock();
     setInterval(updateClock, 1000);
-    updateScroll();
+    updateScroll(window.scrollY || 0);
   }
 
   function initGlobalImageLock() {
@@ -2143,335 +2171,8 @@
     });
   }
 
-  function initLoadscreen() {
-    var root = document.documentElement;
-    var loader = document.getElementById('page-loader');
-    if (!loader) {
-      root.classList.remove('is-loading');
-      return;
-    }
-
-    var canvas = document.getElementById('loader-wave-canvas');
-    var arcEl = document.getElementById('loader-arc-progress');
-    var barFillEl = document.getElementById('loader-bar-fill');
-    var liquidBack = document.getElementById('loader-liquid-back');
-    var liquidFront = document.getElementById('loader-liquid-front');
-    var liquidLine = document.getElementById('loader-liquid-line');
-    var strata1 = document.getElementById('loader-strata-1');
-    var strata2 = document.getElementById('loader-strata-2');
-    var strata3 = document.getElementById('loader-strata-3');
-    var pctEl = document.getElementById('loader-pct');
-    var phaseEl = document.getElementById('loader-phase');
-    var skipBtn = document.getElementById('loader-skip');
-    var curtainPath = document.getElementById('loader-curtain-path');
-    var ARC_CIRC = 578.05;
-
-    var PHASES = [
-      { min: 0, text: 'MENYALAKAN TUNGKU' },
-      { min: 30, text: 'MENGULEK SAMBAL' },
-      { min: 60, text: 'MENYEDUH KOPI' },
-      { min: 90, text: 'SIAP DISAJIKAN' }
-    ];
-
-    var rafId = 0;
-    var running = false;
-    var exiting = false;
-    var exitScheduled = false;
-    var failSafeTimer = 0;
-    var assetsReady = document.readyState === 'complete';
-    var startTime = performance.now();
-    var exitStartTime = 0;
-    var progress = 0;
-    var pointerX = 0.5;
-    var pointerY = 0.5;
-    var targetX = 0.5;
-    var targetY = 0.5;
-    var slosh = 0;
-    var ripples = [];
-
-    if (!assetsReady) {
-      window.addEventListener('load', function () { assetsReady = true; }, { once: true });
-    }
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { assetsReady = true; });
-    }
-
-    function padPct(n) {
-      var v = Math.max(0, Math.min(100, Math.round(n)));
-      if (v < 10) return '00' + v + '%';
-      if (v < 100) return '0' + v + '%';
-      return '100%';
-    }
-
-    function buildWaveLine(waterY, t, amp, tilt, freq, speed, phaseOffset) {
-      var d = '';
-      for (var x = 40; x <= 180; x += 10) {
-        var nx = (x - 40) / 140;
-        var y = waterY + (nx - 0.5) * tilt +
-          Math.sin(nx * freq + t * speed + phaseOffset) * amp +
-          Math.cos(nx * (freq * 0.55) - t * (speed * 0.65) + phaseOffset) * (amp * 0.35);
-        d += (x === 40 ? 'M ' : ' L ') + x + ' ' + y.toFixed(1);
-      }
-      return d;
-    }
-
-    function updateLiquidD(t, p) {
-      if (arcEl) {
-        arcEl.style.strokeDashoffset = (ARC_CIRC * (1 - p)).toFixed(2);
-      }
-      if (barFillEl) {
-        barFillEl.style.width = (p * 100).toFixed(1) + '%';
-      }
-      if (!liquidFront || !liquidBack || !liquidLine) return;
-
-      var waterY = 168 - p * 136;
-      var amp = reducedMotion ? 0 : (3.4 + slosh) * (1 - p * 0.35);
-      var tilt = (pointerX - 0.5) * 8;
-
-      var frontLine = buildWaveLine(waterY, t, amp, tilt, 5.2, 3.6, 0);
-      var backLine = buildWaveLine(waterY + 2, t, amp * 0.9, -tilt * 0.6, 4.4, -2.9, 1.3);
-
-      liquidFront.setAttribute('d', frontLine + ' L 180 180 L 40 180 Z');
-      liquidBack.setAttribute('d', backLine + ' L 180 180 L 40 180 Z');
-      liquidLine.setAttribute('d', frontLine);
-
-      if (strata1) strata1.setAttribute('d', buildWaveLine(waterY + 18, t, amp * 0.85, tilt * 0.5, 4.8, 2.7, 1.1));
-      if (strata2) strata2.setAttribute('d', buildWaveLine(waterY + 38, t, amp * 0.95, -tilt * 0.4, 5.6, -2.4, 2.4));
-      if (strata3) strata3.setAttribute('d', buildWaveLine(waterY + 58, t, amp * 0.75, tilt * 0.3, 4.2, 2.1, 3.7));
-    }
-
-    function updateCurtainWave(t, exitProgress) {
-      if (!curtainPath) return;
-      var bell = Math.sin(Math.min(1, Math.max(0, exitProgress)) * Math.PI);
-      var base = 24 + bell * 62;
-      var amp = (14 + bell * 46) * (reducedMotion ? 0 : 1);
-      var y0 = base + Math.sin(t * 7.5) * amp;
-      var yMid = base + Math.sin(t * 7.5 + 1.8) * amp;
-      var yEnd = base + Math.sin(t * 7.5 + 3.4) * amp;
-      var c1y = base + amp * 1.45 * Math.cos(t * 6.2);
-      var d = 'M0 0 L1440 0 L1440 ' + yEnd.toFixed(1) +
-        ' Q1080 ' + (base + c1y).toFixed(1) + ' 720 ' + yMid.toFixed(1) +
-        ' T0 ' + y0.toFixed(1) + ' Z';
-      curtainPath.setAttribute('d', d);
-    }
-
-    function drawBgWaves(t) {
-      if (!canvas) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      var w = window.innerWidth;
-      var h = window.innerHeight;
-      var cw = Math.max(1, Math.floor(w * dpr));
-      var ch = Math.max(1, Math.floor(h * dpr));
-      if (canvas.width !== cw || canvas.height !== ch) {
-        canvas.width = cw;
-        canvas.height = ch;
-      }
-
-      var ctx = canvas.getContext('2d');
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-
-      var cs = window.getComputedStyle ? window.getComputedStyle(root) : null;
-      var signalColor = (cs && cs.getPropertyValue('--signal').trim()) || '#E63900';
-      var isDark = root.getAttribute('data-theme') === 'obsidian';
-      var lineStroke = isDark ? 'rgba(180, 190, 183, 0.14)' : 'rgba(23, 20, 18, 0.09)';
-
-      var lines = 7;
-      for (var l = 0; l < lines; l++) {
-        var baseY = h * (0.14 + l * 0.12);
-        var isAccent = l === 3;
-        ctx.beginPath();
-        ctx.strokeStyle = isAccent ? signalColor : lineStroke;
-        ctx.globalAlpha = isAccent ? 0.24 : 1;
-        ctx.lineWidth = isAccent ? 1.2 : 0.95;
-
-        var step = w < 768 ? 22 : 16;
-        for (var x = 0; x <= w + step; x += step) {
-          var nx = x / Math.max(1, w);
-          var dx = nx - pointerX;
-          var dy = (baseY / Math.max(1, h)) - pointerY;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          var pull = Math.exp(-dist * dist * 14) * (pointerY - 0.5) * 56;
-          var arch = Math.sin(nx * Math.PI) * ((l - 3) * 14);
-          var y = baseY + arch +
-            Math.sin(nx * (4.2 + l * 0.35) + t * (0.75 + l * 0.15) + l * 1.1) * (14 + l * 2.5) +
-            Math.cos(nx * 2.6 - t * 0.6 + l) * 8 +
-            pull;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-
-      for (var r = ripples.length - 1; r >= 0; r--) {
-        var rp = ripples[r];
-        var age = (performance.now() - rp.born) * 0.001;
-        if (age > 0.95) {
-          ripples.splice(r, 1);
-          continue;
-        }
-        var rad = age * 260;
-        ctx.beginPath();
-        ctx.strokeStyle = signalColor;
-        ctx.globalAlpha = Math.max(0, 0.45 * (1 - age / 0.95));
-        ctx.lineWidth = 1.2;
-        ctx.arc(rp.x, rp.y, rad, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function finishExit() {
-      loader.hidden = true;
-      loader.classList.remove('is-exiting');
-      root.classList.remove('is-loading');
-      running = false;
-      exiting = false;
-      exitScheduled = false;
-      clearTimeout(failSafeTimer);
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = 0;
-    }
-
-    function triggerExit() {
-      if (exiting) return;
-      exiting = true;
-      progress = 1;
-      if (pctEl) pctEl.textContent = '100%';
-      if (phaseEl) phaseEl.textContent = 'SIAP DISAJIKAN';
-      if (skipBtn) skipBtn.hidden = true;
-      updateLiquidD((performance.now() - startTime) * 0.001, 1);
-
-      exitStartTime = performance.now();
-      loader.classList.add('is-exiting');
-
-      setTimeout(function () {
-        root.classList.remove('is-loading');
-      }, reducedMotion ? 60 : 380);
-
-      setTimeout(finishExit, reducedMotion ? 240 : 920);
-    }
-
-    function tick(now) {
-      if (!running) return;
-      var elapsed = now - startTime;
-      var t = elapsed * 0.001;
-
-      pointerX += (targetX - pointerX) * 0.1;
-      pointerY += (targetY - pointerY) * 0.1;
-      slosh *= 0.93;
-
-      if (!exiting) {
-        var readyGate = assetsReady || elapsed > 2100;
-        var cap = readyGate ? 1 : 0.86;
-        var easeTarget = readyGate
-          ? Math.min(1, progress + 0.055)
-          : Math.min(cap, (elapsed / 1150) * 0.86);
-        progress += (easeTarget - progress) * 0.14;
-        if (readyGate && elapsed >= 1050 && progress > 0.985) progress = 1;
-        if (reducedMotion && readyGate) progress = 1;
-
-        var pctNum = Math.round(progress * 100);
-        if (pctEl) pctEl.textContent = padPct(pctNum);
-
-        if (phaseEl) {
-          var currentPhase = PHASES[0].text;
-          for (var i = 0; i < PHASES.length; i++) {
-            if (pctNum >= PHASES[i].min) currentPhase = PHASES[i].text;
-          }
-          phaseEl.textContent = currentPhase;
-        }
-
-        if (skipBtn && pctNum >= 35 && skipBtn.hidden) {
-          skipBtn.hidden = false;
-        }
-
-        updateLiquidD(t, progress);
-        drawBgWaves(t);
-
-        if (progress >= 1 && !exitScheduled) {
-          exitScheduled = true;
-          setTimeout(triggerExit, reducedMotion ? 20 : 110);
-        }
-      } else {
-        var exitElapsed = now - exitStartTime;
-        var exitP = Math.min(1, exitElapsed / 880);
-        updateCurtainWave(t, exitP);
-        drawBgWaves(t);
-      }
-
-      if (running) rafId = requestAnimationFrame(tick);
-    }
-
-    function startLoader(isReplay) {
-      if (running) return;
-      loader.hidden = false;
-      loader.classList.remove('is-exiting');
-      root.classList.add('is-loading');
-      if (skipBtn) skipBtn.hidden = true;
-      startTime = performance.now();
-      exiting = false;
-      exitScheduled = false;
-      progress = isReplay ? 0.05 : 0;
-      slosh = isReplay ? 4 : 0;
-      ripples = [];
-      if (isReplay) assetsReady = true;
-      running = true;
-      clearTimeout(failSafeTimer);
-      failSafeTimer = setTimeout(function () {
-        if (running && !exiting) {
-          assetsReady = true;
-          triggerExit();
-        }
-      }, 3200);
-      updateCurtainWave(0, 0);
-      rafId = requestAnimationFrame(tick);
-    }
-
-    loader.addEventListener('pointermove', function (e) {
-      targetX = e.clientX / Math.max(1, window.innerWidth);
-      targetY = e.clientY / Math.max(1, window.innerHeight);
-    }, { passive: true });
-
-    loader.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('#loader-skip')) return;
-      targetX = e.clientX / Math.max(1, window.innerWidth);
-      targetY = e.clientY / Math.max(1, window.innerHeight);
-      slosh = Math.min(10, slosh + 5.5);
-      ripples.push({ x: e.clientX, y: e.clientY, born: performance.now() });
-      if (!exiting && progress < 0.94) {
-        progress = Math.min(0.95, progress + 0.18);
-      }
-    });
-
-    if (skipBtn) {
-      skipBtn.addEventListener('click', function () {
-        assetsReady = true;
-        triggerExit();
-      });
-    }
-
-    document.addEventListener('keydown', function (e) {
-      if (!running || exiting) return;
-      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
-        assetsReady = true;
-        triggerExit();
-      }
-    });
-
-    window.RIZDATHA_LOADER = {
-      replay: function () {
-        if (window.scrollY > 10) window.scrollTo({ top: 0, behavior: 'auto' });
-        startLoader(true);
-      }
-    };
-
-    startLoader(false);
-  }
 
   document.addEventListener('DOMContentLoaded', function () {
-    initLoadscreen();
     initGlobalImageLock();
     renderCapabilities();
     renderTodayMenu();
@@ -2557,7 +2258,8 @@
     document.addEventListener('click', function (e) {
       if (!menu.contains(e.target)) closeMenu();
     });
-    window.addEventListener('scroll', closeMenu, { passive: true });
+    if (CORE.onScroll) CORE.onScroll(closeMenu);
+    else window.addEventListener('scroll', closeMenu, { passive: true });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeMenu();
     });
