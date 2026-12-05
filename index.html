@@ -64,6 +64,190 @@
         </div>
         <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ganti tema Limestone atau Obsidian"
           title="Ganti Tema">◐</button>
+        <div class="settings-switcher" id="settings-switcher">
+          <button type="button" class="settings-trigger" id="settings-trigger" aria-expanded="false"
+            aria-haspopup="true" aria-controls="settings-popover" aria-label="Buka panel setelan cepat"
+            title="Setelan Cepat">
+            <svg class="settings-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>
+          </button>
+          <div class="settings-popover" id="settings-popover" role="dialog" aria-label="Panel Setelan Cepat"
+            aria-hidden="true">
+            <div class="qs-topbar">
+              <span class="qs-status-chip">
+                <span class="qs-status-dot" aria-hidden="true"></span>
+                <span class="mono-label">KEDAI OS</span>
+                <span class="mono-label qs-live-clock" id="qs-live-clock">05:20 WIB</span>
+              </span>
+              <div class="qs-head-actions">
+                <span class="mono-label qs-mode-chip" id="qs-theme-val">Limestone</span>
+                <button type="button" class="qs-icon-btn" id="qs-close-btn" aria-label="Tutup setelan"
+                  title="Tutup">✕</button>
+              </div>
+            </div>
+
+            <div class="qs-cc-grid">
+              <!-- Baris 1–2 Kiri: 2x2 Modular Circles -->
+              <div class="qs-circle-cluster">
+                <button type="button" class="qs-circle" id="qs-theme-tile" aria-pressed="false"
+                  aria-label="Tema Visual" data-qs-hint="TEMA · LIMESTONE / OBSIDIAN">
+                  <span class="qs-circle-ico" aria-hidden="true">◐</span>
+                  <span class="qs-circle-tag">Tema</span>
+                </button>
+                <button type="button" class="qs-circle is-active" id="qs-parallax-tile" aria-pressed="true"
+                  aria-label="Parallax 2D" data-qs-hint="PARALLAX 2D · GERAK KEDALAMAN">
+                  <span class="qs-circle-ico" aria-hidden="true">⇅</span>
+                  <span class="qs-circle-tag">Gerak</span>
+                </button>
+                <button type="button" class="qs-circle is-active" id="qs-hud-tile" aria-pressed="true"
+                  aria-label="Telemetri HUD" data-qs-hint="TELEMETRI HUD · SUDUT LAYAR">
+                  <span class="qs-circle-ico" aria-hidden="true">⌗</span>
+                  <span class="qs-circle-tag">HUD</span>
+                </button>
+                <button type="button" class="qs-circle is-active" id="qs-island-tile" aria-pressed="true"
+                  aria-label="Pulau Status" data-qs-hint="PULAU STATUS · DYNAMIC ISLAND">
+                  <span class="qs-circle-ico" aria-hidden="true">◉</span>
+                  <span class="qs-circle-tag">Pulau</span>
+                </button>
+              </div>
+
+              <!-- Baris 1–2 Kanan: 2x2 Square Visual Widget (Pola Kontur) -->
+              <div class="qs-contour-widget qs-contour-card" id="qs-contour-widget" role="region"
+                aria-label="Widget Pola Kontur" data-qs-hint="KLIK KARTU ATAU TITIK UNTUK GANTI KONTUR">
+                <div class="qs-contour-top">
+                  <span class="mono-label qs-contour-kicker">KONTUR</span>
+                  <div class="pattern-selectors qs-vertical-dots" role="group" aria-label="Pilih mode topografi kontur">
+                    <button type="button" class="pattern-btn is-active" data-pattern="0" data-name="PUNGGUNGAN"
+                      aria-pressed="true" aria-label="Pola kontur 1: Punggungan" title="01 Punggungan"></button>
+                    <button type="button" class="pattern-btn" data-pattern="1" data-name="LEMBAH"
+                      aria-pressed="false" aria-label="Pola kontur 2: Lembah" title="02 Lembah"></button>
+                    <button type="button" class="pattern-btn" data-pattern="2" data-name="INTERFERENSI"
+                      aria-pressed="false" aria-label="Pola kontur 3: Interferensi" title="03 Interferensi"></button>
+                    <button type="button" class="pattern-btn" data-pattern="3" data-name="TERAS"
+                      aria-pressed="false" aria-label="Pola kontur 4: Teras" title="04 Teras"></button>
+                  </div>
+                </div>
+                <div class="qs-contour-visual" aria-hidden="true">
+                  <svg class="qs-contour-art" id="qs-contour-svg" viewBox="0 0 120 64" fill="none">
+                    <path d="M6 52C26 18 46 18 66 42C84 62 100 32 114 14" stroke="var(--signal)" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M6 38C28 10 52 10 74 32C92 48 104 28 114 8" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
+                    <circle cx="66" cy="42" r="3" fill="var(--signal)"/>
+                  </svg>
+                </div>
+                <div class="qs-contour-foot">
+                  <span class="qs-widget-title">Pola Kontur</span>
+                  <span class="mono-label pattern-mode-name" id="pattern-mode-name">PUNGGUNGAN</span>
+                </div>
+              </div>
+
+              <!-- Baris 3: 2x1 Skala Teks Capsule + 2 Circles -->
+              <div class="qs-scale-capsule qs-span-2" id="qs-scale-capsule" style="--scale-idx: 1;"
+                role="group" aria-label="Skala ukuran teks" data-qs-hint="SKALA TEKS · A- / A / A+">
+                <div class="qs-scale-thumb" aria-hidden="true"></div>
+                <button type="button" class="qs-seg-btn" data-scale="0.92" data-idx="0" aria-pressed="false">A-</button>
+                <button type="button" class="qs-seg-btn is-active" data-scale="1" data-idx="1" aria-pressed="true">A</button>
+                <button type="button" class="qs-seg-btn" data-scale="1.1" data-idx="2" aria-pressed="false">A+</button>
+              </div>
+
+              <button type="button" class="qs-circle" id="qs-reset-btn" aria-label="Reset setelan default"
+                data-qs-hint="RESET · KEMBALIKAN DEFAULT">
+                <span class="qs-circle-ico" aria-hidden="true">↺</span>
+                <span class="qs-circle-tag">Reset</span>
+              </button>
+
+              <button type="button" class="qs-circle" id="qs-cmd-btn" aria-label="Buka Command Palette"
+                data-qs-hint="PERINTAH · PALET CEPAT (⌘K)">
+                <span class="qs-circle-ico qs-mono-ico" aria-hidden="true">⌘K</span>
+                <span class="qs-circle-tag">Aksi</span>
+              </button>
+
+              <!-- Baris 4: 2x1 Bahasa Pill + Pulsa Circle + Signal Order Circle -->
+              <button type="button" class="qs-pill-tile qs-span-2" id="qs-lang-tile" aria-pressed="true"
+                data-qs-hint="BAHASA · GANTI TERJEMAHAN">
+                <span class="qs-pill-tile-ico" aria-hidden="true">文</span>
+                <span class="qs-pill-tile-meta">
+                  <span class="qs-pill-tile-label">Bahasa</span>
+                  <span class="qs-pill-tile-sub" id="qs-lang-val">ID · Indonesia</span>
+                </span>
+                <span class="qs-pill-chevron" aria-hidden="true">›</span>
+              </button>
+
+              <button type="button" class="qs-circle" id="qs-pulse-btn" aria-label="Kirim pulsa kontur"
+                data-qs-hint="PULSA · GELOMBANG KONTUR HERO">
+                <span class="qs-circle-ico" aria-hidden="true">◎</span>
+                <span class="qs-circle-tag">Pulsa</span>
+              </button>
+
+              <button type="button" class="qs-circle qs-circle-signal" id="qs-order-btn" aria-label="Pesan Pagi"
+                data-qs-hint="PESAN PAGI · MENU & ANTREAN">
+                <span class="qs-circle-ico" aria-hidden="true">↗</span>
+                <span class="qs-circle-tag">Pesan</span>
+              </button>
+            </div>
+
+            <!-- Strip Petunjuk & Indikator -->
+            <div class="qs-hint-strip">
+              <span class="mono-label qs-hover-hint" id="qs-hover-hint">CONTROL CENTER · SIAP</span>
+              <span class="qs-strip-right">
+                <span class="mono-label qs-slider-val" id="qs-flow-val">100%</span>
+                <span class="qs-dots-bar" aria-hidden="true">
+                  <span class="is-on"></span><span></span><span></span>
+                </span>
+              </span>
+            </div>
+
+            <!-- Baris 5: Slider Aliran Visual (Pixel Style Rail + Filled Pill) -->
+            <div class="qs-slider-wrap" data-qs-hint="SERET UNTUK ATUR KECEPATAN KONTUR">
+              <div class="qs-pill-slider" id="qs-flow-track" style="--flow-pct: 66.6%;">
+                <div class="qs-pill-fill" aria-hidden="true">
+                  <svg class="qs-pill-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12c2.2-4 4.4-4 6.6 0s4.4 4 6.6 0 4.4-4 6.8 0"/>
+                  </svg>
+                </div>
+                <input type="range" id="qs-flow-slider" class="qs-range-input" min="0" max="150" step="10"
+                  value="100" aria-label="Kecepatan aliran visual kontur">
+              </div>
+            </div>
+
+            <!-- Baris 6: Media Audio Ambien Card -->
+            <div class="qs-media-card" id="qs-media-card" data-qs-hint="AUDIO PAGI · AMBIEN SINTETIS WEB AUDIO">
+              <svg class="qs-media-bg" viewBox="0 0 320 130" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M-10 92C52 54 118 110 186 68C242 32 288 76 332 48" stroke="rgba(255,255,255,0.10)" stroke-width="1.2"/>
+                <path d="M-10 112C64 74 134 128 206 86C258 56 298 92 332 72" stroke="rgba(230,57,0,0.38)" stroke-width="1.3"/>
+                <circle cx="268" cy="36" r="46" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              </svg>
+              <div class="qs-media-top">
+                <div class="qs-eq-bars" id="qs-eq-bars" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="mono-label qs-media-badge" id="qs-sound-val">MATI · 380Hz</span>
+              </div>
+              <div class="qs-media-mid">
+                <div class="qs-media-meta">
+                  <span class="qs-media-title" id="qs-audio-title">Suara Pagi Kedai</span>
+                  <span class="qs-media-sub" id="qs-audio-sub">Ambien Pagi · 380Hz</span>
+                </div>
+                <button type="button" class="qs-play-btn" id="qs-sound-tile" aria-pressed="false"
+                  aria-label="Putar atau jeda Audio Pagi">
+                  <span id="qs-play-icon" aria-hidden="true">▶</span>
+                </button>
+              </div>
+              <div class="qs-media-foot">
+                <button type="button" class="qs-media-step" id="qs-audio-prev" aria-label="Profil audio sebelumnya">⏮</button>
+                <div class="qs-media-progress" aria-hidden="true">
+                  <div class="qs-media-progress-fill" id="qs-audio-progress" style="width: 66%;"></div>
+                </div>
+                <button type="button" class="qs-media-step" id="qs-audio-next" aria-label="Profil audio berikutnya">⏭</button>
+              </div>
+            </div>
+          </div>
+        </div>
         <a href="#end-of-signal" class="btn btn-primary btn-sm" data-i18n="nav_cta">Pesan Pagi</a>
         <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-menu"
           aria-label="Buka menu navigasi">
@@ -93,7 +277,7 @@
       <canvas class="hero-canvas hero-contour-canvas" id="hero-contour-canvas" aria-hidden="true"
         data-parallax="0.2"></canvas>
       <canvas class="hero-canvas hero-particle-canvas" id="hero-particle-canvas" aria-hidden="true"
-        data-parallax="1.2"></canvas>
+        data-parallax="0.9"></canvas>
 
       <div class="vertical-rail vertical-rail-left" aria-hidden="true">
         <span>KEDAI PINGGIR JALAN // BUKA 05.20–09.00</span>
@@ -102,50 +286,50 @@
         <span>LAT -6.9930 / LON 110.3263</span>
       </div>
 
-      <div class="hero-wordmark-wrap" data-parallax="0.35" aria-hidden="true">
+      <div class="hero-wordmark-wrap" data-parallax="0.32" aria-hidden="true">
         <div class="hero-wordmark" id="hero-wordmark">
-          <span>R</span><span>I</span><span>Z</span>
-          <span class="wordmark-d-slot">
-            <canvas class="hero-orb-canvas" id="hero-orb-canvas" aria-hidden="true"></canvas>
-          </span>
-          <span>A</span><span>T</span><span>H</span><span>A</span>
+          <span class="wm-cluster wm-left">Kedai</span>
+          <span class="wm-cluster wm-right">Rizdatha</span>
         </div>
       </div>
 
       <div class="container hero-content">
-        <div class="hero-meta-row">
-          <span class="mono-label">00 // KEDAI RIZDATHA</span>
-          <span class="crosshair" aria-hidden="true">+</span>
-          <span class="mono-label">TEMPAT MAKAN PINGGIR JALAN</span>
-        </div>
-
-        <div class="hero-bottom-grid">
+        <div class="hero-asymmetric-grid">
           <div class="hero-copy">
+            <div class="hero-meta-row">
+              <span class="hero-live-pill">
+                <span class="hero-live-dot" aria-hidden="true"></span>
+                <span class="mono-label">00 // KEDAI RIZDATHA</span>
+              </span>
+              <span class="crosshair" aria-hidden="true">+</span>
+              <span class="mono-label">TEMPAT MAKAN PINGGIR JALAN</span>
+            </div>
+
             <h1 class="hero-headline" id="origin-headline" data-i18n="hero_headline">Rasa hangat di tepi jalan.</h1>
             <p class="hero-sub" data-i18n="hero_sub">
               Kedai Rizdatha menyajikan sarapan rumahan, racikan bumbu segar, dan kopi tubruk hangat mulai fajar pukul
               05.20 WIB.
             </p>
+
             <div class="hero-cta-row">
               <a href="#systems" class="btn btn-primary" data-i18n="hero_cta">Lihat Menu</a>
-              <span class="mono-label hero-coord">BUKA 05.20–09.00 WIB</span>
+              <a href="#location-map" class="hero-link-ghost">
+                <span>Tambakaji, Semarang</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <span class="mono-label hero-coord">05.20–09.00 WIB</span>
             </div>
           </div>
 
-          <div class="hero-pattern-panel" aria-label="Pemilih pola kontur">
-            <div class="pattern-panel-head">
-              <span class="mono-label">POLA KONTUR</span>
-              <span class="mono-label pattern-mode-name" id="pattern-mode-name">PUNGGUNGAN</span>
-            </div>
-            <div class="pattern-selectors" role="group" aria-label="Pilih mode topografi kontur">
-              <button type="button" class="pattern-btn is-active" data-pattern="0" data-name="PUNGGUNGAN"
-                aria-pressed="true" aria-label="Pola kontur 1: Punggungan">01</button>
-              <button type="button" class="pattern-btn" data-pattern="1" data-name="LEMBAH" aria-pressed="false"
-                aria-label="Pola kontur 2: Lembah">02</button>
-              <button type="button" class="pattern-btn" data-pattern="2" data-name="INTERFERENSI" aria-pressed="false"
-                aria-label="Pola kontur 3: Interferensi">03</button>
-              <button type="button" class="pattern-btn" data-pattern="3" data-name="TERAS" aria-pressed="false"
-                aria-label="Pola kontur 4: Teras">04</button>
+          <div class="hero-art-stage" data-parallax="0.45">
+            <div class="hero-monolith-frame" id="hero-monolith-trigger" role="button" tabindex="0"
+              aria-label="Ubah pola kontur visual Kedai Rizdatha">
+              <div class="monolith-orbit monolith-orbit-outer" aria-hidden="true"></div>
+              <div class="monolith-orbit monolith-orbit-inner" aria-hidden="true"></div>
+              <span class="monolith-axis" aria-hidden="true"></span>
+              <span class="monolith-tag monolith-tag-top mono-label" aria-hidden="true">D // MONOLITH</span>
+              <span class="monolith-tag monolith-tag-side mono-label" id="hero-flux-readout" aria-hidden="true">FLUX 01</span>
+              <canvas class="hero-orb-canvas" id="hero-orb-canvas" aria-hidden="true"></canvas>
             </div>
           </div>
         </div>

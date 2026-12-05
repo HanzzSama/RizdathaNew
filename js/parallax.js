@@ -1,6 +1,10 @@
-﻿(function () {
+(function () {
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isDesktop = function () { return window.innerWidth >= 1024; };
+  var enabled = true;
+  var parallaxElsRef = [];
+  var outlineRef = null;
+  var giantQuoteRef = null;
 
   function lerp(a, b, t) {
     return a + (b - a) * t;
@@ -15,9 +19,12 @@
     var currentPtrY = 0.5;
 
     var parallaxEls = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+    parallaxElsRef = parallaxEls;
     var fieldNotesEl = document.getElementById('field-notes');
     var outlineMarquee = document.getElementById('outline-marquee');
+    outlineRef = outlineMarquee;
     var giantQuote = document.getElementById('giant-quote-mark');
+    giantQuoteRef = giantQuote;
 
     window.addEventListener('scroll', function () {
       targetScroll = window.scrollY || 0;
@@ -38,7 +45,7 @@
         window.RIZDATHA_VISUALS.setPointer(currentPtrX, currentPtrY);
       }
 
-      if (!reducedMotion) {
+      if (!reducedMotion && enabled) {
         var desktop = isDesktop();
         for (var i = 0; i < parallaxEls.length; i++) {
           var el = parallaxEls[i];
@@ -74,6 +81,16 @@
   }
 
   window.RIZDATHA_PARALLAX = {
-    init: initParallax
+    init: initParallax,
+    setEnabled: function (flag) {
+      enabled = !!flag;
+      if (!enabled) {
+        for (var i = 0; i < parallaxElsRef.length; i++) {
+          parallaxElsRef[i].style.transform = '';
+        }
+        if (outlineRef) outlineRef.style.transform = '';
+        if (giantQuoteRef) giantQuoteRef.style.transform = '';
+      }
+    }
   };
 })();

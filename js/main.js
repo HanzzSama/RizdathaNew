@@ -951,8 +951,15 @@
     if (!btn) return;
     var ctx = null;
     var gain = null;
+    var filter = null;
     var src = null;
     var playing = false;
+    var presets = [
+      { id: 'warm', name: 'Api & Wajan', sub: 'Hangat · 240Hz', freq: 240, pct: 33 },
+      { id: 'morning', name: 'Suara Pagi Kedai', sub: 'Ambien Pagi · 380Hz', freq: 380, pct: 66 },
+      { id: 'crisp', name: 'Angin Tambakaji', sub: 'Jernih · 760Hz', freq: 760, pct: 100 }
+    ];
+    var presetIdx = 1;
 
     function toggleSound() {
       var AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -977,9 +984,9 @@
           src.buffer = buf;
           src.loop = true;
 
-          var filter = ctx.createBiquadFilter();
+          filter = ctx.createBiquadFilter();
           filter.type = 'lowpass';
-          filter.frequency.value = 380;
+          filter.frequency.value = presets[presetIdx].freq;
 
           gain = ctx.createGain();
           gain.gain.value = 0.08;
@@ -1003,6 +1010,23 @@
         btn.textContent = '♪ Pagi';
       }
     }
+
+    function setPreset(nextIdx) {
+      presetIdx = ((nextIdx % presets.length) + presets.length) % presets.length;
+      if (filter && ctx) {
+        filter.frequency.setTargetAtTime(presets[presetIdx].freq, ctx.currentTime, 0.08);
+      }
+      return presets[presetIdx];
+    }
+
+    window.RIZDATHA_AUDIO = {
+      toggle: toggleSound,
+      isPlaying: function () { return playing; },
+      getPreset: function () { return presets[presetIdx]; },
+      getPresetIndex: function () { return presetIdx; },
+      nextPreset: function () { return setPreset(presetIdx + 1); },
+      prevPreset: function () { return setPreset(presetIdx - 1); }
+    };
 
     btn.addEventListener('click', toggleSound);
   }
@@ -1032,6 +1056,8 @@
       });
       if (STORE) STORE.set('lang', lang);
     }
+
+    window.RIZDATHA_I18N_SET = applyLang;
 
     function setOpen(open) {
       popover.hidden = !open;
@@ -1079,32 +1105,39 @@
 
     if (STORE && STORE.get('theme') === 'obsidian') setTheme('obsidian');
 
-    btn.addEventListener('click', function () {
+    var activeTransition = null;
+
+    function toggleTheme(anchorEl) {
       var isObsidian = root.getAttribute('data-theme') === 'obsidian';
       var next = isObsidian ? 'limestone' : 'obsidian';
-      var rect = btn.getBoundingClientRect();
-      var x = rect.left + rect.width / 2;
-      var y = rect.top + rect.height / 2;
-      var rMax = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-
-      var halo = document.createElement('span');
-      halo.className = 'theme-wave-halo';
-      halo.style.left = x + 'px';
-      halo.style.top = y + 'px';
-      document.body.appendChild(halo);
-      setTimeout(function () { halo.remove(); }, 850);
+      var refEl = anchorEl && anchorEl.getBoundingClientRect ? anchorEl : btn;
+      var rect = refEl.getBoundingClientRect();
+      var x = Math.round(rect.left + rect.width / 2);
+      var y = Math.round(rect.top + rect.height / 2);
+      var rMax = Math.ceil(Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))) + 4;
 
       if (!document.startViewTransition || reducedMotion) {
         setTheme(next);
         return;
       }
 
+      if (activeTransition && typeof activeTransition.skipTransition === 'function') {
+        try { activeTransition.skipTransition(); } catch (e) { }
+      }
+
+      root.classList.add('theme-switching');
       var transition = document.startViewTransition(function () {
         setTheme(next);
       });
+      activeTransition = transition;
+
+      function cleanupThemeWave() {
+        if (activeTransition === transition) activeTransition = null;
+        root.classList.remove('theme-switching');
+      }
 
       transition.ready.then(function () {
-        document.documentElement.animate(
+        var anim = root.animate(
           {
             clipPath: [
               'circle(0px at ' + x + 'px ' + y + 'px)',
@@ -1112,12 +1145,24 @@
             ]
           },
           {
-            duration: 820,
-            easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+            duration: 760,
+            easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
+            fill: 'both',
             pseudoElement: '::view-transition-new(root)'
           }
         );
-      });
+        return anim.finished;
+      }).then(cleanupThemeWave, cleanupThemeWave);
+
+      if (transition.finished && typeof transition.finished.then === 'function') {
+        transition.finished.then(cleanupThemeWave, cleanupThemeWave);
+      }
+    }
+
+    window.RIZDATHA_THEME = { toggle: toggleTheme };
+
+    btn.addEventListener('click', function () {
+      toggleTheme(btn);
     });
   }
 
@@ -1582,22 +1627,441 @@
       });
     }
 
+    var settingsSwitcher = document.getElementById('settings-switcher');
+    var settingsTrigger = document.getElementById('settings-trigger');
+    var settingsPopover = document.getElementById('settings-popover');
+    var qsCloseBtn = document.getElementById('qs-close-btn');
+    var qsResetBtn = document.getElementById('qs-reset-btn');
+    var qsFlowSlider = document.getElementById('qs-flow-slider');
+    var qsFlowTrack = document.getElementById('qs-flow-track');
+    var qsFlowVal = document.getElementById('qs-flow-val');
+    var qsThemeTile = document.getElementById('qs-theme-tile');
+    var qsThemeVal = document.getElementById('qs-theme-val');
+    var qsSoundTile = document.getElementById('qs-sound-tile');
+    var qsSoundVal = document.getElementById('qs-sound-val');
+    var qsPlayIcon = document.getElementById('qs-play-icon');
+    var qsEqBars = document.getElementById('qs-eq-bars');
+    var qsMediaCard = document.getElementById('qs-media-card');
+    var qsAudioTitle = document.getElementById('qs-audio-title');
+    var qsAudioSub = document.getElementById('qs-audio-sub');
+    var qsAudioProgress = document.getElementById('qs-audio-progress');
+    var qsAudioPrev = document.getElementById('qs-audio-prev');
+    var qsAudioNext = document.getElementById('qs-audio-next');
+    var qsLangTile = document.getElementById('qs-lang-tile');
+    var qsLangVal = document.getElementById('qs-lang-val');
+    var qsParallaxTile = document.getElementById('qs-parallax-tile');
+    var qsHudTile = document.getElementById('qs-hud-tile');
+    var qsIslandTile = document.getElementById('qs-island-tile');
+    var qsScaleCapsule = document.getElementById('qs-scale-capsule');
+    var qsScaleBtns = Array.prototype.slice.call(document.querySelectorAll('.qs-seg-btn'));
+    var qsCmdBtn = document.getElementById('qs-cmd-btn');
+    var qsPulseBtn = document.getElementById('qs-pulse-btn');
+    var qsOrderBtn = document.getElementById('qs-order-btn');
+    var qsContourWidget = document.getElementById('qs-contour-widget');
+    var qsContourSvg = document.getElementById('qs-contour-svg');
+    var qsHoverHint = document.getElementById('qs-hover-hint');
+    var qsLiveClock = document.getElementById('qs-live-clock');
+
+    var defaultQsPrefs = { flowSpeed: 100, parallax: true, hud: true, island: true, textScale: '1', pattern: 0 };
+    var qsPrefs = Object.assign({}, defaultQsPrefs);
+    try {
+      var savedQs = JSON.parse(localStorage.getItem('rizdatha_qs_prefs') || 'null');
+      if (savedQs && typeof savedQs === 'object') qsPrefs = Object.assign({}, defaultQsPrefs, savedQs);
+    } catch (e) { }
+
+    function saveQsPrefs() {
+      try { localStorage.setItem('rizdatha_qs_prefs', JSON.stringify(qsPrefs)); } catch (e) { }
+    }
+
+    var LANG_LABELS = { id: 'ID · Indonesia', en: 'EN · English', zh: 'ZH · 中文', ja: 'JA · 日本語', de: 'DE · Deutsch' };
+    var CONTOUR_SVGS = [
+      '<path d="M6 52C26 18 46 18 66 42C84 62 100 32 114 14" stroke="var(--signal)" stroke-width="2.2" stroke-linecap="round"/><path d="M6 38C28 10 52 10 74 32C92 48 104 28 114 8" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/><circle cx="66" cy="42" r="3" fill="var(--signal)"/>',
+      '<path d="M6 16C26 52 44 52 60 32C76 12 94 12 114 48" stroke="var(--signal)" stroke-width="2.2" stroke-linecap="round"/><path d="M6 28C28 58 48 58 66 38C84 18 98 24 114 54" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/><circle cx="60" cy="32" r="3" fill="var(--signal)"/>',
+      '<circle cx="60" cy="32" r="24" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.3"/><circle cx="60" cy="32" r="15" stroke="var(--signal)" stroke-width="2"/><circle cx="60" cy="32" r="5" fill="var(--signal)"/>',
+      '<path d="M12 14H108M22 26H98M34 38H86M46 50H74" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.6" stroke-linecap="round"/><path d="M22 26H98" stroke="var(--signal)" stroke-width="2.4" stroke-linecap="round"/>'
+    ];
+
+    function setHint(text) {
+      if (qsHoverHint && text) qsHoverHint.textContent = text;
+    }
+
+    function updateQsClock() {
+      if (!qsLiveClock) return;
+      try {
+        var now = new Date();
+        var fmt = new Intl.DateTimeFormat('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).format(now).replace('.', ':');
+        qsLiveClock.textContent = fmt + ' WIB';
+      } catch (e) { }
+    }
+
+    function syncQuickTiles() {
+      var isObsidian = document.documentElement.getAttribute('data-theme') === 'obsidian';
+      if (qsThemeTile) {
+        qsThemeTile.classList.toggle('is-active', isObsidian);
+        qsThemeTile.setAttribute('aria-pressed', String(isObsidian));
+      }
+      if (qsThemeVal) qsThemeVal.textContent = isObsidian ? 'Obsidian' : 'Limestone';
+
+      var navSoundBtn = document.getElementById('sound-toggle');
+      var soundOn = navSoundBtn ? navSoundBtn.getAttribute('aria-pressed') === 'true' : false;
+      var preset = window.RIZDATHA_AUDIO ? window.RIZDATHA_AUDIO.getPreset() : { name: 'Suara Pagi Kedai', sub: 'Ambien Pagi · 380Hz', freq: 380, pct: 66 };
+      if (qsSoundTile) {
+        qsSoundTile.classList.toggle('is-active', soundOn);
+        qsSoundTile.setAttribute('aria-pressed', String(soundOn));
+      }
+      if (qsPlayIcon) qsPlayIcon.textContent = soundOn ? '❚❚' : '▶';
+      if (qsEqBars) qsEqBars.classList.toggle('is-playing', soundOn);
+      if (qsMediaCard) qsMediaCard.classList.toggle('is-playing', soundOn);
+      if (qsSoundVal) qsSoundVal.textContent = (soundOn ? 'AKTIF · ' : 'MATI · ') + preset.freq + 'Hz';
+      if (qsAudioTitle) qsAudioTitle.textContent = preset.name;
+      if (qsAudioSub) qsAudioSub.textContent = preset.sub;
+      if (qsAudioProgress) qsAudioProgress.style.width = preset.pct + '%';
+
+      var curLang = (STORE && STORE.get('lang')) || document.documentElement.lang || 'id';
+      if (qsLangTile && qsLangVal) {
+        qsLangVal.textContent = LANG_LABELS[curLang] || curLang.toUpperCase();
+      }
+
+      if (qsParallaxTile) {
+        qsParallaxTile.classList.toggle('is-active', !!qsPrefs.parallax);
+        qsParallaxTile.setAttribute('aria-pressed', String(!!qsPrefs.parallax));
+      }
+      if (qsHudTile) {
+        qsHudTile.classList.toggle('is-active', !!qsPrefs.hud);
+        qsHudTile.setAttribute('aria-pressed', String(!!qsPrefs.hud));
+      }
+      if (qsIslandTile) {
+        qsIslandTile.classList.toggle('is-active', !!qsPrefs.island);
+        qsIslandTile.setAttribute('aria-pressed', String(!!qsPrefs.island));
+      }
+    }
+
+    function applyFlowSpeed(val) {
+      var clamped = Math.max(0, Math.min(150, parseInt(val, 10)));
+      if (isNaN(clamped)) clamped = 100;
+      qsPrefs.flowSpeed = clamped;
+      var pct = Math.min(100, Math.max(0, (clamped / 150) * 100));
+      if (qsFlowSlider) qsFlowSlider.value = String(clamped);
+      if (qsFlowTrack) qsFlowTrack.style.setProperty('--flow-pct', pct.toFixed(1) + '%');
+      if (qsFlowVal) qsFlowVal.textContent = clamped === 0 ? 'Jeda' : (clamped + '%');
+      if (window.RIZDATHA_VISUALS && window.RIZDATHA_VISUALS.setFlowSpeed) {
+        window.RIZDATHA_VISUALS.setFlowSpeed(clamped / 100);
+      }
+    }
+
+    function applyTextScale(scaleStr) {
+      var scale = String(scaleStr || '1');
+      qsPrefs.textScale = scale;
+      document.documentElement.style.fontSize = scale === '1' ? '' : (parseFloat(scale) * 16).toFixed(2) + 'px';
+      var activeIdx = 1;
+      qsScaleBtns.forEach(function (b) {
+        var on = b.getAttribute('data-scale') === scale;
+        if (on && b.getAttribute('data-idx')) activeIdx = parseInt(b.getAttribute('data-idx'), 10);
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      if (qsScaleCapsule) qsScaleCapsule.style.setProperty('--scale-idx', String(activeIdx));
+    }
+
+    function applyVisibilityAndMotionPrefs() {
+      document.body.classList.toggle('hide-hud', !qsPrefs.hud);
+      document.body.classList.toggle('hide-island', !qsPrefs.island);
+      document.documentElement.classList.toggle('no-parallax', !qsPrefs.parallax);
+      if (window.RIZDATHA_PARALLAX && window.RIZDATHA_PARALLAX.setEnabled) {
+        window.RIZDATHA_PARALLAX.setEnabled(!!qsPrefs.parallax);
+      }
+    }
+
+    if (settingsSwitcher && settingsTrigger && settingsPopover) {
+      function setSettingsOpen(open) {
+        settingsPopover.classList.toggle('is-open', open);
+        settingsPopover.setAttribute('aria-hidden', String(!open));
+        settingsTrigger.setAttribute('aria-expanded', String(open));
+        if (open) {
+          updateQsClock();
+          syncQuickTiles();
+          setHint('CONTROL CENTER · SIAP');
+        }
+      }
+
+      settingsTrigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setSettingsOpen(!settingsPopover.classList.contains('is-open'));
+      });
+
+      settingsPopover.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+
+      if (qsCloseBtn) {
+        qsCloseBtn.addEventListener('click', function () {
+          setSettingsOpen(false);
+          settingsTrigger.focus();
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (!settingsSwitcher.contains(e.target)) setSettingsOpen(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && settingsPopover.classList.contains('is-open')) {
+          setSettingsOpen(false);
+          settingsTrigger.focus();
+        }
+      });
+
+      settingsPopover.addEventListener('pointerover', function (e) {
+        var target = e.target.closest('[data-qs-hint]');
+        if (target) setHint(target.getAttribute('data-qs-hint'));
+      });
+
+      settingsPopover.addEventListener('pointerleave', function () {
+        setHint('CONTROL CENTER · SIAP');
+      });
+
+      if (qsFlowSlider) {
+        qsFlowSlider.addEventListener('input', function () {
+          applyFlowSpeed(qsFlowSlider.value);
+          setHint('ALIRAN VISUAL · ' + (qsPrefs.flowSpeed === 0 ? 'JEDA' : qsPrefs.flowSpeed + '%'));
+          saveQsPrefs();
+        });
+      }
+
+      if (qsThemeTile) {
+        qsThemeTile.addEventListener('click', function () {
+          if (window.RIZDATHA_THEME && window.RIZDATHA_THEME.toggle) {
+            window.RIZDATHA_THEME.toggle(qsThemeTile);
+          } else {
+            var tBtn = document.getElementById('theme-toggle');
+            if (tBtn) tBtn.click();
+          }
+          setTimeout(function () {
+            syncQuickTiles();
+            var isObs = document.documentElement.getAttribute('data-theme') === 'obsidian';
+            setHint('TEMA VISUAL · ' + (isObs ? 'OBSIDIAN' : 'LIMESTONE'));
+          }, 30);
+        });
+      }
+
+      if (qsSoundTile) {
+        qsSoundTile.addEventListener('click', function () {
+          if (window.RIZDATHA_AUDIO && window.RIZDATHA_AUDIO.toggle) {
+            window.RIZDATHA_AUDIO.toggle();
+          } else {
+            var sBtn = document.getElementById('sound-toggle');
+            if (sBtn) sBtn.click();
+          }
+          syncQuickTiles();
+          var playingNow = window.RIZDATHA_AUDIO && window.RIZDATHA_AUDIO.isPlaying();
+          setHint('AUDIO PAGI · ' + (playingNow ? 'DIPUTAR' : 'JEDA'));
+        });
+      }
+
+      if (qsAudioPrev) {
+        qsAudioPrev.addEventListener('click', function () {
+          if (window.RIZDATHA_AUDIO && window.RIZDATHA_AUDIO.prevPreset) {
+            var p = window.RIZDATHA_AUDIO.prevPreset();
+            syncQuickTiles();
+            setHint('PROFIL AUDIO · ' + p.name.toUpperCase());
+          }
+        });
+      }
+
+      if (qsAudioNext) {
+        qsAudioNext.addEventListener('click', function () {
+          if (window.RIZDATHA_AUDIO && window.RIZDATHA_AUDIO.nextPreset) {
+            var p = window.RIZDATHA_AUDIO.nextPreset();
+            syncQuickTiles();
+            setHint('PROFIL AUDIO · ' + p.name.toUpperCase());
+          }
+        });
+      }
+
+      var navSoundBtnRef = document.getElementById('sound-toggle');
+      if (navSoundBtnRef) {
+        navSoundBtnRef.addEventListener('click', function () {
+          setTimeout(syncQuickTiles, 20);
+        });
+      }
+
+      if (qsLangTile) {
+        qsLangTile.addEventListener('click', function () {
+          var langOpts = Array.prototype.slice.call(document.querySelectorAll('#lang-popover .lang-opt'));
+          if (!langOpts.length) return;
+          var cur = (STORE && STORE.get('lang')) || document.documentElement.lang || 'id';
+          var curIdx = langOpts.findIndex(function (o) { return o.getAttribute('data-lang') === cur; });
+          var nextOpt = langOpts[(curIdx + 1) % langOpts.length];
+          var nextCode = nextOpt ? nextOpt.getAttribute('data-lang') : 'id';
+          if (window.RIZDATHA_I18N_SET) {
+            window.RIZDATHA_I18N_SET(nextCode);
+          } else if (nextOpt) {
+            nextOpt.click();
+          }
+          syncQuickTiles();
+          var nextLang = (STORE && STORE.get('lang')) || document.documentElement.lang || 'id';
+          setHint('BAHASA · ' + (LANG_LABELS[nextLang] || nextLang).toUpperCase());
+        });
+      }
+
+      if (qsParallaxTile) {
+        qsParallaxTile.addEventListener('click', function () {
+          qsPrefs.parallax = !qsPrefs.parallax;
+          applyVisibilityAndMotionPrefs();
+          saveQsPrefs();
+          syncQuickTiles();
+          setHint('PARALLAX 2D · ' + (qsPrefs.parallax ? 'AKTIF' : 'MATI'));
+        });
+      }
+
+      if (qsHudTile) {
+        qsHudTile.addEventListener('click', function () {
+          qsPrefs.hud = !qsPrefs.hud;
+          applyVisibilityAndMotionPrefs();
+          saveQsPrefs();
+          syncQuickTiles();
+          setHint('TELEMETRI HUD · ' + (qsPrefs.hud ? 'TAMPIL' : 'TERSEMBUNYI'));
+        });
+      }
+
+      if (qsIslandTile) {
+        qsIslandTile.addEventListener('click', function () {
+          qsPrefs.island = !qsPrefs.island;
+          applyVisibilityAndMotionPrefs();
+          saveQsPrefs();
+          syncQuickTiles();
+          setHint('PULAU STATUS · ' + (qsPrefs.island ? 'TAMPIL' : 'TERSEMBUNYI'));
+        });
+      }
+
+      qsScaleBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          applyTextScale(b.getAttribute('data-scale'));
+          saveQsPrefs();
+          setHint('SKALA TEKS · ' + b.textContent);
+        });
+      });
+
+      if (qsCmdBtn) {
+        qsCmdBtn.addEventListener('click', function () {
+          setSettingsOpen(false);
+          document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
+        });
+      }
+
+      if (qsPulseBtn) {
+        qsPulseBtn.addEventListener('click', function () {
+          if (window.RIZDATHA_VISUALS && window.RIZDATHA_VISUALS.triggerPulse) {
+            window.RIZDATHA_VISUALS.triggerPulse(0.55, 0.45);
+          }
+          setHint('PULSA · GELOMBANG KONTUR DIKIRIM');
+        });
+      }
+
+      if (qsOrderBtn) {
+        qsOrderBtn.addEventListener('click', function () {
+          setSettingsOpen(false);
+          var dest = document.getElementById('end-of-signal');
+          if (dest) dest.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        });
+      }
+
+      if (qsResetBtn) {
+        qsResetBtn.addEventListener('click', function () {
+          qsPrefs = Object.assign({}, defaultQsPrefs);
+          applyFlowSpeed(qsPrefs.flowSpeed);
+          applyTextScale(qsPrefs.textScale);
+          applyVisibilityAndMotionPrefs();
+          selectHeroPattern(0);
+          saveQsPrefs();
+          syncQuickTiles();
+          setHint('RESET · SETELAN KEMBALI DEFAULT');
+          showToast('SETELAN DIKEMBALIKAN KE DEFAULT');
+        });
+      }
+
+      if (STORE && STORE.on) {
+        STORE.on('theme', syncQuickTiles);
+        STORE.on('lang', syncQuickTiles);
+      }
+
+      applyFlowSpeed(qsPrefs.flowSpeed);
+      applyTextScale(qsPrefs.textScale);
+      applyVisibilityAndMotionPrefs();
+      syncQuickTiles();
+    }
+
     var patternBtns = Array.prototype.slice.call(document.querySelectorAll('.pattern-btn'));
     var patternModeName = document.getElementById('pattern-mode-name');
+    var fluxReadout = document.getElementById('hero-flux-readout');
+    var monolithTrigger = document.getElementById('hero-monolith-trigger');
+    var originSection = document.getElementById('origin');
+    var activePatternIdx = 0;
+
+    function selectHeroPattern(p) {
+      if (!patternBtns.length) return;
+      activePatternIdx = ((p % patternBtns.length) + patternBtns.length) % patternBtns.length;
+      var targetBtn = patternBtns[activePatternIdx];
+      var name = targetBtn.getAttribute('data-name') || '';
+      patternBtns.forEach(function (b, idx) {
+        var on = idx === activePatternIdx;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (patternModeName && name) patternModeName.textContent = name;
+      if (qsContourSvg && CONTOUR_SVGS[activePatternIdx]) {
+        qsContourSvg.innerHTML = CONTOUR_SVGS[activePatternIdx];
+      }
+      if (fluxReadout) fluxReadout.textContent = 'FLUX 0' + (activePatternIdx + 1);
+      if (window.RIZDATHA_VISUALS) {
+        window.RIZDATHA_VISUALS.setPattern(activePatternIdx);
+        window.RIZDATHA_VISUALS.triggerPulse(0.68, 0.46);
+      }
+      setHint('KONTUR 0' + (activePatternIdx + 1) + ' · ' + name);
+    }
+
+    if (qsContourWidget) {
+      qsContourWidget.addEventListener('click', function (e) {
+        if (e.target.closest('.pattern-btn')) return;
+        selectHeroPattern(activePatternIdx + 1);
+      });
+    }
+
     patternBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var p = parseInt(btn.getAttribute('data-pattern'), 10) || 0;
-        var name = btn.getAttribute('data-name') || '';
-        patternBtns.forEach(function (b) {
-          b.classList.remove('is-active');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        btn.classList.add('is-active');
-        btn.setAttribute('aria-pressed', 'true');
-        if (patternModeName && name) patternModeName.textContent = name;
-        if (window.RIZDATHA_VISUALS) window.RIZDATHA_VISUALS.setPattern(p);
+        selectHeroPattern(p);
       });
     });
+
+    if (monolithTrigger) {
+      monolithTrigger.addEventListener('click', function () {
+        selectHeroPattern(activePatternIdx + 1);
+      });
+      monolithTrigger.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectHeroPattern(activePatternIdx + 1);
+        }
+      });
+    }
+
+    if (originSection) {
+      originSection.addEventListener('click', function (e) {
+        if (e.target.closest('a, button, [role="button"]')) return;
+        var rect = originSection.getBoundingClientRect();
+        var nx = (e.clientX - rect.left) / Math.max(1, rect.width);
+        var ny = (e.clientY - rect.top) / Math.max(1, rect.height);
+        if (window.RIZDATHA_VISUALS && window.RIZDATHA_VISUALS.triggerPulse) {
+          window.RIZDATHA_VISUALS.triggerPulse(nx, ny);
+        }
+      });
+    }
 
     var form = document.getElementById('contact-form');
     var emailInput = document.getElementById('contact-email');
